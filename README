@@ -5,25 +5,30 @@ feedback to: thor[]ixi...
 
 The ixi quarks environment is a simple visual system presenting a high entry-level control over synthesis, live input and samples using the SuperCollider language.
 
-Download SuperCollider first and then use ixi quarks.
-
-
 If you are new to all this here are the basic instructions:
 
-SuperCollider is here:
-http://supercollider.sourceforge.net/downloads/
+1) Install SuperCollider (3.13 or later): https://supercollider.github.io/downloads
+2) Install the sc3-plugins: https://github.com/supercollider/sc3-plugins/releases
+   (put the folder in Platform.userExtensionDir, or install the package of your Linux distribution)
+3) Start SuperCollider and evaluate these lines (cursor in the line, SHIFT+RETURN). git is needed for this:
 
-ixi quarks are here:
-https://github.com/ixiaudio/ixiquarks
+	Quarks.install("ixiViews");
+	Quarks.install("TabbedView");
+	Quarks.install("wslib");
+	Quarks.install("https://github.com/thormagnusson/ixiQuarks");
 
-You also need the sc3-plugins from here:
-http://supercollider.sourceforge.net/downloads/ (choose the Universal Binary)
+4) Recompile the class library (menu Language > Recompile Class Library).
+5) Evaluate XiiQuarks.new
+6) Now follow the instructions of ixi quarks in the XiiQuarks.html helpfile.
 
-1) Put SuperCollider somewhere on your system.
-2) Start SuperCollider.
-3) You will now have a SuperCollider folder within your "~/Library/Application Support/" folder.
-4) Create an "Extensions" folder in there and drop the ixiquark classes into that folder.
-5) Drag the sc3-plugins folder into the "Extensions" folder as well.
-6) Quit and start SuperCollider again and boot the server that is "default" (you can choose either).
-7) Type XiiQuarks() in a new SC document (Apple+N) and evaluate that line (with the cursor in it) with SHIFT+RETURN (buttons pressed in that order)
-8) Now follow the instructions of ixi quarks in the XiiQuarks.html helpfile.
+
+Notes:
+
+- Some instruments and effects expect 8 output channels, with the sound input on bus 8. SuperCollider now has 2 by default. Set this before the server is booted (for example in the startup file):
+
+	Server.default.options.numOutputBusChannels = 8;
+	Server.default.options.numInputBusChannels = 8;
+
+- Recordings, presets and preferences are stored in the "ixiquarks" folder in Platform.userAppSupportDir. Older versions used the SuperCollider application folder: copy your files from there if you want to keep them.
+
+- The Mp3Player and the ImageConverter only work on macOS.
