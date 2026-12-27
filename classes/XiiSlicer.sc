@@ -82,7 +82,7 @@ XiiSlicer {
 				players.put(i, Synth(synthdef, [\buffer , buffer, \rate, rate, \start, start, 
 						\length, length, \index, i + instanceindex ]));
 				boxes[i].updateSynths(amp/numOfLayers); // update pan and vol
-				if ( i > numOfLayers, { players[i].set(\rate, 0) }); // now stop the ones that are not visible
+				if ( i >= numOfLayers, { players[i].set(\rate, 0) }); // now stop the ones that are not visible
 			}; //{ "snd server not init?".postln };		
 				
 		});
@@ -92,7 +92,7 @@ XiiSlicer {
 	
 	closeAll 
 	{
-		players.do({ arg i; i.free });
+		players.do({ arg p, i; p.free; players[i] = nil });
 	}
 	
 
@@ -242,12 +242,12 @@ XiiSlicer {
 					l[n].size.do( { arg i;
 						if (l[n][i].bounds.contains(Point(x, y)) == true) {
 							selected = l[n][i]; // this is clicked		
-							case { button == 1 } 
+							case { button == 0 } 
 								 	{  
 										l[n][i].mouseDown(x,y);
 										if (l[n][i].class == XiiSlicerDisplay, { selectionflag = false });
 									}
-								 { button == 3 } // MUTE
+								 { button == 1 } // MUTE (right button)
 									{ 
 										selectionflag = 0; //never with right click
 										l[n][i].rightMouseDown(x,y); 
@@ -274,7 +274,6 @@ XiiSlicer {
 	{
 		// set classvars
 		XiiSlicerRect.canvasBounds = canvas.bounds;
-		XiiSlicerRect.players = Ref(players); // as ref!
 		XiiSlicerDisplay.win = win; //set classvar
 		XiiSlicerDisplay.canvasBounds = canvas.bounds;
 
@@ -292,6 +291,7 @@ XiiSlicer {
 			// BOXES
 			boxes.put( i, XiiSlicerBox.new( Rect(10,10, 12, 12), color ) );
 			boxes[i].setIndex(i); //**
+			boxes[i].players = players; // of this Slicer, there can be more than one
 			boxes[i].label = 
 				StaticText( win, Rect(10,10, 0, 0) )
 					.acceptsMouse_(false)
@@ -555,7 +555,7 @@ XiiSlicer {
 		selected = nil;
 		style = XiiStyles(channels);
 
-		players = Array.fill(8, {0}); // 8 is max num of layers
+		players = Array.fill(8, {nil}); // 8 is max num of layers. nil when not playing
 		displays = Array.fill(8, {0});
 		boxes = Array.fill(8, {0});
 		nodes = Array.fill(2, {0});
@@ -735,16 +735,23 @@ XiiSlicer {
 				.items_(["no buffer 1", "no buffer 2"])
 				.background_(Color.new255(255, 255, 255))
 				.canFocus_(false)	
-				.action_({ arg popup;
+				.action_({ arg popup; var oldchannels;
+					if(try{XQ.globalBufferDict.at(poolName)[0][popup.value]}.notNil, {
 					//this.closeAll;
+					oldchannels = buffer !? { buffer.numChannels };
 					buffer = XQ.globalBufferDict.at(poolName)[0][popup.value];
 					//if ( startButt.value == 1, { this.initAll }); //restart to update						
 					bufferGlobalLimits[0] = XQ.globalBufferDict.at(poolName)[1][popup.value][0] / (buffer.numFrames ? 1); // (nil if still being loaded)
 					bufferGlobalLimits[1] = XQ.globalBufferDict.at(poolName)[1][popup.value][1] / (buffer.numFrames ? 1); // (nil if still being loaded)
 					XiiSlicerDisplay.selectionDelta = bufferGlobalLimits[1]-bufferGlobalLimits[0];		
 					
+					if ( startButt.notNil and: { startButt.value == 1 } and: { oldchannels != buffer.numChannels }, {
+						this.closeAll; // mono and stereo sounds use different synths
+						this.initAll;
+					});
 					try{ players.do({ arg i; i.set(\buffer, buffer) }) };	
 					this.updateLimits; // finally calculate each layer start and length			
+					});
 				})
 				.addAction({ bufferPop.action.value( bufferPop.value )}, \mouseDownAction);
 		
@@ -966,7 +973,12 @@ XiiSlicer {
 				.font_(style.normal)
 				.canFocus_(false)
 				.action_({ arg butt; 
-					if ( butt.value == 1, { this.initAll }, { this.closeAll } )
+					if((butt.value == 1) and: { try{XQ.globalBufferDict.at(poolName)[0][bufferPop.value]}.isNil }, {
+						butt.value_(0);
+						XiiAlert("You need to load a buffer for this app to work");
+					}, {
+						if ( butt.value == 1, { this.initAll }, { this.closeAll } )
+					});
 				});
 
 		

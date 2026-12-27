@@ -96,11 +96,11 @@ XiiSlicerDisplay {
 
 
 XiiSlicerRect {
-	classvar <>win, >canvasBounds, >players;
+	classvar <>win, >canvasBounds;
 
 	var <>color, <>bounds, <hwidth, <>loc; 
 	var >label, >visible, >lowGraphicsMode;
-	var offset, marqueeColor, index;
+	var offset, marqueeColor, index, >players;
 
 	*new { arg bounds=bounds(10,10,20,20), color = Color(0.5, 0.5, 0.5, 1);
 		^super.new.init(bounds, color) 
