@@ -48,7 +48,7 @@ XiiBufferOnsetPlot {
 
 	var plotter, txt, chanArray, unlaced, val, minval, maxval, win, thumbsize, zoom, width, 
 		layout, write=false, chanPlotter, tabletViews, bounds;
-	var bufferFloatArray, theBuffer;
+	var bufferFloatArray, theBuffer, overlay;
 	var onsetsList, onsetTimesList, thresh, mingap;
 	var chosennode;
 	
@@ -141,6 +141,8 @@ XiiBufferOnsetPlot {
 			);
 			*/
 		});
+		// the onsets are drawn on top of the plot
+		overlay = UserView(win, bounds).acceptsMouse_(false).canFocus_(false).resize_(5);
 		^win.front;
 	}
 
@@ -178,8 +180,9 @@ XiiBufferOnsetPlot {
 	}
 	
 	drawOnsets {
-		if(win.isNil, { ^this }); // not drawn yet
-		win.drawFunc_({
+		if(overlay.isNil, { ^this }); // not drawn yet
+		overlay.drawFunc_({
+			Pen.translate(bounds.left.neg, bounds.top.neg); // the points are in window coordinates
 			Pen.width = 1;
 			onsetsList.do({arg point, i;
 				GUI.pen.color = Color.red.alpha_(0.2);
@@ -191,12 +194,13 @@ XiiBufferOnsetPlot {
 				GUI.pen.stroke;
 			});
 		});
-		win.refresh;
+		overlay.refresh;
 	}
 	
 	drawFFTMushrooms {arg fftOnsets;
-		if(win.isNil, { ^this }); // not drawn yet
-		win.drawFunc_({
+		if(overlay.isNil, { ^this }); // not drawn yet
+		overlay.drawFunc_({
+			Pen.translate(bounds.left.neg, bounds.top.neg); // the points are in window coordinates
 			Pen.width = 1;
 			fftOnsets.do({arg point, i; 
 				GUI.pen.color = Color.red.alpha_(0.2);
@@ -210,7 +214,7 @@ XiiBufferOnsetPlot {
 				GUI.pen.stroke;
 			});
 		});
-		win.refresh;
+		overlay.refresh;
 	}
 	
 	setIndex_{arg index;
@@ -219,6 +223,7 @@ XiiBufferOnsetPlot {
 	
 	remove {
 		chanPlotter.do({arg view; view.remove;});
+		overlay !? { overlay.remove; overlay = nil };
 	}
 	
 	getOnsetTimesList {

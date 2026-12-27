@@ -191,8 +191,9 @@ timeRadioButt = OSCIIRadioButton(win, Rect(10, 130, 11, 11), "Time")
 					}, {
 						analysisType = \fft;
 					});
-					fftRadioButt.switchState;
+					fftRadioButt.button.value_(1-butt.value);
 					params[3] = butt.value;
+					params[4] = 1-butt.value;
 				});
 
 fftRadioButt = OSCIIRadioButton(win, Rect(10, 145, 11, 11), "FFT")
@@ -204,8 +205,9 @@ fftRadioButt = OSCIIRadioButton(win, Rect(10, 145, 11, 11), "FFT")
 					}, {
 						analysisType = \time;
 					});
-					timeRadioButt.switchState;
+					timeRadioButt.button.value_(1-butt.value);
 					params[4] = butt.value;
+					params[3] = 1-butt.value;
 				});
 
 analyseBufButt = GUI.button.new(win, Rect(60, 130, 50, 18))

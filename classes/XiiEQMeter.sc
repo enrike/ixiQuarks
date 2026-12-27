@@ -135,7 +135,7 @@ XiiEQMeter {
 						.value_(params[2])
 						.action_({ arg butt;
 							fillRButt.switchState;
-							strokeFlag = true;
+							strokeFlag = (butt.value == 1);
 							params[2] = butt.value;
 							params[3] = fillRButt.value;
 						});
@@ -145,7 +145,7 @@ XiiEQMeter {
 						.value_(params[3])
 						.action_({ arg butt;
 							strokeRButt.switchState;
-							strokeFlag = false;
+							strokeFlag = (butt.value == 0);
 							params[3] = butt.value;
 							params[2] = strokeRButt.value;
 						});

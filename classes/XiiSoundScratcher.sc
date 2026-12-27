@@ -347,7 +347,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 
 			if(char.asString == "v", { if(verticalFlag.not, { startPoint = Point(mouseLoc[0],mouseLoc[1]) }); verticalFlag = true; });
 			if(char.asString == "h", { if(horizontalFlag.not, { startPoint = Point(mouseLoc[0],mouseLoc[1]) }); horizontalFlag = true; });
-			if(char.asString == "d", {drawLineFlag = drawLineFlag.not});
+			if(char.asString == "d", { drawRButt.valueAction_(1-drawRButt.value) });
 			if(char.asString == "r", {pointlist = pointlist.scramble});
 			if(char.asString == "z", { // undo creating a grain, cirle or square
 				if((synthesisStylePop.value==2) || (synthesisStylePop.value == 3), {
@@ -394,7 +394,9 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 			if(char.asString == "h", {horizontalFlag = false});
 		});
 		
-		win.drawFunc_({
+		// (drawn in the view on top of the sound file, which would hide a drawing in the window)
+		tabletView.drawFunc_({ Pen.use {
+			Pen.translate(tabletView.bounds.left.neg, tabletView.bounds.top.neg); // the points are in window coordinates
 			if ( GUI.id == \cocoa, { pointcolor.set },{ Pen.color_(pointcolor) });
 		
 			// scratching or warping
@@ -446,7 +448,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 					});
 				});
 			});
-		});
+		} });
 		
 		selbPool = GUI.popUpMenu.new(win, Rect(10, 10, 100, 16))
 			.font_(GUI.font.new("Helvetica", 9))
@@ -669,7 +671,8 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 						.font_(GUI.font.new("Helvetica", 9))
 						.value_(1)
 						.action_({arg butt;
-							drawLineFlag = drawLineFlag.not;
+							drawLineFlag = (butt.value == 1);
+							this.refresh;
 							params[1] = butt.value;
 						});
 
@@ -730,17 +733,20 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 						.font_(GUI.font.new("Helvetica", 9))
 						.value_(1)
 						.action_({arg butt;
-							grainEnvType = 0;
-							percEnvRButt.switchState;
+							// one or the other, also when set from a preset
+							grainEnvType = 1-butt.value;
+							percEnvRButt.button.value_(1-butt.value);
 							params[4] = butt.value;
+							params[5] = 1-butt.value;
 						});
 
 		percEnvRButt = OSCIIRadioButton(win, Rect(75, 211, 12, 12), "perc")
 						.font_(GUI.font.new("Helvetica", 9))
 						.action_({arg butt;
-							grainEnvType = 1;
-							sineEnvRButt.switchState;
+							grainEnvType = butt.value;
+							sineEnvRButt.button.value_(1-butt.value);
 							params[5] = butt.value;
+							params[4] = 1-butt.value;
 						});
 
 		recordPathButt = GUI.button.new(win, Rect(10, 235, 100, 16))
@@ -762,19 +768,21 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 		wacomRButt = OSCIIRadioButton(win, Rect(10, 263, 12, 12), "tablet ")
 						.font_(GUI.font.new("Helvetica", 9))
 						.action_({ arg butt;
-							mouseRButt.switchState;
-							wacomFlag = true;
+							mouseRButt.button.value_(1-butt.value);
+							wacomFlag = (butt.value == 1);
 							pointsize = 6;
 							params[6] = butt.value;
+							params[7] = 1-butt.value;
 						});
 		mouseRButt = OSCIIRadioButton(win, Rect(66, 263, 12, 12), "mouse ")
 						.font_(GUI.font.new("Helvetica", 9))
 						.value_(1)
 						.action_({arg butt;
-							wacomRButt.switchState;
-							wacomFlag = false;
+							wacomRButt.button.value_(1-butt.value);
+							wacomFlag = (butt.value == 0);
 							pointsize = 6;
 							params[7] = butt.value;
+							params[6] = 1-butt.value;
 						});
 
 		globalVolSl = OSCIISlider.new(win, Rect(10, 287, 100, 8), "- global vol", 0, 1, 1, 0.01, \amp)
@@ -1001,7 +1009,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 	}
 	
 	refresh {
-		{win.refresh}.defer;
+		{ if(win.isClosed.not, { win.refresh; tabletView.refresh }) }.defer;
 	}
 
 	clear { arg worm=false;

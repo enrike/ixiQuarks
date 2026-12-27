@@ -718,8 +718,10 @@ XiiEqualizer {
 		       }) 
 		   }); 
 		
-		// drawing the line
-		win.drawFunc = {
+		// drawing the lines (on top of the bands, which would hide them)
+		UserView(win, msl.bounds).bounds_(msl.bounds) // (the window has a flow layout)
+			.acceptsMouse_(false).canFocus_(false).drawFunc_({
+				Pen.translate(mslwLeft.neg, mslwTop.neg);
 				GUI.pen.color = Color.new255(0, 100, 0, 100);
 				31.do({arg i;
 					GUI.pen.moveTo(mslwLeft+ 6+ (i*16) @ (mslwTop));
@@ -729,7 +731,7 @@ XiiEqualizer {
 				GUI.pen.moveTo(mslwLeft @ (mslwTop+100));
 				GUI.pen.lineTo(mslwLeft+496 @ (mslwTop+100));
 				GUI.pen.stroke;
-			};
+			});
 			
 		cmdPeriodFunc = { onOffButt.valueAction_(0);};
 		CmdPeriod.add(cmdPeriodFunc);
