@@ -27,26 +27,26 @@ XQ {
 	classvar <>globalWidgetList, <>globalBufferDict, <>bufferPoolNum;
 	classvar <>pref;
 	
+	// all files live in the user's support directory, so that ixiQuarks does not
+	// depend on the working directory (and never writes into the application)
+	*directory { ^Platform.userAppSupportDir +/+ "ixiquarks" }
+	*soundsPath {arg filename = ""; ^this.directory +/+ "sounds/" ++ filename }
+	*preferencesPath {arg filename = ""; ^this.directory +/+ "preferences/" ++ filename }
+
 	*new{
 		^super.new.initXQ;
 	}
 	
 	initXQ{
-		var soundsfolderpath, preferencesfolderpath;
 		globalWidgetList = List.new; // keep track of active widgets
 		// (contains [List [buffers], [selstart, sellength]])
 		globalBufferDict = (); 
 		bufferPoolNum = -1;
-		// check if there is a sounds folder
-		soundsfolderpath = String.scDir++"/sounds/ixiquarks";
-		if(soundsfolderpath.pathMatch==[], {
-			("mkdir -p" + soundsfolderpath.quote).unixCmd;
-			"ixi-NOTE: an ixiquarks soundfolder was not found, it was created in sounds".postln;
-		});
-		preferencesfolderpath = String.scDir++"/ixiquarks/preferences";
-		if(preferencesfolderpath.pathMatch==[], {
-			("mkdir -p" + preferencesfolderpath.quote).unixCmd;
-			"ixi-NOTE: an ixiquarks preferences folder was not found, it was created".postln;
+		[XQ.soundsPath, XQ.preferencesPath].do({arg path;
+			if(File.exists(path).not, {
+				File.mkdir(path);
+				("ixi-NOTE: created the folder" + path).postln;
+			});
 		});
 	}
 
@@ -108,8 +108,9 @@ XQ {
 	*preferences {
 		var prefFile, preferences;
 		try{
-			prefFile = File("ixiquarks/preferences/preferences.ixi", "r");
+			prefFile = File(XQ.preferencesPath("preferences.ixi"), "r");
 			preferences = prefFile.readAllString;
+			prefFile.close;
 			preferences.interpret;
 		} {
 

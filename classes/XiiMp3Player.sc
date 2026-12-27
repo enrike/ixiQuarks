@@ -15,7 +15,7 @@ XiiMp3Player{
 		files = [];
 		blackjpg = "/Users/thor/Library/Application Support/SuperCollider/mp3black.jpg";
 		
-		playlists = Object.readArchive("mp3playlists.ixi");
+		playlists = Object.readArchive(XQ.preferencesPath("mp3playlists.ixi"));
 		if(playlists.isNil, { playlists = () });
 		
 		win = Window.new("ixi mp3 player", Rect(0, 600, 320, 270), resizable: true);
@@ -101,7 +101,7 @@ XiiMp3Player{
 		win.front;
 		win.onClose_({
 			if(playFlag, { ("kill"+activepid.asString).unixCmd });
-			playlists.writeArchive( "mp3playlists.ixi" );
+			playlists.writeArchive( XQ.preferencesPath("mp3playlists.ixi") );
 		});
 	}	
 }

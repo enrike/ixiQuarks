@@ -511,7 +511,7 @@ XiiQuarks {
 				.font_(GUI.font.new("Helvetica", 9))
 				.canFocus_(false)
 				.action_({ arg butt;
-					"open sounds/ixiquarks/".unixCmd
+					XQ.soundsPath.openOS
 				});
 								
 		openButt = GUI.button.new(win, Rect(210, 184, 50, 18))

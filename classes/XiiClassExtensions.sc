@@ -202,14 +202,14 @@
 		XQ.buffers("uno")[1].crop(109000, 51000, true)
 
 a
-a = Buffer.read(s, "sounds/ixiquarks/aa.aif")
+a = Buffer.read(s, XQ.soundsPath("aa.aif"))
 a.play
 a.numFrames
 a.crop(10000, 44000)
 a.crop(1000, 2000)
 a.updateInfo
 
-a.path_("sounds/ixiquarks/aaa.aif")
+a.path_(XQ.soundsPath("aaa.aif"))
 
 */
 	

@@ -113,10 +113,10 @@ XiiRecorder {
 						txtv.string_(filename);
 						if ( GUI.id == \swing, { 
 							r = XiiRecord(server, inbus, numChannels, 'wav', XQ.pref.bitDepth);
-							r.start("sounds/ixiquarks/"++filename++".wav");
+							r.start(XQ.soundsPath++filename++".wav");
 						 }, {
 							r = XiiRecord(server, inbus, numChannels, 'aiff', XQ.pref.bitDepth);
-							r.start("sounds/ixiquarks/"++filename++".aif");
+							r.start(XQ.soundsPath++filename++".aif");
 						 });
 						r.setAmp_(amp);
 						secTask.start;
@@ -127,7 +127,7 @@ XiiRecorder {
 						if(openInEditor.booleanValue, {
 							"----------- opening in editor".postln;
 							("open -a 'Audacity.app'" 
-								+ "sounds/ixiquarks/"++filename++".aif").unixCmd;
+								+ (XQ.soundsPath++filename++".aif").shellQuote).unixCmd;
 						});
 						txtv.string_(filename = PathName(filename).nextName);
 					});

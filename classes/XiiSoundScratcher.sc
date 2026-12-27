@@ -95,7 +95,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 		rateMultiplier = 1; // used in grainCirles when one wants faster grains in individual synths (keys 1-4)
 		
 		soundfile = SoundFile.new;
-		soundfile.openRead("sounds/a11wlk01.wav");
+		soundfile.openRead(Platform.resourceDir +/+ "sounds/a11wlk01.wav");
 
 		sndfileview = SoundFileView.new(win, Rect(120, 5, bounds.width-120, bounds.height-10))
 			.soundfile_(soundfile)
@@ -1102,7 +1102,7 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 		rateMultiplier = 1; // used in grainCirles when one wants faster grains in individual synths (keys 1-4)
 		
 		soundfile = SoundFile.new;
-		soundfile.openRead("sounds/a11wlk01.wav");
+		soundfile.openRead(Platform.resourceDir +/+ "sounds/a11wlk01.wav");
 
 		sndfileview = GUI.soundFileView.new(win, Rect(120, 5, bounds.width-120, bounds.height-10))
 			.soundfile_(soundfile)

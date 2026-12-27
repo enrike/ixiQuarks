@@ -303,10 +303,10 @@ XiiBufferPool {
 						});
 						if ( GUI.id == \swing, { 
 							r = XiiRecord(server, inbus, numChannels, 'wav', XQ.pref.bitDepth);
-							r.start("sounds/ixiquarks/"++filename++".wav");
+							r.start(XQ.soundsPath++filename++".wav");
 						 }, {
 							r = XiiRecord(server, inbus, numChannels, 'aiff', XQ.pref.bitDepth);
-							r.start("sounds/ixiquarks/"++filename++".aif");
+							r.start(XQ.soundsPath++filename++".aif");
 						 });
 
 						r.setAmp_(amp);
@@ -315,9 +315,9 @@ XiiBufferPool {
 						r.stop;
 						secTask.stop;
 						if ( GUI.id == \swing, { 
-							file = "sounds/ixiquarks/"++filename++".wav";
+							file = XQ.soundsPath++filename++".wav";
 						}, {
-							file = "sounds/ixiquarks/"++filename++".aif";
+							file = XQ.soundsPath++filename++".aif";
 						});
 						
 						Routine.run({

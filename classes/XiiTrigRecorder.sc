@@ -37,7 +37,7 @@ XiiTrigRecorder {
 		rectime = params[3];
 
 		group = Group.new;
-		filepath = "sounds/ixiquarks/TrigRecorder.aif";
+		filepath = XQ.soundsPath("TrigRecorder.aif");
 		
 		buffer = if(channels == 2, { 
 					Buffer.alloc(server, 65536, 2);
@@ -91,7 +91,7 @@ XiiTrigRecorder {
 						filepath = path;
 						if(filepath.contains(".aif").not, {filepath = filepath++".aif"});
 					},{
-						filepath = "sounds/ixiquarks/TrigRecorder.aif";
+						filepath = XQ.soundsPath("TrigRecorder.aif");
 					});
 				 });
 		

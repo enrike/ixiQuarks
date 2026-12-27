@@ -97,7 +97,7 @@ XiiEventRecorder {
 		eventsTimeList = List.new.add(0);
 		
 		group = Group.new;
-		filepath = "sounds/ixiquarks/EventRecorder.aif";
+		filepath = XQ.soundsPath("EventRecorder.aif");
 		
 		buffer = Buffer.alloc(server, 65536, 1);
 		fftbuf = Buffer.alloc(server, 512);
@@ -211,18 +211,18 @@ XiiEventRecorder {
 						recButt.valueAction_(0);
 						filepatharray = [];
 						// check if the bounce folder exists
-						if(File.exists("sounds/ixiquarks/EventRecorder").not, {
-							"mkdir sounds/ixiquarks/EventRecorder".unixCmd;
+						if(File.exists(XQ.soundsPath("EventRecorder")).not, {
+							File.mkdir(XQ.soundsPath("EventRecorder"));
 						});
 						// create the files;
 						Routine.run({
 							(eventsTimeList.size-1).do({ arg i; // the times of onsets
 								var b;
-								b = Buffer.read(server, "sounds/ixiquarks/EventRecorder.aif", 
+								b = Buffer.read(server, XQ.soundsPath("EventRecorder.aif"), 
 											eventsTimeList[i]*server.sampleRate, 
 											(eventsTimeList[i+1]-eventsTimeList[i])*server.sampleRate );
 								server.sync(cond);
-								filepath = "sounds/ixiquarks/EventRecorder/Event_"++(i+1)++".aif";
+								filepath = XQ.soundsPath("EventRecorder/Event_")++(i+1)++".aif";
 								filepatharray = filepatharray.add(filepath);
 								b.write(filepath, "AIFF", XQ.pref.bitDepth);
 								server.sync(cond);

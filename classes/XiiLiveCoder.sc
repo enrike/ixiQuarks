@@ -42,14 +42,14 @@ params = if(setting.isNil, {[{""}!16, {0}!16, {0}!16]}, {setting[2]});
 
 codeList = params[0];
 
-	templateCodeDict = if(Object.readArchive("preferences/livecodetemplate.ixi") == nil, {
+	templateCodeDict = if(Object.readArchive(XQ.preferencesPath("livecodetemplate.ixi")) == nil, {
 		"ixi-NOTE: you don't have 'livecodetemplate.ixi' file in your preferences folder".postln;
 					()
 					.add(\saw -> "{Saw.ar(440)}.play")
 					.add(\sine -> "{SinOsc.ar(440)}.play")
 					.add(\pulse -> "{Pulse.ar(440)}.play");
 					}, {
-						 Object.readArchive("preferences/livecodetemplate.ixi");
+						 Object.readArchive(XQ.preferencesPath("livecodetemplate.ixi"));
 					});
 	
 	
@@ -84,7 +84,7 @@ codeList = params[0];
 			.action_({
 				templateCodeDict.add(templateNameField.string.asSymbol -> txtv.string);
 				templatePop.items_(templateCodeDict.keys.asArray.sort);
-				templateCodeDict.writeArchive("preferences/livecodetemplate.ixi"); 
+				templateCodeDict.writeArchive(XQ.preferencesPath("livecodetemplate.ixi")); 
 			});
 	
 		Button(win, Rect(350, 340, 65, 16))
@@ -93,7 +93,7 @@ codeList = params[0];
 			.action_({
 				templateCodeDict.removeAt(templatePop.items[templatePop.value].asSymbol);
 				templatePop.items_(templateCodeDict.keys.asArray.sort);
-				templateCodeDict.writeArchive("preferences/livecodetemplate.ixi"); 
+				templateCodeDict.writeArchive(XQ.preferencesPath("livecodetemplate.ixi")); 
 			});
 	
 	templatePop = PopUpMenu(win, Rect(422, 340, 100, 16))

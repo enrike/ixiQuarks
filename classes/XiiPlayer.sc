@@ -18,13 +18,13 @@ XiiPlayer {
 		addedSounds = []; // Cocoa dialog will fill this.
 		addedSoundNames = [];
 //		folderSounds = Cocoa.getPathsInDirectory("sounds/ixiquarks"); // the default sounds folder
-		folderSounds = "sounds/ixiquarks/*".pathMatch; // the default sounds folder
+		folderSounds = XQ.soundsPath("*").pathMatch; // the default sounds folder
 		folderSounds = folderSounds.collect({|path| path.basename});
 		if(folderSounds[0]==".DS_Store", {folderSounds.removeAt(0)}); // get rid of this shit
 		soundNames = folderSounds.copy;
 		soundNames.do({arg item, i; soundNames[i] = soundNames[i].splitext[0]; });
 
-		folderSounds.do({arg item, i; folderSounds[i] = "sounds/ixiquarks/"++item; });
+		folderSounds.do({arg item, i; folderSounds[i] = XQ.soundsPath++item; });
 		sounds = folderSounds;
 		
 		filename = "";
@@ -97,7 +97,7 @@ XiiPlayer {
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({ 
 				//folderSounds = Cocoa.getPathsInDirectory("sounds/ixiquarks");
-				folderSounds = "sounds/ixiquarks/*".pathMatch; // the default sounds folder
+				folderSounds = XQ.soundsPath("*").pathMatch; // the default sounds folder
 				sounds = folderSounds ++ addedSounds;
 				
 				folderSounds = folderSounds.collect({|path| path.basename});
@@ -112,7 +112,7 @@ XiiPlayer {
 			.states_([["f",Color.black, Color.clear]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({ arg butt;
-				"open sounds/ixiquarks/".unixCmd;
+				XQ.soundsPath.openOS;
 			});
 				
 		openButton = GUI.button.new(win, Rect(170, 130, 40, 18))
@@ -127,7 +127,7 @@ XiiPlayer {
 					});
 					
 					//folderSounds = Cocoa.getPathsInDirectory("sounds/ixiquarks");
-					folderSounds = "sounds/ixiquarks/*".pathMatch;
+					folderSounds = XQ.soundsPath("*").pathMatch;
 					if(folderSounds[0]==".DS_Store", {folderSounds.removeAt(0)});
 					folderSounds = folderSounds.collect({|path| path.basename});
 					sounds = folderSounds ++ addedSounds;

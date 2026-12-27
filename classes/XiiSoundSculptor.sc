@@ -51,7 +51,7 @@ XiiSoundSculptor {
 		win = Window.new("- soundsculptor -", Rect(point.x, point.y, 840, 500), resizable:false).front;
 		
 		soundfile = SoundFile.new;
-		soundfile.openRead("sounds/a11wlk01.wav");
+		soundfile.openRead(Platform.resourceDir +/+ "sounds/a11wlk01.wav");
 		
 		sndfileview = SoundFileView.new(win, Rect(120, 5, 700, 482))
 			.soundfile_(soundfile)
@@ -413,10 +413,10 @@ XiiSoundSculptor {
 					.action_({arg view;
 						var filepath, recbuffer;
 						// check if the bounce folder exists
-						if(File.exists("sounds/ixiquarks/SoundSculptor").not, {
-							"mkdir sounds/ixiquarks/SoundSculptor".unixCmd;
+						if(File.exists(XQ.soundsPath("SoundSculptor")).not, {
+							File.mkdir(XQ.soundsPath("SoundSculptor"));
 						});
-						filepath = "sounds/ixiquarks/SoundSculptor/SndSclpt_"++Date.localtime.stamp++".aif";
+						filepath = XQ.soundsPath("SoundSculptor/SndSclpt_")++Date.localtime.stamp++".aif";
 						recorder = XiiRecord(server, 0, selBuffer.numChannels, sampleFormat: XQ.pref.bitDepth);
 						recorder.start( filepath );
 						playSound.value;

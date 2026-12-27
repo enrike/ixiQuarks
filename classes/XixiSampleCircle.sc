@@ -60,7 +60,7 @@ XixiSampleCircle {
 		radius = 15;
 		rangeradius = 30;
 		rect = Rect(point.x-radius, point.y-radius, radius*2, radius*2);
-		myBuffer = Buffer.read(Server.default, "sounds/a11wlk01-44_1.aiff"); // TEMP
+		myBuffer = Buffer.read(Server.default, Platform.resourceDir +/+ "sounds/a11wlk01.wav"); // TEMP
 		mousePoint = Point(0, 0);
 
 		synthPlaying = false;

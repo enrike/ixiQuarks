@@ -181,7 +181,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 					});
 		
 		eq[ \pu_filebuttons ][0].action_({
-				File.use("eq-prefs.txt", "w",
+				File.use(XQ.preferencesPath("eq-prefs.txt"), "w",
 			{ |f| f.write(
 				(  current: eq[ \frdb ],
 				   presets: eq[ \frpresets ] ).asCompileString
@@ -190,8 +190,8 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 		
 		eq[ \pu_filebuttons ][1].action_({
 			var contents;
-				if( File.exists( "eq-prefs.txt" ) )
-				 {	File.use("eq-prefs.txt", "r", { |f| 
+				if( File.exists( XQ.preferencesPath("eq-prefs.txt") ) )
+				 {	File.use(XQ.preferencesPath("eq-prefs.txt"), "r", { |f| 
 						contents = f.readAllString.interpret;
 						//contents.postln;
 						eq[ \frdb ] = contents[ \current ];

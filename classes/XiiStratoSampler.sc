@@ -194,7 +194,7 @@ writeBuffer = {
 		bufInBufferDictFlag = false;
 	});
 	
-	writtenPath = "sounds/ixiquarks/"++soundName++".aif";
+	writtenPath = XQ.soundsPath++soundName++".aif";
 	bufNameView.string_(PathName(soundName).nextName);
 	
 	s.bind({	// instead of using Condition
