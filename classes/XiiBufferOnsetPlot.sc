@@ -59,8 +59,11 @@ XiiBufferOnsetPlot {
 	initXiiBufferOnsetPlot { arg buffer, win, bounds, discrete, numChannels;
 		theBuffer = buffer;
 		bufferFloatArray = theBuffer.loadToFloatArray(
-				action: { |array, buf| {
-					this.initGUI(array, win, bounds, buf.numChannels, discrete) }.defer;
+				action: { |array, buf| var channels = buf.numChannels; {
+					// the window might have been closed (and the buffer freed) while loading
+					if(win.isNil or: { win.isClosed.not }, {
+						this.initGUI(array, win, bounds, channels, discrete);
+					}) }.defer;
 				});
 	}
 	
