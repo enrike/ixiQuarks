@@ -262,6 +262,10 @@ startButtList.add(GUI.button.new(win,Rect(171+(virIndex+i*rowspace), 110+lowRow,
 					.font_(GUI.font.new("Helvetica", 9))
 					.action_({ arg butt; var startPos, endPos, buffer;
 					
+					if(try{XQ.globalBufferDict.at(poolName)[0][sfdropDownList[i].value]}.isNil, {
+						butt.value_(0);
+						XiiAlert("You need to load a buffer for this app to work");
+					}, {
 					if(butt.value == 1, {
 		
 		buffer = XQ.buffers(poolName)[sfdropDownList[i].value];
@@ -301,6 +305,7 @@ startButtList.add(GUI.button.new(win,Rect(171+(virIndex+i*rowspace), 110+lowRow,
 		},{
 			synthList[i].free;
 			synthList[i] = nil;			
+		});
 		});
 		});
 	);
@@ -377,7 +382,9 @@ loopRangeList.add(RangeSlider.new(win, Rect(120+(virIndex+i*rowspace), 248+lowRo
 			});
 		)
 		.action_({arg sl; var startPos, endPos, numSelectedFrames;
-			
+			params[7][i][0] = sl.lo;
+			params[7][i][1] = sl.hi;
+			if(try{XQ.globalBufferDict.at(poolName)[0][sfdropDownList[i].value]}.notNil, {
 			startPos = XQ.selections(poolName)[sfdropDownList[i].value][0] 
 			+ (sl.lo * XQ.selections(poolName)[sfdropDownList[i].value][1]);
 			
@@ -385,8 +392,6 @@ loopRangeList.add(RangeSlider.new(win, Rect(120+(virIndex+i*rowspace), 248+lowRo
 				 + (XQ.selections(poolName)[sfdropDownList[i].value][1] * sl.hi);
 			
 			numSelectedFrames = ( XQ.selections(poolName)[sfdropDownList[i].value][1] * (sl.hi-sl.lo));
-			params[7][i][0] = sl.lo;
-			params[7][i][1] = sl.hi;
 
 			if(synthList[i] !=nil, { 
 				synthList[i].set(\startPos, startPos);
@@ -396,7 +401,7 @@ loopRangeList.add(RangeSlider.new(win, Rect(120+(virIndex+i*rowspace), 248+lowRo
 			if(viewerList[i].isNil.not, {
 				viewerList[i].setBufferPlayerSelections(startPos, numSelectedFrames);
 			});
-			
+			});
 		});
 	);
 

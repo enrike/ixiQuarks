@@ -239,6 +239,7 @@ XiiSoundSculptor {
 						.action_({ arg popup;
 							var morpher, filtername;
 							filtername = popup.items[popup.value];
+							if(filtername.asString.contains("menuline").not, { // the menu lines are not filters
 							morpherArray.put(selMorpher, morpher = XiiMorpherFilter.new(filtername));
 							#colors, controls = morpher.getColorsControls;
 							morphButtsArray[selMorpher].states_([[filtername, Color.black, colors[0]]]);
@@ -269,6 +270,7 @@ XiiSoundSculptor {
 							});
 							synthNamesArray[selMorpher] = filtername;
 							win.refresh;
+							});
 						});
 		
 				morphButtsArray = Array.fill(10, {arg i;
@@ -412,6 +414,9 @@ XiiSoundSculptor {
 					.states_([["bounce"]])
 					.action_({arg view;
 						var filepath, recbuffer;
+						if(selBuffer.isNil, {
+							XiiAlert("You need to load a buffer for this app to work");
+						}, {
 						// check if the bounce folder exists
 						if(File.exists(XQ.soundsPath("SoundSculptor")).not, {
 							File.mkdir(XQ.soundsPath("SoundSculptor"));
@@ -436,6 +441,7 @@ XiiSoundSculptor {
 							});
 							bufferpool.loadBuffers([filepath]); // only one sound added, stick it in an array anyway
 						}).play(AppClock);
+						});
 					});
 					
 				startButt = Button.new(win, Rect(62, 472, 48, 16))

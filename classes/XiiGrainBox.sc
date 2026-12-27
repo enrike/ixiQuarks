@@ -325,7 +325,8 @@ fileListPopup.add(GUI.popUpMenu.new(win,Rect(190+(i*316), 264, 140, 18))
 			.background_(Color.new255(255, 255, 255))
 			.value_(i)
 			.action_({ arg popup; var filepath, soundfile, selStart, selEnd;
-				var checkBufLoadTask, myTempBuffer;
+				var checkBufLoadTask, myTempBuffer, oldBuffer;
+				if(try{XQ.globalBufferDict.at(poolName)[0][popup.value]}.notNil, {
 				filepath = XQ.globalBufferDict.at(poolName)[0][popup.value].path;
 				selStart = XQ.globalBufferDict.at(poolName)[1][popup.value][0];
 				selEnd = selStart + XQ.globalBufferDict.at(poolName)[1][popup.value][1]-1;
@@ -334,22 +335,25 @@ fileListPopup.add(GUI.popUpMenu.new(win,Rect(190+(i*316), 264, 140, 18))
 				//myBuffer = XQ.globalBufferList[gBufferPoolNum][0][popup.value];
 				if(soundfile.numChannels == 2, {
 				//myTempBuffer = Buffer.readChannel(s, filepath, 0, soundfile.numFrames, [0]);
-					myTempBuffer = Buffer.readChannel(s, filepath, selStart, selEnd, [0]);
+					myTempBuffer = Buffer.readChannel(s, filepath, selStart, selEnd-selStart, [0]);
 				}, {
 				// and make a right size buffer if only part of file is selected
-					myTempBuffer = Buffer.read(s, filepath, selStart, selEnd);
+					myTempBuffer = Buffer.read(s, filepath, selStart, selEnd-selStart);
 				});
-				channelbuffers.at(i, myTempBuffer);
+				oldBuffer = channelbuffers[i];
+				channelbuffers[i] = myTempBuffer;
 				soundfile.close;
 				checkBufLoadTask = Task({
 						inf.do({
 							if(myTempBuffer.numChannels != nil, {
 								synthsList.at(i).set(\buffer, myTempBuffer.bufnum);
+								oldBuffer.free; // not in use any more
 								checkBufLoadTask.stop;
 							});
 							0.1.wait;
 						});
 					}).start;
+				});
 				});
 		);
 
@@ -376,6 +380,10 @@ startStopButt = GUI.button.new(win,Rect(10, 30, 102, 18))
 			.states_([["start",Color.black],["stop",Color.black,XiiColors.onbutton]])
 			.font_(GUI.font.new("Helvetica", 9))			
 			.action_({arg butt; var dictArray;
+				if((butt.value == 1) and: { sndNameList.size == 0 }, {
+					butt.value_(0);
+					XiiAlert("You need to load a buffer for this app to work");
+				}, {
 				dictArray = [paraDict1, paraDict2];
 				fileListPopup.do({arg popup; popup.action.value(popup.value)}); // load monobuf
 				if(butt.value == 1, {
@@ -404,6 +412,7 @@ startStopButt = GUI.button.new(win,Rect(10, 30, 102, 18))
 				},{
 					synthsList.do(_.free);
 					synthsList = List.new;
+				});
 				});
 			});
 
@@ -471,7 +480,8 @@ startStopButt = GUI.button.new(win,Rect(10, 30, 102, 18))
 	updatePoolMenu {
 		var pool, poolindex, poolnamesarray;
 		poolnamesarray = XQ.globalBufferDict.keys.asArray.sort;
-		pool = selbPool.items.at(selbPool.value);  
+		if(poolnamesarray == [], { poolnamesarray = ["no pool"] });
+		pool = selbPool.items.at(selbPool.value ? 0);  
 		selbPool.items_(poolnamesarray);
 		poolindex = selbPool.items.indexOf(pool);
 		if(poolindex == nil, {

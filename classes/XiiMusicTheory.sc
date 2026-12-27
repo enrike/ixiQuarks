@@ -114,10 +114,10 @@ XiiMusicTheory {
 				})
 				.keyDownAction_({arg view, key, mod, unicode; 
 					if (unicode == 13, { play.valueAction_(1) });
-					if (unicode == 16rF700, { view.valueAction_(view.value+1) });
-					if (unicode == 16rF703, { view.valueAction_(view.value+1) });
-					if (unicode == 16rF701, { view.valueAction_(view.value-1) });
-					if (unicode == 16rF702, { view.valueAction_(view.value-1) });
+					if (unicode == 16rF700, { view.valueAction_((view.value+1).min(view.items.size-1)) });
+					if (unicode == 16rF703, { view.valueAction_((view.value+1).min(view.items.size-1)) });
+					if (unicode == 16rF701, { view.valueAction_((view.value-1).max(0)) });
+					if (unicode == 16rF702, { view.valueAction_((view.value-1).max(0)) });
 				});
 
 		
@@ -138,10 +138,10 @@ XiiMusicTheory {
 				})
 				.keyDownAction_({arg view, key, mod, unicode; 
 					if (unicode == 13, { play.valueAction_(1) });
-					if (unicode == 16rF700, { view.valueAction_(view.value+1) });
-					if (unicode == 16rF703, { view.valueAction_(view.value+1) });
-					if (unicode == 16rF701, { view.valueAction_(view.value-1) });
-					if (unicode == 16rF702, { view.valueAction_(view.value-1) });
+					if (unicode == 16rF700, { view.valueAction_((view.value+1).min(view.items.size-1)) });
+					if (unicode == 16rF703, { view.valueAction_((view.value+1).min(view.items.size-1)) });
+					if (unicode == 16rF701, { view.valueAction_((view.value-1).max(0)) });
+					if (unicode == 16rF702, { view.valueAction_((view.value-1).max(0)) });
 				});
 
 		OSCIIRadioButton.new(win, Rect(680, 10, 12, 12), "play mode")
@@ -159,7 +159,7 @@ XiiMusicTheory {
 
 		play = GUI.button.new(win,Rect(680,31,60,16))
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["play scale", Color.black]])
+			.states_([["play chord", Color.black]])
 			.action_({
 				var tempchord;
 				chord.postln;

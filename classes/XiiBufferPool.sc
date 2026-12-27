@@ -148,6 +148,7 @@ XiiBufferPool {
 			.canFocus_(false)
 			.action_({ arg butt; var fileindex, filename;
 				fileindex = txtv.value;
+				if(fileindex.notNil and: { fileindex < bufferListNames.size }, {
 				filename = txtv.items[txtv.value];
 //				[\filename, filename].postln;
 //				soundFileWindowsList.do(_.close);
@@ -171,7 +172,8 @@ XiiBufferPool {
 				fileramarray.removeAt(fileindex);
 				ramview.string_((fileramarray.sum/1000/1000).round(0.01));
 				soundFileWindowsList.do({arg view; if(view.filename==filename, {view.close; }) });
-				txtv.value_(fileindex-1);
+				if(bufferListNames.size > 0, { txtv.value_((fileindex-1).max(0)) });
+				});
 			});	
 				
 		folderButt = GUI.button.new(win, Rect(117, 167, 55, 18))

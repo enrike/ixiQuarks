@@ -382,10 +382,10 @@ XiiQuarks {
 			})
 			// KEYCODE HERE AT THE END WILL MAKE IT Qt COMPATIBLE
 			.keyDownAction_({arg view, char, modifiers, unicode, keycode;
-				if (unicode == 16rF700, { typesview.valueAction = typesview.value - 1;  });
+				if (unicode == 16rF700, { typesview.valueAction = (typesview.value - 1).max(0);  });
 				if (unicode == 16rF703, { txtv.focus(true); });
-				if (unicode == 16rF701, { typesview.valueAction = typesview.value + 1;  });
-				if (unicode == 16rF702, { typesview.valueAction = typesview.value - 1;  });
+				if (unicode == 16rF701, { typesview.valueAction = (typesview.value + 1).min(typesview.items.size-1);  });
+				if (unicode == 16rF702, { typesview.valueAction = (typesview.value - 1).max(0);  });
 			});
 
 		if(GUI.id == \cocoa, {	typesview.focusColor_(XiiColors.darkgreen.alpha_(0.9)) });
@@ -482,9 +482,9 @@ XiiQuarks {
 					widgetCodeString = "Xii"++widget++".new(Server.default,"++channels++")";
 					XQ.globalWidgetList.add(widgetCodeString.interpret);
 				});
-				if (unicode == 16rF700, { txtv.valueAction = txtv.value - 1;  });
-				if (unicode == 16rF703, { txtv.valueAction = txtv.value + 1;  });
-				if (unicode == 16rF701, { txtv.valueAction = txtv.value + 1;  });
+				if (unicode == 16rF700, { txtv.valueAction = (txtv.value - 1).max(0);  });
+				if (unicode == 16rF703, { txtv.valueAction = (txtv.value + 1).min(txtv.items.size-1);  });
+				if (unicode == 16rF701, { txtv.valueAction = (txtv.value + 1).min(txtv.items.size-1);  });
 				if (unicode == 16rF702, { typesview.focus(true);  });
 			});
 			

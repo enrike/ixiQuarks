@@ -91,9 +91,11 @@ codeList = params[0];
 			.states_([["delete code", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({
-				templateCodeDict.removeAt(templatePop.items[templatePop.value].asSymbol);
+				if(templatePop.items.size > 0, {
+				templateCodeDict.removeAt(templatePop.items[templatePop.value ? 0].asSymbol);
 				templatePop.items_(templateCodeDict.keys.asArray.sort);
 				templateCodeDict.writeArchive(XQ.preferencesPath("livecodetemplate.ixi")); 
+				});
 			});
 	
 	templatePop = PopUpMenu(win, Rect(422, 340, 100, 16))

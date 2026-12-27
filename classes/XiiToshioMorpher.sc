@@ -374,7 +374,7 @@ XiiToshioMorpher {
 			.canFocus_(false)
 			.background_(Color.white)
 			.action_({ arg popup;
-				if(statespop.items.size > 0, { // if there are any states
+				if(stateDict.at(popup.items[popup.value].asSymbol).notNil, { // if there are any states
 					params = stateDict.at(popup.items[popup.value].asSymbol).deepCopy;
 					
 					toshioNodeSampleIndexArray = params[0].deepCopy;
@@ -393,11 +393,11 @@ XiiToshioMorpher {
 					});			
 					temposl.valueAction_(tempo);
 					timermoderadio.valueAction_(timermode);
-					playmodepopup.valueAction_(playmodepopup.items[playmode]);
+					playmodepopup.valueAction_(playmode);
 					loopmoderadio.valueAction_(loopmode.booleanValue);
 					volslider.valueAction_(volume);
 					thresholdslider.valueAction_(threshold);
-					outbuspop.valueAction_(outbus);
+					outbuspop.valueAction_((outbus/2).asInteger); // outbus is a bus number
 					threshradio.valueAction_(threshbool);
 					
 					// XXX and refresh the userview
@@ -448,6 +448,8 @@ XiiToshioMorpher {
 			.canFocus_(false)
 			.action_({
 				statesArray = [];
+				stateDict.clear;
+				stateNum = 0;
 				statespop.items_(["states"]);
 				statespop.value_(0);
 			});
@@ -590,7 +592,7 @@ XiiToshioMorpher {
 			.font_(GUI.font.new("Helvetica", 9))
 			.items_(XiiACDropDownChannels.getStereoChnList)
 			.background_(Color.new255(255, 255, 255))
-			.value_(params[8])
+			.value_((params[8]/2).asInteger)
 			.action_({ arg popup;
 				outbus = popup.value * 2;
 				agentArray.do({arg agent; agent.setOutbus_(outbus) });

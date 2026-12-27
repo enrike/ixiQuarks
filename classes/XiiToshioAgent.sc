@@ -111,7 +111,7 @@ XiiToshioAgent {
 	setTempo_{arg temp;
 		//"setting tempo : ".post; tempo.postln;
 		tempo = temp;
-		try{ clock.tempo_(tempo) };
+		if(clock.notNil and: { clock.isRunning }, { clock.tempo_(tempo) });
 	}
 	
 	kill {

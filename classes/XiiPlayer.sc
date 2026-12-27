@@ -13,7 +13,7 @@ XiiPlayer {
 		var txtv, refreshButton, playButton, r, filename, timeText, secTask;
 		var soundfile, player, buffer, task, volSlider, openButton, volume;
 		var folderSounds, addedSounds, addedSoundNames, sounds, soundNames;
-		var cmdPeriodFunc, group, openFolderButton;
+		var cmdPeriodFunc, group, openFolderButton, updateList;
 		
 		addedSounds = []; // Cocoa dialog will fill this.
 		addedSoundNames = [];
@@ -47,6 +47,14 @@ XiiPlayer {
 					.font_(GUI.font.new("Helvetica", 12))
 					.string_("00:00");
 					
+		// paths and names have to stay in the same order
+		updateList = {
+			folderSounds = XQ.soundsPath("*").pathMatch; // the default sounds folder
+			sounds = folderSounds ++ addedSounds;
+			soundNames = sounds.collect({arg path; path.basename.splitext[0] });
+			txtv.items_(soundNames);
+		};
+
 		txtv = GUI.listView.new(win, Rect(10,10, 200, 110))
 			.items_(soundNames)
 			.background_(Color.new255(155, 205, 155, 60))
@@ -54,8 +62,10 @@ XiiPlayer {
 			.selectedStringColor_(Color.black)
 			.value_(folderSounds.loop({arg snd, i, break; if(snd == soundfile, { break.(i) }) }))
 			.action_({ arg sbs;
-				soundfile = sounds[sbs.value];
-				params[2] = soundfile;
+				if(sbs.value.notNil, { // nil in an empty list
+					soundfile = sounds[sbs.value];
+					params[2] = soundfile;
+				});
 			})
 			.canReceiveDragHandler_(true)
 			.receiveDragHandler_({ 
@@ -71,9 +81,7 @@ XiiPlayer {
 				//if(folderSounds[0]==".DS_Store", {folderSounds.removeAt(0)});
 				//folderSounds = folderSounds.collect({|path| path.basename});
 				
-				soundNames = soundNames ++ addedSoundNames;
-				sounds = folderSounds ++ addedSounds;
-				txtv.items_(soundNames);
+				updateList.value;
 				if(sounds.size == 1, {
 					soundfile = sounds[0];
 				});
@@ -97,16 +105,7 @@ XiiPlayer {
 			.states_([["Refresh",Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({ 
-				//folderSounds = Cocoa.getPathsInDirectory("sounds/ixiquarks");
-				folderSounds = XQ.soundsPath("*").pathMatch; // the default sounds folder
-				sounds = folderSounds ++ addedSounds;
-				
-				folderSounds = folderSounds.collect({|path| path.basename});
-				if(folderSounds[0]==".DS_Store", {folderSounds.removeAt(0)});
-				soundNames = folderSounds.copy ++ addedSoundNames;
-				// take the file extension away
-				soundNames = soundNames.collect({arg snd; snd.splitext[0]; });
-				txtv.items_(soundNames);
+				updateList.value;
 			});	
 			
 		openFolderButton = GUI.button.new(win, Rect(147, 130, 18, 18))
@@ -127,12 +126,7 @@ XiiPlayer {
 						addedSoundNames = addedSoundNames.add(p.basename);
 					});
 					
-					//folderSounds = Cocoa.getPathsInDirectory("sounds/ixiquarks");
-					folderSounds = XQ.soundsPath("*").pathMatch;
-					if(folderSounds[0]==".DS_Store", {folderSounds.removeAt(0)});
-					folderSounds = folderSounds.collect({|path| path.basename});
-					sounds = folderSounds ++ addedSounds;
-					txtv.items_(soundNames);
+					updateList.value;
 					if(sounds.size == 1, {
 						soundfile = sounds[0];
 					});

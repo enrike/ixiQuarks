@@ -307,7 +307,12 @@ startButt = GUI.button.new(win, Rect(60, 284, 50, 18))
 	.font_(GUI.font.new("Helvetica", 9))			
 	.action_({arg butt;		
 		if(butt.value == 1, {
-			startPlayFunc.value;
+			if(myTempBuffer.isNil, {
+				butt.value_(0);
+				XiiAlert("You need to load a buffer for this app to work");
+			}, {
+				startPlayFunc.value;
+			});
 		},{
 			synth.free;
 			refreshClock.stop;
@@ -372,8 +377,11 @@ startIndexDrawClock = {
 		0.1.wait;
 		inf.do({
 			var ind;
+			// there may be no sound loaded yet
+			if(myTempBuffer.notNil and: { myTempBuffer.numFrames.notNil }, {
 			ind = (rate * ((Main.elapsedTime-time)*s.sampleRate)%(myTempBuffer.numFrames));
-			{try{bufPlot.setIndex_(ind/(64.852*bufSec))}}.defer;
+			{try{bufPlot.setIndex_((ind/myTempBuffer.numFrames)*680)}}.defer;
+			});
 			0.1.wait;
 		});
 	}).play;
@@ -534,7 +542,7 @@ setPlayFunc.value(1);
 				.font_(GUI.font.new("Helvetica", 9))
 				.background_(Color.white)
 				.canFocus_(false)
-				.action_({ arg ch; var inbus;
+				.action_({ arg ch;
 					inbus = ch.value * 2;
 				});
 

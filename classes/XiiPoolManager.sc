@@ -38,16 +38,19 @@ XiiPoolManager {
 			.font_(GUI.font.new("Helvetica", 9))
 			.states_([["delete pool", Color.black]])
 			.action_({
-				bufferDict.removeAt(selPool.items[selPool.value].asSymbol);
-				selPool.items_(bufferDict.keys.asArray);
-				bufferDict.writeArchive(XQ.preferencesPath("bufferPools.ixi"));
+				if(selPool.value.notNil and: { selPool.items.size > 0 }, {
+					bufferDict.removeAt(selPool.items[selPool.value].asSymbol);
+					selPool.items_(bufferDict.keys.asArray);
+					bufferDict.writeArchive(XQ.preferencesPath("bufferPools.ixi"));
+				});
 			});
 
 		loadPool = GUI.button.new(win, Rect(82, 27, 67, 16))
 			.font_(GUI.font.new("Helvetica", 9))
 			.states_([["load pool", Color.black]])
 			.action_({
-				if(bufferDict.at(selPool.items[selPool.value]) != nil, {
+				if(selPool.value.notNil and: { selPool.items.size > 0 }
+					and: { bufferDict.at(selPool.items[selPool.value]) != nil }, {
 				
 					XQ.globalWidgetList.add(
 						// here sending bufferpaths and selection array

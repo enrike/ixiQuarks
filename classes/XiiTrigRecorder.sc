@@ -87,7 +87,7 @@ XiiTrigRecorder {
 			.font_(GUI.font.new("Helvetica", 9))
 				.states_([["file",Color.black]])
 				.action_({arg butt;
-					CocoaDialog.savePanel({ arg path;
+					Dialog.savePanel({ arg path;
 						filepath = path;
 						if(filepath.contains(".aif").not, {filepath = filepath++".aif"});
 					},{

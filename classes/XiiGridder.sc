@@ -674,7 +674,7 @@ params = if(setting.isNil, {[1, 0, 12, 4000, 1, 120, 1, 0, 0, 1, 0]}, {setting[2
 				.font_(GUI.font.new("Helvetica", 9))
 				.background_(Color.white)
 				.canFocus_(false)
-				.action_({ arg ch; var inbus;
+				.action_({ arg ch;
 					inbus = ch.value * 2;
 				});
 
