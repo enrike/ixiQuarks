@@ -138,7 +138,7 @@ XiiPlayer {
 		playButton = GUI.button.new(win, Rect(160, 158, 50, 18))
 			.states_([["Play",Color.black], ["Stop",Color.black,XiiColors.onbutton]])
 			.font_(GUI.font.new("Helvetica", 9))
-			.action_({ arg butt; var a, chNum, dur, filepath, pFunc;
+			.action_({ arg butt; var a, chNum, dur, filepath, pFunc, fileRate;
 				if(txtv.items.size > 0, {
 					[\soundfile, soundfile].postln;
 					if(PathName(soundfile).isFolder.not, {
@@ -148,18 +148,19 @@ XiiPlayer {
 						a.openRead(soundfile);
 						chNum = a.numChannels;
 						//[\chNum, chNum].postln;
-						dur = (a.numFrames/s.sampleRate); // get the duration - add / chNum
+						fileRate = a.sampleRate/s.sampleRate;
+						dur = a.numFrames/a.sampleRate; // get the duration
 						a.close;											buffer = Buffer.cueSoundFile(s, soundfile, 0, chNum);
 						// play it
 						task = Task({
 							inf.do({ 	
 								if(chNum == 1, {
 									player = Synth(\xiiPlayer1, 
-									[\outbus, outbus, \bufnum, buffer.bufnum, \vol, volume],
+									[\outbus, outbus, \bufnum, buffer.bufnum, \vol, volume, \rate, fileRate],
 									group, \addToHead);
 									}, {
 									player = Synth(\xiiPlayer2, 
-									[\outbus, outbus, \bufnum, buffer.bufnum, \vol, volume],
+									[\outbus, outbus, \bufnum, buffer.bufnum, \vol, volume, \rate, fileRate],
 									group, \addToHead);
 									});
 								dur.wait; 

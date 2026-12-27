@@ -73,7 +73,7 @@ XiiBufferOnsetPlot {
 		onsetTimesList = List.new;
 		thresh = 0.3;
 		
-		if(array.size == 0, { ^this }); // the buffer was freed while loading
+		if((array.size == 0) or: { numChannels.isNil }, { ^this }); // the buffer was freed while loading
 		bounds = argbounds ?  Rect(10, 5, 715, 300);
 		chanPlotter = List.new;
 		width = bounds.width-8;
@@ -95,7 +95,7 @@ XiiBufferOnsetPlot {
 				val[i] = x.linlin(0.0, 1.0, 0.0, 1.0);
 				if(val[i] > thresh, {
 					onsetsList.add( Point(bounds.left+i, val[i]) );
-					onsetTimesList.add( (i/zoom)/Server.default.sampleRate  ); // frames
+					onsetTimesList.add( (i/zoom)/(theBuffer.sampleRate ? Server.default.sampleRate)  ); // frames
 				});
 			};
 			chanArray[j] = val;
@@ -167,7 +167,7 @@ XiiBufferOnsetPlot {
 				val[i] = x.linlin(0.0, 1.0, 0.0, 1.0);
 				if((val[i] > thresh) && (((i+bounds.left)-onsetsList.last.x).abs > mingap), {
 					onsetsList.add(Point((3+bounds.left)+(i*1.002), (bounds.height+3)-(val[i]*bounds.height)));
-					onsetTimesList.add( (i/zoom)/Server.default.sampleRate  );
+					onsetTimesList.add( (i/zoom)/(theBuffer.sampleRate ? Server.default.sampleRate)  );
 				});
 			});
 			chanArray[j] = val;
@@ -178,6 +178,7 @@ XiiBufferOnsetPlot {
 	}
 	
 	drawOnsets {
+		if(win.isNil, { ^this }); // not drawn yet
 		win.drawFunc_({
 			Pen.width = 1;
 			onsetsList.do({arg point, i;
@@ -194,6 +195,7 @@ XiiBufferOnsetPlot {
 	}
 	
 	drawFFTMushrooms {arg fftOnsets;
+		if(win.isNil, { ^this }); // not drawn yet
 		win.drawFunc_({
 			Pen.width = 1;
 			fftOnsets.do({arg point, i; 

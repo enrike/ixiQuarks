@@ -125,9 +125,9 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 					
 					if(sndfileview.selectionSize(0) < 10, {
 					 	end = soundfile.numFrames; // used to be -1 but that's a bug in LoopBuf
-						seltime = (soundfile.numFrames-start)/Server.default.sampleRate;
+						seltime = (soundfile.numFrames-start)/soundfile.sampleRate;
 					}, { 
-						seltime = sndfileview.selections[0][1]/Server.default.sampleRate;
+						seltime = sndfileview.selections[0][1]/soundfile.sampleRate;
 					});
 					synth.free;
 					if(loop == false, {
@@ -229,9 +229,9 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 				
 				if(sndfileview.selectionSize(0) < 10, {
 				 	end = soundfile.numFrames; // used to be -1 but that's a bug in LoopBuf
-					seltime = (soundfile.numFrames-start)/Server.default.sampleRate;
+					seltime = (soundfile.numFrames-start)/soundfile.sampleRate;
 				}, { 
-					seltime = sndfileview.selections[0][1]/Server.default.sampleRate;
+					seltime = sndfileview.selections[0][1]/soundfile.sampleRate;
 				});
 
 				if(synthRunFlag, {	
@@ -372,9 +372,9 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 				end = start + sndfileview.selectionSize(0); // end of the selection
 				if(sndfileview.selectionSize(0) < 10, {
 				 	end = soundfile.numFrames-1;
-					seltime = (soundfile.numFrames-start)/Server.default.sampleRate;
+					seltime = (soundfile.numFrames-start)/soundfile.sampleRate;
 				}, { 
-					seltime = sndfileview.selections[0][1]/Server.default.sampleRate;
+					seltime = sndfileview.selections[0][1]/soundfile.sampleRate;
 				});
  				if(butt.value == 1, {
  					synthRunFlag = true;
@@ -440,7 +440,7 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 						sndfileview.timeCursorPosition_(start+pos)
 					})
 					}.defer;
-					pos = pos + (Server.default.sampleRate/10);
+					pos = pos + (soundfile.sampleRate/10);
 					0.1.wait;
 				});
 			}, {			// looping
@@ -458,7 +458,7 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 					})
 					}.defer;
 
-					pos = pos + (Server.default.sampleRate/10);
+					pos = pos + (soundfile.sampleRate/10);
 					//{sndfileview.timeCursorPosition_(start+pos)}.defer;
 					0.1.wait;
 				});

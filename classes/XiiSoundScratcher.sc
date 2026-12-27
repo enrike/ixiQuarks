@@ -176,8 +176,8 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 								\outbus, outbus,
 								\dur, graindur,
 								\trate, graindensity.reciprocal * rateMultiplier,
-								\left, ((endPoint.x.min(startPoint.x)/680)*myTempBuffer.numFrames)/s.sampleRate,
-								\right, ((endPoint.x.max(startPoint.x)/680)*myTempBuffer.numFrames)/s.sampleRate,
+								\left, ((endPoint.x.min(startPoint.x)/680)*myTempBuffer.numFrames)/myTempBuffer.sampleRate,
+								\right, ((endPoint.x.max(startPoint.x)/680)*myTempBuffer.numFrames)/myTempBuffer.sampleRate,
 								\ratelow, ((endPoint.y.max(startPoint.y)/340) - 1).abs+0.5, // 680
 								\ratehigh, ((endPoint.y.min(startPoint.y)/340) - 1).abs+0.5,
 								\vol, meanpressure,
@@ -191,7 +191,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 								\outbus, outbus,
 								\dur, graindur,
 								\trate, graindensity.reciprocal * rateMultiplier,
-								\left, ((endPoint.x.min(startPoint.x)/680)*myTempBuffer.numFrames)/s.sampleRate,
+								\left, ((endPoint.x.min(startPoint.x)/680)*myTempBuffer.numFrames)/myTempBuffer.sampleRate,
 								\rate, (((endPoint.y.max(startPoint.y)/340) - 1).abs+0.5 +
 								 ((endPoint.y.min(startPoint.y)/340) - 1).abs+0.5) / 2,
 								\vol, meanpressure,
@@ -643,8 +643,8 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 						proparray[0].top = 15+(300.rand);
 					});
 					grainCircleSynthList.do({arg synth, i;
-					synth.set(\left, ((circleList[i][0].left/680)*myTempBuffer.numFrames)/s.sampleRate);
-					synth.set(\right,(((circleList[i][0].left+circleList[i][0].width)/680)*myTempBuffer.numFrames)/s.sampleRate);
+					synth.set(\left, ((circleList[i][0].left/680)*myTempBuffer.numFrames)/myTempBuffer.sampleRate);
+					synth.set(\right,(((circleList[i][0].left+circleList[i][0].width)/680)*myTempBuffer.numFrames)/myTempBuffer.sampleRate);
 					// if the synth is graincircle
 					synth.set(\ratelow, ((circleList[i][0].top/340) - 1).abs+0.5);
 					synth.set(\ratehigh, (((circleList[i][0].top+circleList[i][0].height)/340) - 1).abs+0.5);

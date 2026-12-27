@@ -460,7 +460,7 @@ startStopButt = GUI.button.new(win,Rect(10, 30, 102, 18))
 				XQ.globalBufferDict.at(poolName)[0].do({arg buffer, i;
 					sndNameList = sndNameList.add(buffer.path.basename);
 					bufferList.add(buffer.bufnum);
-					sampleDurList.add(XQ.globalBufferDict.at(poolName)[1][i]/s.sampleRate);
+					sampleDurList.add(XQ.globalBufferDict.at(poolName)[1][i]/(buffer.sampleRate ? s.sampleRate));
 					// put the new sounds into popupmenus
 					fileListPopup[0].items_(sndNameList);
 					fileListPopup[1].items_(sndNameList);

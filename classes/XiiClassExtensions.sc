@@ -213,25 +213,27 @@ a.path_(XQ.soundsPath("aaa.aif"))
 
 */
 	
+	// the file is copied with its own sample rate (Buffer.alloc would give it that of the server)
 	crop {arg startFrame, numFrames, overwrite=false, action, newpath;
-		var cond, tempbuf, tempbufnum, newbuf;
-		cond = Condition.new;
+		var file, data, rate, channels;
+		file = SoundFile.openRead(this.path);
+		if(file.isNil, { ("could not open " ++ this.path).warn; ^this });
+		rate = file.sampleRate;
+		channels = file.numChannels;
+		data = FloatArray.newClear(numFrames.min(file.numFrames-startFrame).asInteger * channels);
+		file.seek(startFrame.asInteger, 0);
+		file.readData(data);
+		file.close;
+		if(overwrite, { newpath = this.path }, { newpath = newpath ? (this.path.splitext[0]++"_CR.aif") });
+		file = SoundFile.new.headerFormat_("AIFF").sampleFormat_(XQ.pref.bitDepth)
+			.numChannels_(channels).sampleRate_(rate);
+		if(file.openWrite(newpath).not, { ("could not write " ++ newpath).warn; ^this });
+		file.writeData(data);
+		file.close;
+		this.path_(newpath);
 		Routine.run {
-			tempbuf = Buffer.alloc(server, numFrames, numChannels);
-			server.sync(cond);
-			this.copyData(tempbuf, 0, startFrame, numFrames);
-			newbuf = Buffer.alloc(server, tempbuf.numFrames, tempbuf.numChannels, bufnum:bufnum);
-			server.sync(cond);
-			tempbuf.copyData(newbuf);
-			tempbuf.free;	
-			tempbuf = nil;
-			if(overwrite, { 
-				newbuf.write(this.path, "AIFF", XQ.pref.bitDepth) 
-			}, {
-				newpath = if(newpath.isNil, {newpath = this.path.splitext[0]++"_CR.aif"});
-				newbuf.write(newpath, "AIFF", XQ.pref.bitDepth);
-				this.path_(newpath);
-			});
+			server.sendMsg("/b_allocRead", bufnum, newpath, 0, -1);
+			server.sync;
 			this.updateInfo(action); // update so the buffer object has the new buffer info
 		};
 	}

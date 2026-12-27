@@ -199,11 +199,8 @@ XiiToshioAgent {
 							selEnd2 = selStart2 + XQ.selections(poolName)[oldsample-1][1];
 						});
 						
-						soundDur = if((selEnd1-selStart1) > (selEnd2-selStart2), {
-								(selEnd1-selStart1)/server.sampleRate;
-							},{
-								(selEnd2-selStart2)/server.sampleRate;
-							});
+						soundDur = max((selEnd1-selStart1)/(oldBuffer.sampleRate ? server.sampleRate),
+								(selEnd2-selStart2)/(newBuffer.sampleRate ? server.sampleRate));
 //						[\soundDur, soundDur].postln;
 //						[\timermode, timermode].postln;
 //						[\loopmode, loopmode].postln;
@@ -290,7 +287,7 @@ XiiToshioAgent {
 								selEnd1 = selStart1 + XQ.selections(poolName)[newsample-1][1];
 							});
 //							"SEL END : ".post; selEnd1.postln;
-							soundDur = (selEnd1-selStart1)/server.sampleRate;
+							soundDur = (selEnd1-selStart1)/(newBuffer.sampleRate ? server.sampleRate);
 							envDur = if(timermode == \timer, {
 								if(loopmode, {
 //									"Loopmode is TRUE: using tempo.reciprocal".postln;
@@ -346,11 +343,8 @@ XiiToshioAgent {
 							selEnd2 = selStart2 + XQ.selections(poolName)[oldsample-1][1];
 						});
 						
-						soundDur = if((selEnd1-selStart1) > (selEnd2-selStart2), {
-								(selEnd1-selStart1)/server.sampleRate;
-							},{
-								(selEnd2-selStart2)/server.sampleRate;
-							});
+						soundDur = max((selEnd1-selStart1)/(oldBuffer.sampleRate ? server.sampleRate),
+								(selEnd2-selStart2)/(newBuffer.sampleRate ? server.sampleRate));
 //						[\soundDur, soundDur].postln;
 //						[\timermode, timermode].postln;
 //						[\loopmode, loopmode].postln;
@@ -445,11 +439,8 @@ XiiToshioAgent {
 							selEnd2 = selStart2 + XQ.selections(poolName)[oldsample-1][1];
 						});
 						
-						soundDur = if((selEnd1-selStart1) > (selEnd2-selStart2), {
-								(selEnd1-selStart1)/server.sampleRate;
-							},{
-								(selEnd2-selStart2)/server.sampleRate;
-							});
+						soundDur = max((selEnd1-selStart1)/(oldBuffer.sampleRate ? server.sampleRate),
+								(selEnd2-selStart2)/(newBuffer.sampleRate ? server.sampleRate));
 //						[\soundDur, soundDur].postln;
 //						[\timermode, timermode].postln;
 //						[\loopmode, loopmode].postln;
@@ -544,11 +535,8 @@ XiiToshioAgent {
 							selEnd2 = selStart2 + XQ.selections(poolName)[oldsample-1][1];
 						});
 						
-						soundDur = if((selEnd1-selStart1) > (selEnd2-selStart2), {
-								(selEnd1-selStart1)/server.sampleRate;
-							},{
-								(selEnd2-selStart2)/server.sampleRate;
-							});
+						soundDur = max((selEnd1-selStart1)/(oldBuffer.sampleRate ? server.sampleRate),
+								(selEnd2-selStart2)/(newBuffer.sampleRate ? server.sampleRate));
 //						[\soundDur, soundDur].postln;
 //						[\timermode, timermode].postln;
 //						[\loopmode, loopmode].postln;
@@ -643,11 +631,8 @@ XiiToshioAgent {
 							selEnd2 = selStart2 + XQ.selections(poolName)[oldsample-1][1];
 						});
 						
-						soundDur = if((selEnd1-selStart1) > (selEnd2-selStart2), {
-								(selEnd1-selStart1)/server.sampleRate;
-							},{
-								(selEnd2-selStart2)/server.sampleRate;
-							});
+						soundDur = max((selEnd1-selStart1)/(oldBuffer.sampleRate ? server.sampleRate),
+								(selEnd2-selStart2)/(newBuffer.sampleRate ? server.sampleRate));
 //						[\soundDur, soundDur].postln;
 //						[\timermode, timermode].postln;
 //						[\loopmode, loopmode].postln;

@@ -92,7 +92,7 @@ XiiBufferPlot {
 	
 	initGUI {arg array, argwindow, argbounds, numChannels, discrete;
 	
-		if(array.size == 0, { ^this }); // the buffer was freed while loading
+		if((array.size == 0) or: { numChannels.isNil }, { ^this }); // the buffer was freed while loading
 		bounds = argbounds ?  Rect(10, 5, 715, 300);
 		chanPlotter = List.new;
 		width = bounds.width-8;

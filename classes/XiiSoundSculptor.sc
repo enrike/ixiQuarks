@@ -195,7 +195,7 @@ XiiSoundSculptor {
 									selStart = XQ.globalBufferDict.at(poolName)[1][popup.value][0];
 									selNumFrames =  XQ.globalBufferDict.at(poolName)[1][popup.value][1];
 									selEnd = selStart + selNumFrames;
-									soundDur = (selNumFrames-selStart)/Server.default.sampleRate;
+									soundDur = selNumFrames/(selBuffer.sampleRate ? Server.default.sampleRate);
 									
 									soundfile = SoundFile.new;
 									soundfile.openRead(filepath);
@@ -559,7 +559,7 @@ XiiSoundSculptor {
 							sndfileview.timeCursorPosition_(pos)
 						})
 						}.defer;
-						pos = pos + ((Server.default.sampleRate/20)*pitch);
+						pos = pos + ((selBuffer.sampleRate/20)*pitch);
 						0.05.wait;
 					});
 				});

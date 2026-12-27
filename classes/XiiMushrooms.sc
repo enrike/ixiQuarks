@@ -76,7 +76,7 @@ synthDefPrototype =
 oscResponder =  XiiOSCresponder(s.addr,'/tr',{ arg thistime, responder, msg;
 	if(msg[2] == 840, {
 		if(freqAnalysisFlag, {	// analysing sound
-			fftOnsets.add( Point(	120+((thistime-time)/((myTempBuffer.numFrames/s.sampleRate)/680)), 
+			fftOnsets.add( Point(	120+((thistime-time)/((myTempBuffer.numFrames/(myTempBuffer.sampleRate ? s.sampleRate))/680)), 
 								305-(msg[3]*550)) );  
 		}, {	// playing sound
 			freq = 200+(msg[3]*1000);
@@ -219,7 +219,7 @@ analyseBufButt = GUI.button.new(win, Rect(60, 130, 50, 18))
 				{bufPlot.drawOnsets}.defer;
 				1.wait;
 				onsetFramesList = bufPlot.getOnsetTimesList;
-				onsetFramesList.add((myTempBuffer.numFrames/s.sampleRate));
+				onsetFramesList.add((myTempBuffer.numFrames/(myTempBuffer.sampleRate ? s.sampleRate)));
 				// convert times into waits
 				onsetWaits = onsetFramesList.collect({arg item, i; 
 								if(i==0, 
@@ -237,7 +237,7 @@ analyseBufButt = GUI.button.new(win, Rect(60, 130, 50, 18))
 							\endloop, myTempBuffer.numFrames,
 							\fftbuf, fftbuf.bufnum, \trackbuf, trackbuf.bufnum, \amp, amp]);
 					if(drawIndexFlag == true, { startIndexDrawClock.value; });
-				SystemClock.sched(myTempBuffer.numFrames/s.sampleRate, {
+				SystemClock.sched(myTempBuffer.numFrames/(myTempBuffer.sampleRate ? s.sampleRate), {
 						analysisSynth.free; 
 						freqAnalysisFlag = false;
 						indexDrawClock.stop;
@@ -325,7 +325,7 @@ startButt = GUI.button.new(win, Rect(60, 284, 50, 18))
 startPlayFunc = {
 	var onsetsList;
 	onsetsList = bufPlot !? { bufPlot.getOnsetsList }; // the plot is created with a delay
-	 bufSec = (myTempBuffer.numFrames/myTempBuffer.numChannels)/s.sampleRate;
+	 bufSec = (myTempBuffer.numFrames/myTempBuffer.numChannels)/(myTempBuffer.sampleRate ? s.sampleRate);
 	 time = Main.elapsedTime;
 	if(freqAnalysisFlag == false, {
 		if(drawIndexFlag == true, { startIndexDrawClock.value; });
@@ -379,7 +379,7 @@ startIndexDrawClock = {
 			var ind;
 			// there may be no sound loaded yet
 			if(myTempBuffer.notNil and: { myTempBuffer.numFrames.notNil }, {
-			ind = (rate * ((Main.elapsedTime-time)*s.sampleRate)%(myTempBuffer.numFrames));
+			ind = (rate * ((Main.elapsedTime-time)*(myTempBuffer.sampleRate ? s.sampleRate))%(myTempBuffer.numFrames));
 			{try{bufPlot.setIndex_((ind/myTempBuffer.numFrames)*680)}}.defer;
 			});
 			0.1.wait;

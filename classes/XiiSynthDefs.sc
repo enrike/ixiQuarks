@@ -50,7 +50,7 @@ XiiSynthDefs {
 			sineenv = EnvGen.kr(Env.sine(dur, vol), doneAction:2);
 			percenv = EnvGen.kr(Env.perc(0.001, dur*2, vol), doneAction:2);
 			env = Select.kr(envType, [sineenv, percenv]);
-			signal = PlayBuf.ar(1, bufnum, rate, 1.0, pos) * env ;
+			signal = PlayBuf.ar(1, bufnum, rate*BufRateScale.kr(bufnum), 1.0, pos) * env ;
 			Out.ar(outbus, Pan2.ar(signal, Rand(-0.75, 0.75)));
 		});
 		
@@ -87,12 +87,12 @@ XiiSynthDefs {
 		// --- the XiiPlayer --- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!! DiskIn
 		
 		
-		this.define(\xiiPlayer1, { arg outbus = 0, bufnum = 0, vol=0;
-			Out.ar(outbus, (DiskIn.ar(1, bufnum) * vol).dup);
+		this.define(\xiiPlayer1, { arg outbus = 0, bufnum = 0, vol=0, rate=1;
+			Out.ar(outbus, (VDiskIn.ar(1, bufnum, rate) * vol).dup);
 		});
 
-		this.define(\xiiPlayer2, { arg outbus = 0, bufnum = 0, vol=0;
-			Out.ar(outbus, DiskIn.ar(2, bufnum) * vol);
+		this.define(\xiiPlayer2, { arg outbus = 0, bufnum = 0, vol=0, rate=1;
+			Out.ar(outbus, VDiskIn.ar(2, bufnum, rate) * vol);
 		});
 
 
@@ -115,7 +115,7 @@ XiiSynthDefs {
 		
 		this.define(\xiiBufPlayerSTEREO, {arg trigID = 10, out=0, bufnum=0, vol=0.0, pan = 1, trig=0, pitch=1.0, startPos=0, endPos= 1000;
 			var updateRate=40, playbuf, ampl, ampr, signal;
-			playbuf = LoopBuf.ar(2, bufnum, pitch, trig, startPos, startPos, endPos) * vol;
+			playbuf = LoopBuf.ar(2, bufnum, pitch*BufRateScale.kr(bufnum), trig, startPos, startPos, endPos) * vol;
 			signal = Balance2.ar(playbuf[0], playbuf[1], pan);
 			ampl = Amplitude.kr(signal.at(0));  
 			ampr = Amplitude.kr(signal.at(1));
@@ -126,7 +126,7 @@ XiiSynthDefs {
 		
 		this.define(\xiiBufPlayerMONO, {arg trigID = 10, out=0, bufnum=0, vol=0.0, pan = 0, trig=0, pitch=1.0, startPos=0, endPos= 1000;
 			var updateRate=40, playbuf, ampl;
-			playbuf = LoopBuf.ar(1, bufnum, pitch, trig, startPos, startPos, endPos) * vol;
+			playbuf = LoopBuf.ar(1, bufnum, pitch*BufRateScale.kr(bufnum), trig, startPos, startPos, endPos) * vol;
 			ampl = Amplitude.kr(playbuf);  
 			SendTrig.kr(Impulse.kr(updateRate), trigID, ampl);
 			SendTrig.kr(Impulse.kr(updateRate), trigID+1, ampl);
@@ -139,16 +139,16 @@ XiiSynthDefs {
 		this.define(\xiiPolyrhythm1x2, {arg outbus=0, bufnum=0, vol=1, pan = 1, 
 								trig=0, pitch=1, startPos=0, endPos= -1;
 			var playbuf, env;
-			env = EnvGen.ar(Env.linen(0.00001, (endPos-startPos)/SampleRate.ir, 0.0001), doneAction:2);
-			playbuf = LoopBuf.ar(1, bufnum, pitch, trig, startPos, startPos, endPos) * vol * env;
+			env = EnvGen.ar(Env.linen(0.00001, (endPos-startPos)/BufSampleRate.ir(bufnum), 0.0001), doneAction:2);
+			playbuf = LoopBuf.ar(1, bufnum, pitch*BufRateScale.kr(bufnum), trig, startPos, startPos, endPos) * vol * env;
 			Out.ar(outbus, playbuf!2);
 		});
 		
 		this.define(\xiiPolyrhythm2x2, {arg outbus=0, bufnum=0, vol=1, pan = 1, 
 								trig=0, pitch=1, startPos=0, endPos= -1;
 			var playbuf, env;
-			env = EnvGen.ar(Env.linen(0.00001, (endPos-startPos)/SampleRate.ir, 0.0001), doneAction:2);
-			playbuf = LoopBuf.ar(2, bufnum, pitch, trig, startPos, startPos, endPos) * vol * env;
+			env = EnvGen.ar(Env.linen(0.00001, (endPos-startPos)/BufSampleRate.ir(bufnum), 0.0001), doneAction:2);
+			playbuf = LoopBuf.ar(2, bufnum, pitch*BufRateScale.kr(bufnum), trig, startPos, startPos, endPos) * vol * env;
 			Out.ar(outbus, playbuf);
 		});
 		
@@ -156,9 +156,9 @@ XiiSynthDefs {
 				startPos=0, endPos= -1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.1, 0.5, 1.0];
 			var playbuf, env, killenv;
 			env = EnvGen.kr(Env.new(levels, times)); // killenv kills because there is no loop:0 in the new LoopBuf
-			killenv = EnvGen.kr(Env.linen(0.00001, (endPos-startPos)/SampleRate.ir, 0.0001), doneAction:2);
+			killenv = EnvGen.kr(Env.linen(0.00001, (endPos-startPos)/BufSampleRate.ir(bufnum), 0.0001), doneAction:2);
 			//playbuf = LoopBuf.ar(1, bufnum, pitch, trig, startPos, endPos, loop:0) * vol * env; // old loopbuf
-			playbuf = LoopBuf.ar(1, bufnum, pitch, trig, startPos, startPos, endPos) * vol * env * killenv;
+			playbuf = LoopBuf.ar(1, bufnum, pitch*BufRateScale.kr(bufnum), trig, startPos, startPos, endPos) * vol * env * killenv;
 			Out.ar(outbus, playbuf!2);
 		});
 
@@ -166,8 +166,8 @@ XiiSynthDefs {
 				startPos=0, endPos= -1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.1, 0.5, 1.0];
 			var playbuf, env, killenv;
 			env = EnvGen.kr(Env.new(levels, times)); // killenv kills because there is no loop:0 in the new LoopBuf
-			killenv = EnvGen.kr(Env.linen(0.00001, (endPos-startPos)/SampleRate.ir, 0.0001), doneAction:2);
-			playbuf = LoopBuf.ar(2, bufnum, pitch, trig, startPos, startPos, endPos) * vol * env * killenv; 
+			killenv = EnvGen.kr(Env.linen(0.00001, (endPos-startPos)/BufSampleRate.ir(bufnum), 0.0001), doneAction:2);
+			playbuf = LoopBuf.ar(2, bufnum, pitch*BufRateScale.kr(bufnum), trig, startPos, startPos, endPos) * vol * env * killenv; 
 			//playbuf = LoopBuf.ar(2, bufnum, pitch, trig, startPos, endPos, loop:0) * vol * env;/ / old loopbuf
 			Out.ar(outbus, playbuf);
 		});
@@ -220,7 +220,7 @@ XiiSynthDefs {
 		this.define(\xiiPrey1x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0,
 			vol=1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.17, 0.4, 0.162]; 
 			var bufplay, env;
-			bufplay = LoopBuf.ar(1, bufnum, rate, 1, startPos, startPos, endPos) * vol;
+			bufplay = LoopBuf.ar(1, bufnum, rate*BufRateScale.kr(bufnum), 1, startPos, startPos, endPos) * vol;
 			//bufplay = PlayBuf.ar(1, bufnum, rate, 1, 1, startPos, 0) * vol;
 			env = EnvGen.kr(Env.new(levels, times), timeScale: timesc, doneAction:2);
 			Out.ar(outbus, (bufplay!2)*env);
@@ -229,7 +229,7 @@ XiiSynthDefs {
 		this.define(\xiiPrey2x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0,
 			vol=1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.17, 0.4, 0.162]; 
 			var bufplay, env;
-			bufplay = LoopBuf.ar(2, bufnum, rate, 1, startPos, startPos, endPos) * vol;
+			bufplay = LoopBuf.ar(2, bufnum, rate*BufRateScale.kr(bufnum), 1, startPos, startPos, endPos) * vol;
 			//bufplay = LoopBuf.ar(2, bufnum, rate, 1, 1, startPos, 0) * vol;
 			env = EnvGen.kr(Env.new(levels, times), timeScale: timesc, doneAction:2);
 			Out.ar(outbus, bufplay*env);
@@ -409,7 +409,7 @@ XiiSynthDefs {
 	   
 	   this.define(\xiiStratoSamplerPlay,{ arg outbus=0, bufnum,Ê endloop=1000, amp=1.0; 
 			var signal;
-			signal = LoopBuf.ar(1, bufnum, 1, 1, 0, 0, endLoop:endloop) * amp;
+			signal = LoopBuf.ar(1, bufnum, BufRateScale.kr(bufnum), 1, 0, 0, endLoop:endloop) * amp;
 			Out.ar(outbus, signal!2);
 		});
 		
@@ -419,7 +419,7 @@ XiiSynthDefs {
 		// -------------- BufferOnsets Synth ----------------------
 	   this.define(\xiiBufOnset,{ arg outbus=0, bufnum,Ê rate=1.0, endloop=1000, amp=1.0; 
 			var signal;
-			signal = LoopBuf.ar(1, bufnum, rate, 1, 0, 0, endLoop:endloop) * amp;
+			signal = LoopBuf.ar(1, bufnum, rate*BufRateScale.kr(bufnum), 1, 0, 0, endLoop:endloop) * amp;
 			Out.ar(outbus, signal!2);
 		});
 		
@@ -427,7 +427,7 @@ XiiSynthDefs {
 		this.define(\xiiMush1x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0,
 			vol=1; 
 			var bufplay, env;
-			bufplay = LoopBuf.ar(1, bufnum, rate, 1, startPos, startPos, endPos) * vol;
+			bufplay = LoopBuf.ar(1, bufnum, rate*BufRateScale.kr(bufnum), 1, startPos, startPos, endPos) * vol;
 			env = EnvGen.kr(Env.perc(0.001,0.2), timeScale: timesc, doneAction:2);
 			Out.ar(outbus, (bufplay!2)*env);
 		});
@@ -435,21 +435,21 @@ XiiSynthDefs {
 		this.define(\xiiMush2x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0,
 			vol=1; 
 			var bufplay, env;
-			bufplay = LoopBuf.ar(2, bufnum, rate, 1, startPos, startPos, endPos) * vol;
+			bufplay = LoopBuf.ar(2, bufnum, rate*BufRateScale.kr(bufnum), 1, startPos, startPos, endPos) * vol;
 			env = EnvGen.kr(Env.perc(0.001,0.2), timeScale: timesc, doneAction:2);
 			Out.ar(outbus, bufplay*env);
 		});
 		
 		this.define(\xiiMushTime,{ arg outbus=0, bufnum, rate=1.0, startloop=0, endloop=1000, amp=1.0; 
 			var signal;	
-			signal = LoopBuf.ar(1, bufnum, rate, 1, startloop, startloop, endLoop:endloop) * amp;
+			signal = LoopBuf.ar(1, bufnum, rate*BufRateScale.kr(bufnum), 1, startloop, startloop, endLoop:endloop) * amp;
 			Out.ar(outbus, signal!2);
 		});
 
 		this.define(\xiiMushFFT, {arg outbus=0, thresh, bufnum, fftbuf, trackbuf,rate=1.0, amp=1, 
 								startloop=0, endloop=1000;
 			var sig, onsets, pips, am;
-			sig = LoopBuf.ar(1, bufnum, rate, 1, startloop, startloop, endLoop:endloop);
+			sig = LoopBuf.ar(1, bufnum, rate*BufRateScale.kr(bufnum), 1, startloop, startloop, endLoop:endloop);
 			am = Amplitude.kr(sig);
 			onsets = XiiOnsets.kr(sig, fftbuf, trackbuf, thresh*8, \complex);
 			6.do{ am = max(am, Delay1.kr(am))}; // get the max power over the last 6 control periods
@@ -468,25 +468,25 @@ XiiSynthDefs {
 		// soundfileview synthdefs
 		this.define(\xiiLoopBufXSndFileView1x1, { arg out=0, bufnum=0, start=0, end= -1, vol = 1;
 			var z;
-			z = Pan2.ar(LoopBuf.ar(1, bufnum, 1, 1, start, start, end), 0.0) * vol;
+			z = Pan2.ar(LoopBuf.ar(1, bufnum, BufRateScale.kr(bufnum), 1, start, start, end), 0.0) * vol;
 			Out.ar(out, z);
 		});
 		
 		this.define(\xiiLoopBufXSndFileView2x2, { arg out=0, bufnum=0, start=0, end= -1, vol = 1;
 			var z;
-			z = LoopBuf.ar(2, bufnum, 1, 1, start, start, end) * vol;
+			z = LoopBuf.ar(2, bufnum, BufRateScale.kr(bufnum), 1, start, start, end) * vol;
 			Out.ar(out, z);
 		});
 
 		this.define(\xiiPlayBufXSndFileView1x1, { arg out=0, bufnum=0, start=0, end= -1, vol = 1;
 			var z;
-			z = Pan2.ar(PlayBuf.ar(1, bufnum, 1, 1, start, start, end), 0.0) * vol;
+			z = Pan2.ar(PlayBuf.ar(1, bufnum, BufRateScale.kr(bufnum), 1, start, start, end), 0.0) * vol;
 			Out.ar(out, z);
 		});
 		
 		this.define(\xiiPlayBufXSndFileView2x2, { arg out=0, bufnum=0, start=0, end= -1, vol = 1;
 			var z;
-			z = PlayBuf.ar(2, bufnum, 1, 1, start, start, end) * vol;
+			z = PlayBuf.ar(2, bufnum, BufRateScale.kr(bufnum), 1, start, start, end) * vol;
 			Out.ar(out, z)
 		});
 		
@@ -498,14 +498,14 @@ XiiSynthDefs {
 		// - the sounddrops synthdefs
 		this.define(\xiiSounddrops1x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0, vol=1, amp=1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.17, 0.4, 0.162]; 
 			var bufplay, env;
-			bufplay = PlayBuf.ar(1, bufnum, rate, 1, startPos, 0) * vol * amp;
+			bufplay = PlayBuf.ar(1, bufnum, rate*BufRateScale.kr(bufnum), 1, startPos, 0) * vol * amp;
 			env = EnvGen.kr(Env.new(levels, times), timeScale: timesc, doneAction:2);
 			Out.ar(outbus, (bufplay!2)*env);
 		});
 		
 		this.define(\xiiSounddrops2x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0, vol=1, amp=1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.17, 0.4, 0.162]; 
 			var bufplay, env;
-			bufplay = PlayBuf.ar(2, bufnum, rate, 1, startPos, 0) * vol * amp;
+			bufplay = PlayBuf.ar(2, bufnum, rate*BufRateScale.kr(bufnum), 1, startPos, 0) * vol * amp;
 			env = EnvGen.kr(Env.new(levels, times), timeScale: timesc, doneAction:2);
 			Out.ar(outbus, bufplay*env);
 		});
@@ -606,8 +606,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiMorph11x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(1, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(1, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(1, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(1, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 1), inA);
 			chainB = FFT(LocalBuf(2048, 1), inB);
 			chain = PV_Morph(chainA, chainB, Line.kr(0, 1, dur));
@@ -619,8 +619,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiMorph12x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 							startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(1, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(2, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(1, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(2, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 1), inA);
 			chainB = FFT(LocalBuf(2048, 2), inB);
 			chain = PV_Morph(chainA, chainB, Line.kr(0, 1, dur));
@@ -632,8 +632,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiMorph21x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(2, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(1, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(2, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(1, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 2), inA);
 			chainB = FFT(LocalBuf(2048, 1), inB);
 			chain = PV_Morph(chainA, chainB, Line.kr(0, 1, dur));
@@ -645,8 +645,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiMorph22x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(2, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(2, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(2, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(2, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 2), inA);
 			chainB = FFT(LocalBuf(2048, 2), inB);
 			chain = PV_Morph(chainA, chainB, Line.kr(0, 1, dur));
@@ -657,8 +657,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiSoftWipe11x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(1, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(1, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(1, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(1, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 1), inA);
 			chainB = FFT(LocalBuf(2048, 1), inB);
 			chain = PV_SoftWipe(chainA, chainB, Line.kr(0, 1, dur));
@@ -670,8 +670,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiSoftWipe12x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 							startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(1, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(2, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(1, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(2, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 1), inA);
 			chainB = FFT(LocalBuf(2048, 2), inB);
 			chain = PV_SoftWipe(chainA, chainB, Line.kr(0, 1, dur));
@@ -683,8 +683,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiSoftWipe21x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(2, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(1, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(2, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(1, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 2), inA);
 			chainB = FFT(LocalBuf(2048, 1), inB);
 			chain = PV_SoftWipe(chainA, chainB, Line.kr(0, 1, dur));
@@ -696,8 +696,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiSoftWipe22x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(2, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(2, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(2, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(2, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 2), inA);
 			chainB = FFT(LocalBuf(2048, 2), inB);
 			chain = PV_SoftWipe(chainA, chainB, Line.kr(0, 1, dur));
@@ -708,8 +708,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiCopyPhase11x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(1, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(1, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(1, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(1, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 1), inA);
 			chainB = FFT(LocalBuf(2048, 1), inB);
 			chain = PV_CopyPhase(chainA, chainB);
@@ -721,8 +721,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiCopyPhase12x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 							startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(1, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(2, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(1, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(2, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 1), inA);
 			chainB = FFT(LocalBuf(2048, 2), inB);
 			chain = PV_CopyPhase(chainA, chainB);
@@ -734,8 +734,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiCopyPhase21x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(2, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(1, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(2, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(1, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 2), inA);
 			chainB = FFT(LocalBuf(2048, 1), inB);
 			chain = PV_CopyPhase(chainA, chainB);
@@ -747,8 +747,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiCopyPhase22x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(2, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(2, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(2, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(2, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 2), inA);
 			chainB = FFT(LocalBuf(2048, 2), inB);
 			chain = PV_CopyPhase(chainA, chainB);
@@ -760,8 +760,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiRectComb11x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(1, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(1, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(1, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(1, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 1), inA);
 			chainB = FFT(LocalBuf(2048, 1), inB);
 			chain = PV_RectComb2(chainA, chainB, 20, Line.kr(0, 1, dur), 0.3);
@@ -773,8 +773,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiRectComb12x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 							startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(1, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(2, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(1, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(2, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 1), inA);
 			chainB = FFT(LocalBuf(2048, 2), inB);
 			chain = PV_RectComb2(chainA, chainB, 20, Line.kr(0, 1, dur), 0.3);
@@ -786,8 +786,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiRectComb21x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(2, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(1, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(2, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(1, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 2), inA);
 			chainB = FFT(LocalBuf(2048, 1), inB);
 			chain = PV_RectComb2(chainA, chainB, 20, Line.kr(0, 1, dur), 0.3);
@@ -799,8 +799,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiRectComb22x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(2, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(2, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(2, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(2, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 2), inA);
 			chainB = FFT(LocalBuf(2048, 2), inB);
 			chain = PV_RectComb2(chainA, chainB, 20, Line.kr(0, 1, dur), 0.3);
@@ -813,8 +813,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiRandWipe11x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(1, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(1, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(1, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(1, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 1), inA);
 			chainB = FFT(LocalBuf(2048, 1), inB);
 			chain = PV_RandWipe(chainA, chainB, Line.kr(0, 1, dur), 0.3);
@@ -826,8 +826,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiRandWipe12x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 							startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(1, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(2, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(1, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(2, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 1), inA);
 			chainB = FFT(LocalBuf(2048, 2), inB);
 			chain = PV_RandWipe(chainA, chainB, Line.kr(0, 1, dur), 0.3);
@@ -839,8 +839,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiRandWipe21x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(2, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(1, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(2, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(1, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 2), inA);
 			chainB = FFT(LocalBuf(2048, 1), inB);
 			chain = PV_RandWipe(chainA, chainB, Line.kr(0, 1, dur), 0.3);
@@ -852,8 +852,8 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		SynthDef(\xiiRandWipe22x2, { arg outbus=0, buffer1=2, buffer2=3, startPos1=0, 
 								startPos2=0, endPos1=1000, endPos2=1000, dur=0.5, amp=1;
 			var inA, chainA, inB, chainB, chain, signal;
-			inA = LoopBuf.ar(2, buffer1, 1, 1, startPos1, startPos1, endPos1);
-			inB = LoopBuf.ar(2, buffer2, 1, 1, startPos2, startPos2, endPos2);
+			inA = LoopBuf.ar(2, buffer1, BufRateScale.kr(buffer1), 1, startPos1, startPos1, endPos1);
+			inB = LoopBuf.ar(2, buffer2, BufRateScale.kr(buffer2), 1, startPos2, startPos2, endPos2);
 			chainA = FFT(LocalBuf(2048, 2), inA);
 			chainB = FFT(LocalBuf(2048, 2), inB);
 			chain = PV_RandWipe(chainA, chainB, Line.kr(0, 1, dur), 0.3);
@@ -865,14 +865,14 @@ SynthDef(\xiiMorph1x2, { arg out=0, buffer1=2, buffer2=3, dur=2.5, amp=1;
 		
 		SynthDef(\xiiSamplePlayer1x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, dur=1.0, vol=1; 
 			var bufplay, env;
-			bufplay = LoopBuf.ar(1, bufnum, rate, 1, startPos, startPos, endPos, 4) * vol;
+			bufplay = LoopBuf.ar(1, bufnum, rate*BufRateScale.kr(bufnum), 1, startPos, startPos, endPos, 4) * vol;
 			env = EnvGen.ar(Env.linen(0.01, dur-(0.12), 0.1), doneAction:2);
 			Out.ar(outbus, (bufplay!2)*env);
 		}).load(s);
 		
 		SynthDef(\xiiSamplePlayer2x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, dur=1.0, vol=1; 
 			var bufplay, env;
-			bufplay = LoopBuf.ar(2, bufnum, rate, 1, startPos, startPos, endPos, 4) * vol;
+			bufplay = LoopBuf.ar(2, bufnum, rate*BufRateScale.kr(bufnum), 1, startPos, startPos, endPos, 4) * vol;
 			env = EnvGen.ar(Env.linen(0.01, dur-(0.12), 0.1), doneAction:2);
 			Out.ar(outbus, bufplay*env);
 		}).load(s);
@@ -1467,17 +1467,15 @@ SynthDef(\xiimagsmearFFT_2x2, { arg inbus=20, outbus=0, dur=1;
 		this.define( "xiiSlicerStereoPlayer" , 
 			{ 
 			arg outbus=0, buffer=0, amp=1, pan=0, mute=1, start=0, length=1, rate=1, fps=12, index=0; //, trig=1, resetpos=0;
-				var len, st, offset, clock, env, sound, left, right, phasor;
+				var len, st, env, left, right, phasor;
 
 				len = length * BufFrames.kr(buffer); // scale from range 0 - 1 to 0 - buflength in frames
 				st = start * BufFrames.kr(buffer);	
 				
-				clock = LFPulse.kr(rate.abs / len, 0); // loop
-				len = Latch.kr(len, clock);
-				offset = Latch.kr(st, clock);
-				env = EnvGen.kr( Env .new([0,1,1,0], [0.01, 0.98,0.01]), clock, timeScale:len /(rate.abs)) ;
-				
-				phasor = Phasor.ar( 0, rate, st, (start+length) * BufFrames.kr(buffer) );
+				phasor = Phasor.ar( 0, rate * BufRateScale.kr(buffer), st, (start+length) * BufFrames.kr(buffer) );
+				// fade the first and last 1% of the loop. silent when stopped (rate 0)
+				env = (phasor - st) / len.max(1);
+				env = (env.min(1 - env) * 100).clip(0, 1) * (rate.abs > 0).lag(0.02);
 				SendReply.kr(LFPulse.kr(fps, 0), '/ixi/slicer/playheads', phasor/BufFrames.kr(buffer), index);
 				//SendTrig .kr( LFPulse.kr(fps, 0), index, phasor/BufFrames.kr(buffer)); //12 times per sec playhead. Normalised to 0-1 range
 				#left, right = BufRd.ar( 2, buffer, phasor, 1 ) * env * amp * mute;
@@ -1488,17 +1486,15 @@ SynthDef(\xiimagsmearFFT_2x2, { arg inbus=20, outbus=0, dur=1;
 		this.define( "xiiSlicerMonoPlayer" , 
 			{ 
 			arg outbus=0, buffer=0, amp=1, pan=0, mute=1, start=0, length=1, rate=1, fps=12, index=0; //, trig=1, resetpos=0;
-				var len, st, offset, clock, env, sound, sig, phasor;
+				var len, st, env, sig, phasor;
 
 				len = length * BufFrames.kr(buffer); // scale from range 0 - 1 to 0 - buflength in frames
 				st = start * BufFrames.kr(buffer);	
 				
-				clock = LFPulse.kr(rate.abs / len, 0); // loop
-				len = Latch.kr(len, clock);
-				offset = Latch.kr(st, clock);
-				env = EnvGen.kr( Env .new([0,1,1,0], [0.01, 0.98,0.01]), clock, timeScale:len /(rate.abs)) ;
-				
-				phasor = Phasor.ar( 0, rate, st, (start+length) * BufFrames.kr(buffer) );
+				phasor = Phasor.ar( 0, rate * BufRateScale.kr(buffer), st, (start+length) * BufFrames.kr(buffer) );
+				// fade the first and last 1% of the loop. silent when stopped (rate 0)
+				env = (phasor - st) / len.max(1);
+				env = (env.min(1 - env) * 100).clip(0, 1) * (rate.abs > 0).lag(0.02);
 				SendReply.kr(LFPulse.kr(fps, 0), '/ixi/slicer/playheads', phasor/BufFrames.kr(buffer), index);
 				//SendTrig .kr( LFPulse.kr(fps, 0), index, phasor/BufFrames.kr(buffer)); //12 times per sec playhead. Normalised to 0-1 range				
 				sig = BufRd.ar( 1, buffer, phasor, 1 ) * env * amp * mute;
