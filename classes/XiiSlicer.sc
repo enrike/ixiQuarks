@@ -286,6 +286,7 @@ XiiSlicer {
 			displays.put( i, XiiSlicerDisplay.new( Rect(10, 10, 620, 40), color ) );
 			displays[i].label =
 				StaticText(win, Rect(10,10, 100, 15))
+					.acceptsMouse_(false) // it is on top of the canvas
 					.font_(style.normal)
 					.string_(i+1);
 			// BOXES
@@ -293,6 +294,7 @@ XiiSlicer {
 			boxes[i].setIndex(i); //**
 			boxes[i].label = 
 				StaticText( win, Rect(10,10, 0, 0) )
+					.acceptsMouse_(false)
 					.font_(style.normal)
 					.string_(i+1);
 		});
@@ -910,7 +912,7 @@ XiiSlicer {
 					.font_(style.normal)
 					.string_("Rate range");
 	
-		rateRangeSl = RangeSlider(win, Rect(10, 230, 100, 12))
+		rateRangeSl = RangeSlider(win, Rect(10, 228, 100, 14))
  			.mouseUpAction_({ arg view, x, y;
 					this.setRate(nodes[0].loc.y); // update pitch 
 					players.do({ arg p; p.set(\rate, rate) });	// update all
@@ -924,11 +926,11 @@ XiiSlicer {
 				hiRateLabel.string = pitchRange[1];
 			});
 		
-		lowRateLabel = StaticText(win, Rect(10, 240, 100, 16))
+		lowRateLabel = StaticText(win, Rect(10, 242, 100, 16))
 					.font_(style.normal)
 					.string_(pitchRange[0]);
 				
-		hiRateLabel = StaticText(win, Rect(10, 240, 100, 16))
+		hiRateLabel = StaticText(win, Rect(10, 242, 100, 16))
 					.font_(style.normal)
 					.string_(pitchRange[1])
 					.align_(\right); // RIGHT ALIGN

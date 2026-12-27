@@ -18,15 +18,15 @@ OSCIISlider {
 			{ 
 				namerect= Rect(bounds.left,(bounds.height)+bounds.top,(bounds.width)-30, 20);
 				numberrect= Rect(bounds.left+(bounds.width)-20,(bounds.height)+bounds.top, 38, 20);
+				slidrect= Rect(bounds.left,bounds.top,bounds.width,bounds.height);
 			},		
-			{ // -6 in the Y axis
-				namerect= Rect(bounds.left,(bounds.height)+bounds.top-6,(bounds.width)-30, 20);
-				numberrect= Rect(bounds.left+(bounds.width)-20,(bounds.height)+bounds.top-6, 38, 20);
+			{ // a bit taller than asked for, as 8 pixels are hard to hit with the mouse.
+			  // the text is placed below the slider, it would take its mouse clicks otherwise
+				slidrect= Rect(bounds.left, bounds.top-4, bounds.width, bounds.height+6);
+				namerect= Rect(bounds.left, slidrect.bottom, bounds.width-22, 14);
+				numberrect= Rect(bounds.left+bounds.width-20, slidrect.bottom, 38, 14);
 			}
 		);
-		slidrect= Rect(bounds.left,bounds.top,bounds.width,bounds.height);
-		
-
 
 		slider = GUI.slider.new( w, slidrect);
 		if ( GUI.id == \cocoa, { slider.background_(Color.new255(160, 170, 255, 100)) });
@@ -43,7 +43,9 @@ OSCIISlider {
 		valueText = GUI.staticText.new(w, numberrect)
 					.string_(lastval)
 					.font_(font);
-				
+		if ( GUI.id != \cocoa, { 
+			[nameText, valueText].do({arg text; text.align_(\topLeft).acceptsMouse_(false) });
+		});
 	}
 	
 	value_ {arg val;

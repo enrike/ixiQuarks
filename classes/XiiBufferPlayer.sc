@@ -155,7 +155,8 @@ OSCIISlider.new(win,
 					});	
 				});
 				
-GUI.staticText.new(win, Rect(5, 100, 105, 160))
+GUI.staticText.new(win, Rect(5, 100, 105, 160)) // coloured area, on top of the global controls
+	.acceptsMouse_(false)
 	.font_(GUI.font.new("Helvetica", 16))
 	.string_("")
 	.background_(Color.new255(255, 100, 0, 20));
@@ -363,7 +364,7 @@ pitchSlList.add(OSCIISlider.new(win,
 			})
 		);
 	
-loopRangeList.add(RangeSlider.new(win, Rect(120+(virIndex+i*rowspace), 250+lowRow, 100, 10))
+loopRangeList.add(RangeSlider.new(win, Rect(120+(virIndex+i*rowspace), 248+lowRow, 100, 16))
 		//.canFocus_(false)
 		.focusColor_(Color.white.alpha_(0.1))
 		.lo_(params[7][i][0])

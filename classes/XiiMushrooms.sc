@@ -62,7 +62,7 @@ trackbuf = Buffer.alloc(s, 512);
 win = GUI.window.new("- mushrooms -", Rect(point.x, point.y, 820, 320), resizable: false);
 
 // just display a temp buf in the GUI so it's not empty
-{bufPlot = XiiBufferOnsetPlot.new(fftbuf, win, Rect( 120, 5, 680, 300))}.defer(1);
+{ if(win.isClosed.not, { bufPlot = XiiBufferOnsetPlot.new(fftbuf, win, Rect( 120, 5, 680, 300)) }) }.defer(1);
 
 synthDefPrototype = 
 {SynthDef(\xiiMushroom, {arg outbus=0, freq=440, pan=0, amp=1;
@@ -121,7 +121,7 @@ oscResponder =  XiiOSCresponder(s.addr,'/tr',{ arg thistime, responder, msg;
 					});
 					bufPlot.remove;
 					soundfile.close;
-					{bufPlot = XiiBufferOnsetPlot.new(myTempBuffer, win, Rect( 120, 5, 680, 300))}.defer(1);
+					{ if(win.isClosed.not, { bufPlot = XiiBufferOnsetPlot.new(myTempBuffer, win, Rect( 120, 5, 680, 300)) }) }.defer(1);
 				}, {
 					XiiAlert("You need to load a buffer for this app to work");
 				});
