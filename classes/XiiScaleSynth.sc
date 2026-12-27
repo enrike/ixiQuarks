@@ -22,8 +22,8 @@ point = if(setting.isNil, {Point(0, 0)}, {setting[1]});
 params = if(setting.isNil, {[0,0]}, {setting[2]}); // not used for now
 
 		// the initials transformations of the base scale.
-		trns1 = 5; // first row up from base scale (which is in C)
-		trns2 = 7; // secon row up from the base scale.
+		trns1 = 4; // first row up from base scale (which is in C)
+		trns2 = 9; // secon row up from the base scale.
 		glvol = 1;
 		
 		tabletScreenY = screenY - 40; // give space for the control bar at the bottom
@@ -43,7 +43,8 @@ params = if(setting.isNil, {[0,0]}, {setting[2]}); // not used for now
 					r = i/40 + tempR;
 					g = i/20 + tempG;
 					b = i/40 + tempB;
-					boxColList[j].add(Color.new(r,g,b, 0.7));
+					// (Qt does not draw colours that are out of range)
+					boxColList[j].add(Color.new(r.clip(0, 1), g.clip(0, 1), b.clip(0, 1), 0.7));
 					});
 				});
 			
@@ -156,14 +157,14 @@ params = if(setting.isNil, {[0,0]}, {setting[2]}); // not used for now
 			.action_({arg sl; synth.set(\decayTime, sl.value);});
 		OSCIISlider.new(win, Rect(170, screenY-34, 100, 10), "- modul", 0.1, 6, 1, 0.01)
 			.action_({arg sl; synth.set(\modPartial, sl.value);});
-		OSCIISlider.new(win, Rect(280, screenY-34, 100, 10), "- drone", 0, 1, 0.1, 0.01)
+		OSCIISlider.new(win, Rect(280, screenY-34, 100, 10), "- drone", 0, 1, 0, 0.01)
 			.action_({arg sl; drone.set(\vol, sl.value);});
 		OSCIISlider.new(win, Rect(390, screenY-34, 100, 10), "- freq", 200, 600, 261, 1)
 			.action_({arg sl; drone.set(\freq, sl.value);});
 		OSCIISlider.new(win, Rect(590, screenY-34, 60, 10), "trans1", 0, 12, trns1, 1)
 			.action_({arg sl; trns1 = sl.value; setTrans.value(trns1, trns2); });
 		OSCIISlider.new(win, Rect(660, screenY-34, 60, 10), "trans2", 0, 12, trns2, 1)
-			.action_({arg sl; trns2 = sl.value; drone.value(trns1, trns2);});
+			.action_({arg sl; trns2 = sl.value; setTrans.value(trns1, trns2);});
 		
 		outbusPoP = PopUpMenu.new(win, Rect(750, screenY-34, 50, 16))			.font_(GUI.font.new("Helvetica", 9))
 			.items_(XiiACDropDownChannels.getStereoChnList)
@@ -208,6 +209,7 @@ params = if(setting.isNil, {[0,0]}, {setting[2]}); // not used for now
 								'spanish'		-> [0,1,4,5,7,8,10]
 							];
 			scaleMenu.items = scaleNames;
+			scaleMenu.value = scaleNames.indexOf('default'); // the initial scale, set below
 			scaleMenu.background_(Color.white);
 			scaleMenu.action = { arg sbs;
 				setScale.value(scales.at(scaleNames.at(sbs.value)));
@@ -230,7 +232,7 @@ params = if(setting.isNil, {[0,0]}, {setting[2]}); // not used for now
 		};
 		// set the initial scale
 		setScale.value(scales.at('default'));
-		setTrans.value(4, 9);
+		setTrans.value(trns1, trns2);
 		// -------------------
 
 SynthDef(\scaleSynth,{ arg out=0, buf1=0, buf2 = 1, vol=0, volLag=0.1, carPartial = 1, modPartial = 1, index = 3, glvol = 1, delayTime=0.04, decayTime=4;
