@@ -76,7 +76,7 @@ inBusPop = GUI.popUpMenu.new(win, Rect(60, 8, 50, 16))
 			.font_(GUI.font.new("Helvetica", 9))
 			.items_(XiiACDropDownChannels.getStereoChnList)
 			.background_(Color.new255(255, 255, 255))
-			.value_(4)
+			.value_(params[0])
 			.action_({ arg popup;
 				inbus = popup.value * 2;
 				params[0] = popup.value;
@@ -123,27 +123,26 @@ newClearBufButt = GUI.button.new(win, Rect(60, 90, 50, 18))
 				fork{
 					buffer.fill(0, buffer.numFrames, 0);
 					0.5.wait;
-					bufPlot.redraw;
+					bufPlot !? { bufPlot.redraw };
 				};
 			}, {
 				//startButt.valueAction_(0);
-				bufPlot.remove;
+				bufPlot !? { bufPlot.remove };
 				bufPlot = nil;
 				params[3] = bufLengthBox.value;
-				s.bind({
+				{
 					buffer.free;
-					s.sync;
 					buffer = Buffer.alloc(s, s.sampleRate * bufLengthBox.value, 1);
-					s.sync;
-					bufPlot = XiiBufferPlot.new(buffer, win, Rect( 120, 5, 680, 220 ));
-					
-					s.sync;
-					//0.5.wait; // should not be necessary
-					{
-						bufPlot.setIndex_(0);
-						bufPlot.redraw;
-					}.defer(0.5); // either defer or put the thing into a Routine
-				});
+					s.sync; // the plot reads the buffer, so it has to be there
+					if(startButt.value == 1, { // carry on in the new buffer
+						bufSec = (buffer.numFrames/s.sampleRate)+0.02;
+						recSynth.set(\bufnum, buffer.bufnum);
+						playSynth.set(\bufnum, buffer.bufnum, \endloop, buffer.numFrames);
+					});
+					if(win.isClosed.not, {
+						bufPlot = XiiBufferPlot.new(buffer, win, Rect( 120, 5, 680, 220 ));
+					});
+				}.fork(AppClock);
 			});
 		});
 
@@ -227,9 +226,10 @@ writeBuffer = {
 				if(widget.isKindOf(XiiGridder), {widget.updatePoolMenu;});
 				if(widget.isKindOf(XiiSoundScratcher), {widget.updatePoolMenu;});
 				if(widget.isKindOf(XiiMushrooms), {widget.updatePoolMenu;});
-				if(widget.isKindOf(XiiSounddrops), {widget.updatePoolMenu;});
+				if(widget.isKindOf(XiiSoundDrops), {widget.updatePoolMenu;});
 				if(widget.isKindOf(XiiToshioMorpher), {widget.updatePoolMenu;});
 				if(widget.isKindOf(XiiSoundSculptor), {widget.updatePoolMenu;});
+				if(widget.isKindOf(XiiSlicer), {widget.updatePoolMenu;});
 				}.defer;
 			});
 		});
@@ -265,13 +265,13 @@ drawIndexButt = OSCIIRadioButton(win, Rect(10, 208, 12, 12), "draw")
 				.value_(params[6])
 				.action_({arg butt;
 					if(butt.value == 1, {
-						startIndexDrawClock.value;
+						if(recSynth.notNil and: { startButt.value == 1 }, { startIndexDrawClock.value });
 						drawIndexFlag = true;
 					}, {
 						indexDrawClock.stop;
 						drawIndexFlag = false;
-						bufPlot.setIndex_(0);
-						bufPlot.redraw;
+						bufPlot !? { bufPlot.setIndex_(0) };
+						bufPlot !? { bufPlot.redraw };
 					});
 					params[6] = butt.value; // settings
 				});
@@ -308,16 +308,16 @@ startButt = GUI.button.new(win, Rect(77, 205, 33, 18))
 			if(runningFlag, { playSynth.free });
 			refreshClock.stop;
 			indexDrawClock.stop;
-			bufPlot.setIndex_(0);
+			bufPlot !? { bufPlot.setIndex_(0) };
 			runningFlag = false;
-			bufPlot.redraw;
+			bufPlot !? { bufPlot.redraw };
 		});
 	});
 	
 startPlayFunc = {
 	startingPlayFlag = true;
 	 bufSec = ((buffer.numFrames/buffer.numChannels)/s.sampleRate)+0.02; // the lookahead time in Limiter
-	{bufPlot.redraw}.defer;
+	{bufPlot !? { bufPlot.redraw }}.defer;
 	 fork{
 		 time = Main.elapsedTime;
 		recSynth = Synth(\xiiStratoSamplerRec, 
@@ -335,7 +335,7 @@ startPlayFunc = {
 						inf.do({ 
 							{
 								win.isClosed.not.if({ 
-									bufPlot.redraw;
+									bufPlot !? { bufPlot.redraw };
 								});
 							}.defer; 
 							bufSec.wait;
@@ -353,7 +353,7 @@ startIndexDrawClock = {
 			ind = ((Main.elapsedTime-time)*s.sampleRate)%(buffer.numFrames);
 			{
 				win.isClosed.not.if({				
-					bufPlot.setIndex_(ind/(64.852*bufSec)) 
+					bufPlot !? { bufPlot.setIndex_((ind/buffer.numFrames)*680) } 
 				});	
 			}.defer;
 			0.1.wait;
