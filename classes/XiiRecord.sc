@@ -8,6 +8,7 @@ XiiRecord {
 	}
 
 	*initClass {
+		Class.initClassTree(SynthDescLib); // writeOnce needs the global library
 		for(1, 8, { arg i;
 			// 
 			//SynthDef.writeOnce("xii-diskout-" ++ i.asString, { arg in, bufNum=0, amp=1;
@@ -127,6 +128,7 @@ XiiRecord {
 	}
 	
 	*initClass {
+		Class.initClassTree(SynthDescLib); // writeOnce needs the global library
 		for(1, 8, { arg i;
 			SynthDef.writeOnce("xii-diskout-" ++ i.asString, { arg i_in, i_bufNum=0, amp=1;
 				DiskOut.ar(i_bufNum, amp * InFeedback.ar(i_in, i));

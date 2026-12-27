@@ -259,6 +259,7 @@ Library.at(\menuItems,\tools,\guiDebugger).value;
 
 XiiQuarks {	
 
+	classvar menuAdded = false;
 	var thisversion = 7;
 
 	*new { 
@@ -294,7 +295,10 @@ XiiQuarks {
 		
 		XQ.preferences; // retrieve preferences from the "preferences.ixi" file
 		// add the preferences file to the preferences Menu Item.
-		thisProcess.preferencesAction_({ "open 'ixiquarks/preferences/preferences.ixi'".unixCmd; });
+		// (only the old Cocoa application had a preferences menu item)
+		if(thisProcess.respondsTo(\preferencesAction_), {
+			thisProcess.preferencesAction_({ XQ.preferencesPath("preferences.ixi").openOS });
+		});
 
 		// Server.default.options.device = XQ.pref.device; // the audio device (soundcard)
 		midi = XQ.pref.midi; // if you want to use midi or not (true or false)
@@ -303,7 +307,7 @@ XiiQuarks {
 		midiInPorts = XQ.pref.midiInPorts;
 		midiOutPorts = XQ.pref.midiOutPorts;
 		if(XQ.pref.emailSent == false, {
-			"open ixiquarks/preferences/email.html".unixCmd;
+			XQ.preferencesPath("email.html").openOS;
 		});
 		
 		XiiACDropDownChannels.numChannels_( XQ.pref.numberOfChannels ); // NUMBER OF AUDIO BUSSES
@@ -588,18 +592,14 @@ XiiQuarks {
 		// add feedback mechanism, suggestions etc.
 		// update ixiQuarks - check if this is the latest version
 		
-		var a;
-		a = SCMenuGroup(nil, "ixi", 10);
-		
-		SCMenuItem(a, "Feedback")
-			.action_({
-		"open http://www.ixi-audio.net/content/download/ixiquarks/ixiq_feedback.html".unixCmd
-			});
-		SCMenuSeparator(a, 1); // add a separator
-			
-		SCMenuItem(a, "Check for Update")
-			.action_({
-				var latestversion, pipe;
+		if(\MainMenu.asClass.isNil or: { menuAdded }, { ^this }); // needs SuperCollider 3.10 or later
+		menuAdded = true;
+		[
+			MenuAction("Feedback", {
+				"http://www.ixi-audio.net/content/download/ixiquarks/ixiq_feedback.html".openOS
+			}),
+			MenuAction("Check for Update", {
+				var a, latestversion, pipe;
 				// check if user is online: (will return a 4 digit number if not)
 				a = "curl http://www.ixi-audio.net/content/download/ixiquarks/version.txt".systemCmd;
 				// then get the version number (from a textfile with only one number in it)
@@ -610,12 +610,11 @@ XiiQuarks {
 					[\latestversion, latestversion, \thisversion, thisversion].postln;
 					if(latestversion.asInteger>thisversion, {
 						XiiAlert.new("New version (version "++latestversion++") is available on the ixi website");
-						{"open http://www.ixi-audio.net".unixCmd}.defer(2.5); // allow for time to read
+						{"http://www.ixi-audio.net".openOS}.defer(2.5); // allow for time to read
 					});
 				});
-			});
-
-		//b.setShortCut("o", true, false);//cmd-opt-o
+			})
+		].do({arg item; MainMenu.register(item, "ixi") });
 	}
 /*
 	addixiHelpMenu_J {
