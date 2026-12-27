@@ -2,6 +2,8 @@
 
 XiiDrawer {	
 
+	var <>win;
+
 	*new {
 		^super.new.initDrawer;
 		}
@@ -10,7 +12,7 @@ XiiDrawer {
 		var w, txt, tmppoints, all, userview;
 		tmppoints = [];
 		
-		w = Window("ixi drawer", Rect(128, 64, 540, 460));
+		win = w = Window("ixi drawer", Rect(128, 64, 540, 460));
 	
 		userview = UserView(w,w.view.bounds)
 			.mouseMoveAction_({|v,x,y|

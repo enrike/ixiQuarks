@@ -1,4 +1,5 @@
 XiiChannelMeter {
+	var <>win;
 
 	*new { arg server, channels, setting=nil;
 		^super.new.initMeters(server, channels, setting);
@@ -7,7 +8,7 @@ XiiChannelMeter {
 	// thanks Scotty!
 	initMeters {arg server, channels, setting; 
 	
-		var win, inmeters, outmeters, inresp, outresps, insynth, outsynths, func;
+		var inmeters, outmeters, inresp, outresps, insynth, outsynths, func;
 		var numIns, numOuts;
 		var view, viewWidth, meterWidth = 15, gapWidth = 4;
 		var updateFreq = 10, dBLow = -80;

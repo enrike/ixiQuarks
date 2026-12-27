@@ -22,6 +22,9 @@ XiiSettings {
 		setting = List.new; // not using dict because of name
 		//[\widlist, XQ.globalWidgetList].postln;
 		XQ.globalWidgetList.do({arg widget, i;
+			if(widget.respondsTo(\getState).not and: { widget.tryPerform(\xiigui).isNil }, {
+				// scopes, meters and the like have no settings to store
+			}, {
 			if(widget.xiigui.isNil, { // if widget does not have a GUI abstraction
 				if(widget.asString[0] == $a, {
 					setting.add([widget.asString.replace("a ",\), widget.getState]);
@@ -30,6 +33,7 @@ XiiSettings {
 				});
 			}, {
 				setting.add([widget.asString.replace("a ",\), widget.xiigui.getState]);
+			});
 			});
 		});
 		settingsDict.add(settingName.asSymbol -> setting);
@@ -63,9 +67,10 @@ XiiSettings {
 	}
 	
 	clearixiQuarks {
-		XQ.globalWidgetList.do({arg widget; // close all active windows
-			if(widget.xiigui.isNil, { // if widget does not have a GUI abstraction
-				widget.win.close;			
+		// closing a window takes its widget off the list, so go through a copy
+		XQ.globalWidgetList.copy.do({arg widget; // close all active windows
+			if(widget.tryPerform(\xiigui).isNil, { // if widget does not have a GUI abstraction
+				widget.tryPerform(\win) !? { widget.win.close };
 			}, {
 				widget.xiigui.win.close;
 			});

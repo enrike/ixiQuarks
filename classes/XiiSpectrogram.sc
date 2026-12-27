@@ -158,6 +158,8 @@ SpectrogramXii {
 XiiSpectrogram : SpectrogramXii { 
 	classvar <scopeOpen;
 	var startbutt;
+
+	win { ^window } // for XiiSettings
 	
 	*new { 
 		if(scopeOpen != true, { // block the stacking up of scope windows

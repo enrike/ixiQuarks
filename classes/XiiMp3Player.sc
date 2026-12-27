@@ -1,4 +1,6 @@
 XiiMp3Player{
+	var <>win;
+
 	// using mpg123
 	// http://www.mpg123.de/
 
@@ -8,7 +10,7 @@ XiiMp3Player{
 		
 	initXiiMp3Player {
 		
-		var win, listview, files, jpg, mp3files, blackjpg;
+		var listview, files, jpg, mp3files, blackjpg;
 		var displayFiles, filepaths, activepid, playFlag, playlists;
 		
 		playFlag = false;

@@ -1,4 +1,6 @@
 XiiImageConverter{
+	var <>win;
+
 	// using sips
 
 	*new {
@@ -7,7 +9,7 @@ XiiImageConverter{
 		
 	initXiiImageConverter {
 
-		var win, listview, files, format, height, width;
+		var listview, files, format, height, width;
 		var widthbox, heightbox, formatpop, convertbutt, dskbut, desktop;
 		var htmlstring;
 		
