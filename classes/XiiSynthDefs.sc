@@ -139,7 +139,7 @@ XiiSynthDefs {
 		this.define(\xiiPolyrhythm1x2, {arg outbus=0, bufnum=0, vol=1, pan = 1, 
 								trig=0, pitch=1, startPos=0, endPos= -1;
 			var playbuf, env;
-			env = EnvGen.ar(Env.linen(0.00001, (endPos-startPos)/44100, 0.0001), doneAction:2);
+			env = EnvGen.ar(Env.linen(0.00001, (endPos-startPos)/SampleRate.ir, 0.0001), doneAction:2);
 			playbuf = LoopBuf.ar(1, bufnum, pitch, trig, startPos, startPos, endPos) * vol * env;
 			Out.ar(outbus, playbuf!2);
 		});
@@ -147,7 +147,7 @@ XiiSynthDefs {
 		this.define(\xiiPolyrhythm2x2, {arg outbus=0, bufnum=0, vol=1, pan = 1, 
 								trig=0, pitch=1, startPos=0, endPos= -1;
 			var playbuf, env;
-			env = EnvGen.ar(Env.linen(0.00001, (endPos-startPos)/44100, 0.0001), doneAction:2);
+			env = EnvGen.ar(Env.linen(0.00001, (endPos-startPos)/SampleRate.ir, 0.0001), doneAction:2);
 			playbuf = LoopBuf.ar(2, bufnum, pitch, trig, startPos, startPos, endPos) * vol * env;
 			Out.ar(outbus, playbuf);
 		});
@@ -156,7 +156,7 @@ XiiSynthDefs {
 				startPos=0, endPos= -1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.1, 0.5, 1.0];
 			var playbuf, env, killenv;
 			env = EnvGen.kr(Env.new(levels, times)); // killenv kills because there is no loop:0 in the new LoopBuf
-			killenv = EnvGen.kr(Env.linen(0.00001, (endPos-startPos)/44100, 0.0001), doneAction:2);
+			killenv = EnvGen.kr(Env.linen(0.00001, (endPos-startPos)/SampleRate.ir, 0.0001), doneAction:2);
 			//playbuf = LoopBuf.ar(1, bufnum, pitch, trig, startPos, endPos, loop:0) * vol * env; // old loopbuf
 			playbuf = LoopBuf.ar(1, bufnum, pitch, trig, startPos, startPos, endPos) * vol * env * killenv;
 			Out.ar(outbus, playbuf!2);
@@ -166,7 +166,7 @@ XiiSynthDefs {
 				startPos=0, endPos= -1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.1, 0.5, 1.0];
 			var playbuf, env, killenv;
 			env = EnvGen.kr(Env.new(levels, times)); // killenv kills because there is no loop:0 in the new LoopBuf
-			killenv = EnvGen.kr(Env.linen(0.00001, (endPos-startPos)/44100, 0.0001), doneAction:2);
+			killenv = EnvGen.kr(Env.linen(0.00001, (endPos-startPos)/SampleRate.ir, 0.0001), doneAction:2);
 			playbuf = LoopBuf.ar(2, bufnum, pitch, trig, startPos, startPos, endPos) * vol * env * killenv; 
 			//playbuf = LoopBuf.ar(2, bufnum, pitch, trig, startPos, endPos, loop:0) * vol * env;/ / old loopbuf
 			Out.ar(outbus, playbuf);

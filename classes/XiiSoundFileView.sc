@@ -125,9 +125,9 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 					
 					if(sndfileview.selectionSize(0) < 10, {
 					 	end = soundfile.numFrames; // used to be -1 but that's a bug in LoopBuf
-						seltime = (soundfile.numFrames-start)/44100;
+						seltime = (soundfile.numFrames-start)/Server.default.sampleRate;
 					}, { 
-						seltime = sndfileview.selections[0][1]/44100;
+						seltime = sndfileview.selections[0][1]/Server.default.sampleRate;
 					});
 					synth.free;
 					if(loop == false, {
@@ -229,9 +229,9 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 				
 				if(sndfileview.selectionSize(0) < 10, {
 				 	end = soundfile.numFrames; // used to be -1 but that's a bug in LoopBuf
-					seltime = (soundfile.numFrames-start)/44100;
+					seltime = (soundfile.numFrames-start)/Server.default.sampleRate;
 				}, { 
-					seltime = sndfileview.selections[0][1]/44100;
+					seltime = sndfileview.selections[0][1]/Server.default.sampleRate;
 				});
 
 				if(synthRunFlag, {	
@@ -372,9 +372,9 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 				end = start + sndfileview.selectionSize(0); // end of the selection
 				if(sndfileview.selectionSize(0) < 10, {
 				 	end = soundfile.numFrames-1;
-					seltime = (soundfile.numFrames-start)/44100;
+					seltime = (soundfile.numFrames-start)/Server.default.sampleRate;
 				}, { 
-					seltime = sndfileview.selections[0][1]/44100;
+					seltime = sndfileview.selections[0][1]/Server.default.sampleRate;
 				});
  				if(butt.value == 1, {
  					synthRunFlag = true;

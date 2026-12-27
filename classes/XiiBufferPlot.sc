@@ -69,6 +69,7 @@ XiiBufferPlot {
 	}
 	
 	replot {arg array, numChannels;
+		if(bounds.isNil, { ^this }); // not drawn yet
 		unlaced = array.unlace(numChannels);
 		chanArray = Array.newClear(numChannels);
 		unlaced.do({ |chan, j|
@@ -81,7 +82,7 @@ XiiBufferPlot {
 			chanArray[j] = val;
 		});
 		numChannels.do({ |i|
-			chanPlotter[i].value_(chanArray[i]);
+			chanPlotter !? { chanPlotter[i] !? { chanPlotter[i].value_(chanArray[i]) } };
 		});
 	}
 	
@@ -91,6 +92,7 @@ XiiBufferPlot {
 	
 	initGUI {arg array, argwindow, argbounds, numChannels, discrete;
 	
+		if(array.size == 0, { ^this }); // the buffer was freed while loading
 		bounds = argbounds ?  Rect(10, 5, 715, 300);
 		chanPlotter = List.new;
 		width = bounds.width-8;

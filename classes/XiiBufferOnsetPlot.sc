@@ -73,6 +73,7 @@ XiiBufferOnsetPlot {
 		onsetTimesList = List.new;
 		thresh = 0.3;
 		
+		if(array.size == 0, { ^this }); // the buffer was freed while loading
 		bounds = argbounds ?  Rect(10, 5, 715, 300);
 		chanPlotter = List.new;
 		width = bounds.width-8;
@@ -94,7 +95,7 @@ XiiBufferOnsetPlot {
 				val[i] = x.linlin(0.0, 1.0, 0.0, 1.0);
 				if(val[i] > thresh, {
 					onsetsList.add( Point(bounds.left+i, val[i]) );
-					onsetTimesList.add( (i/zoom)/44100  ); // frames
+					onsetTimesList.add( (i/zoom)/Server.default.sampleRate  ); // frames
 				});
 			};
 			chanArray[j] = val;
@@ -151,6 +152,7 @@ XiiBufferOnsetPlot {
 	}
 	
 	replot {arg array, numChannels, argthresh, argmingap;
+		if(bounds.isNil, { ^this }); // not drawn yet
 		onsetsList = List[Point(bounds.left, 0)];
 		onsetTimesList = List.new;
 		thresh = argthresh;
@@ -165,13 +167,13 @@ XiiBufferOnsetPlot {
 				val[i] = x.linlin(0.0, 1.0, 0.0, 1.0);
 				if((val[i] > thresh) && (((i+bounds.left)-onsetsList.last.x).abs > mingap), {
 					onsetsList.add(Point((3+bounds.left)+(i*1.002), (bounds.height+3)-(val[i]*bounds.height)));
-					onsetTimesList.add( (i/zoom)/44100  );
+					onsetTimesList.add( (i/zoom)/Server.default.sampleRate  );
 				});
 			});
 			chanArray[j] = val;
 		});
 		numChannels.do({ |i|
-			chanPlotter[i].value_(chanArray[i]);
+			chanPlotter !? { chanPlotter[i] !? { chanPlotter[i].value_(chanArray[i]) } };
 		});
 	}
 	

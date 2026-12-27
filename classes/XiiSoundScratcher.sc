@@ -140,7 +140,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 							0, { // WARP
 							//[\graindensity, graindensity].postln;
 							synth = Synth(\xiiWarp, 
-							[\bufnum, myTempBuffer.bufnum, \outbus, outbus, \pointer, x/680, 
+							[\bufnum, myTempBuffer.bufnum, \outbus, outbus, \pointer, (x/680)*(myTempBuffer.numFrames/myTempBuffer.sampleRate), 
 							\freq, 1.5-(y/320), \trate, graindensity.reciprocal, \dur, graindur, \vol, globalvol]);
 							},
 							1, { // SCRATCH
@@ -247,7 +247,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 						if(grainFlag == false, {
 						synth.set(\vol, [0,1,\amp, 0.00001].asSpec.map(pressure)*globalvol);
 						synth.set(\freq, 1.5-(pointp.y/320));
-						synth.set(\pointer, ((x-6)/680)*(myTempBuffer.numFrames/s.sampleRate)); // for warp synth (if using TGrains (which is better))
+						synth.set(\pointer, ((x-6)/680)*(myTempBuffer.numFrames/myTempBuffer.sampleRate)); // for warp synth (if using TGrains (which is better))
 						// synth.set(\pointer, (x-6)/680); // for warp synth (if using Warp1)
 						synth.set(\pos, ((x-6)/680) * myTempBuffer.numFrames);// scratch synth
 						});
@@ -287,7 +287,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 						if(grainFlag == false, {
 						synth.set(\vol, [0,1,\amp, 0.00001].asSpec.map(pressure)*globalvol);
 						synth.set(\freq, 1.5-(pointp.y/320));
-						synth.set(\pointer, ((x-6)/680)*(myTempBuffer.numFrames/s.sampleRate)); // for warp synth (if using TGrains (which is better))
+						synth.set(\pointer, ((x-6)/680)*(myTempBuffer.numFrames/myTempBuffer.sampleRate)); // for warp synth (if using TGrains (which is better))
 						// synth.set(\pointer, (x-6)/680); // for warp synth (if using Warp1)
 						synth.set(\pos, ((x-6)/680) * myTempBuffer.numFrames);// scratch synth
 						});
@@ -953,8 +953,8 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 						\warp, { // WARP
 							synth = Synth(\xiiWarp, 
 							[\bufnum, myTempBuffer.bufnum, \outbus, outbus, 
-							\pointer, (recPathList[0][0].x-122)/680, 
-							\rate, 1.5-(recPathList[0][0].y/320), \vol, globalvol]);
+							\pointer, ((recPathList[0][0].x-122)/680)*(myTempBuffer.numFrames/myTempBuffer.sampleRate), 
+							\freq, 1.5-(recPathList[0][0].y/320), \vol, globalvol]);
 						},
 						\scratch, { // SCRATCH
 							synth = Synth(\xiiScratch1x2, 
@@ -974,7 +974,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 						
 						if(grainFlag == false, {
 							synth.set(\vol, [0,1,\amp, 0.00001].asSpec.map(pointNsize[1])*globalvol);
-							synth.set(\pointer, (pointNsize[0].x-122)/680);  // warp 
+							synth.set(\pointer, ((pointNsize[0].x-122)/680)*(myTempBuffer.numFrames/myTempBuffer.sampleRate));  // warp 
 							synth.set(\pos, ((pointNsize[0].x-122)/680) * myTempBuffer.numFrames); // scratch
 							synth.set(\freq, 1.5-(pointNsize[0].y/320));
 						});
@@ -1144,7 +1144,7 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 						switch(synthesisStylePop.value,
 							0, { // WARP
 							synth = Synth(\xiiWarp, 
-							[\bufnum, myTempBuffer.bufnum, \outbus, outbus, \pointer, x/680, 
+							[\bufnum, myTempBuffer.bufnum, \outbus, outbus, \pointer, (x/680)*(myTempBuffer.numFrames/myTempBuffer.sampleRate), 
 							\freq, 1.5-(y/320), \vol, globalvol]);
 							},
 							1, { // SCRATCH
@@ -1182,7 +1182,7 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 						if(grainFlag == false, {
 						synth.set(\vol, [0,1,\amp, 0.00001].asSpec.map(0.5)*globalvol);
 						synth.set(\freq, 1.5-(y/320));
-						synth.set(\pointer, (x-6)/680); // for warp synth
+						synth.set(\pointer, ((x-6)/680)*(myTempBuffer.numFrames/myTempBuffer.sampleRate)); // for warp synth
 						synth.set(\pos, ((x-6)/680) * myTempBuffer.numFrames);// scratch synth
 						});
 					});
@@ -1215,8 +1215,8 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 								\outbus, outbus,
 								\dur, graindur,
 								\trate, graindensity.reciprocal * rateMultiplier,
-								\left, ((endPoint.x.min(startPoint.x)/680)*myTempBuffer.numFrames)/44100,
-								\right, ((endPoint.x.max(startPoint.x)/680)*myTempBuffer.numFrames)/44100,
+								\left, ((endPoint.x.min(startPoint.x)/680)*myTempBuffer.numFrames)/myTempBuffer.sampleRate,
+								\right, ((endPoint.x.max(startPoint.x)/680)*myTempBuffer.numFrames)/myTempBuffer.sampleRate,
 								\ratelow, ((endPoint.y.max(startPoint.y)/340) - 1).abs+0.5, // 680
 								\ratehigh, ((endPoint.y.min(startPoint.y)/340) - 1).abs+0.5,
 								\vol, meanpressure,
@@ -1230,7 +1230,7 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 								\outbus, outbus,
 								\dur, graindur,
 								\trate, graindensity.reciprocal * rateMultiplier,
-								\left, ((endPoint.x.min(startPoint.x)/680)*myTempBuffer.numFrames)/44100,
+								\left, ((endPoint.x.min(startPoint.x)/680)*myTempBuffer.numFrames)/myTempBuffer.sampleRate,
 								\rate, (((endPoint.y.max(startPoint.y)/340) - 1).abs+0.5 +
 								 ((endPoint.y.min(startPoint.y)/340) - 1).abs+0.5) / 2,
 								\vol, meanpressure,
@@ -1626,8 +1626,8 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 						proparray[0].top = 15+(300.rand);
 					});
 					grainCircleSynthList.do({arg synth, i;
-					synth.set(\left, ((circleList[i][0].left/680)*myTempBuffer.numFrames)/44100);
-					synth.set(\right,(((circleList[i][0].left+circleList[i][0].width)/680)*myTempBuffer.numFrames)/44100);
+					synth.set(\left, ((circleList[i][0].left/680)*myTempBuffer.numFrames)/myTempBuffer.sampleRate);
+					synth.set(\right,(((circleList[i][0].left+circleList[i][0].width)/680)*myTempBuffer.numFrames)/myTempBuffer.sampleRate);
 					// if the synth is graincircle
 					synth.set(\ratelow, ((circleList[i][0].top/340) - 1).abs+0.5);
 					synth.set(\ratehigh, (((circleList[i][0].top+circleList[i][0].height)/340) - 1).abs+0.5);
@@ -1936,8 +1936,8 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 						\warp, { // WARP
 							synth = Synth(\xiiWarp, 
 							[\bufnum, myTempBuffer.bufnum, \outbus, outbus, 
-							\pointer, (recPathList[0][0].x-122)/680, 
-							\rate, 1.5-(recPathList[0][0].y/320), \vol, globalvol]);
+							\pointer, ((recPathList[0][0].x-122)/680)*(myTempBuffer.numFrames/myTempBuffer.sampleRate), 
+							\freq, 1.5-(recPathList[0][0].y/320), \vol, globalvol]);
 						},
 						\scratch, { // SCRATCH
 							synth = Synth(\xiiScratch1x2, 
@@ -1957,7 +1957,7 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 						
 						if(grainFlag == false, {
 							synth.set(\vol, [0,1,\amp, 0.00001].asSpec.map(pointNsize[1])*globalvol);
-							synth.set(\pointer, (pointNsize[0].x-122)/680);  // warp 
+							synth.set(\pointer, ((pointNsize[0].x-122)/680)*(myTempBuffer.numFrames/myTempBuffer.sampleRate));  // warp 
 							synth.set(\pos, ((pointNsize[0].x-122)/680) * myTempBuffer.numFrames); // scratch
 							synth.set(\freq, 1.5-(pointNsize[0].y/320));
 						});
