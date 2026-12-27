@@ -455,7 +455,7 @@ startStopButt = GUI.button.new(win,Rect(10, 30, 102, 18))
 					// put the new sounds into popupmenus
 					fileListPopup[0].items_(sndNameList);
 					fileListPopup[1].items_(sndNameList);
-					fileListPopup[1].value = 1;
+					fileListPopup[1].value = 1.min(sndNameList.size-1);
 				 });
 			}, {
 				sndNameList = [];

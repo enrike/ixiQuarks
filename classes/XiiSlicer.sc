@@ -999,8 +999,6 @@ XiiSlicer {
 					displays.do({ arg i; i.lowGraphicsMode = lowGraphicsMode });
 					boxes.do({ arg i; i.lowGraphicsMode = lowGraphicsMode });
 					selection.lowGraphicsMode = lowGraphicsMode; 
-
-					Pen.smoothing_(lowGraphicsMode != 1); 
 				});
 		//  end GUI description
 

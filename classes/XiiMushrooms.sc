@@ -319,7 +319,7 @@ startButt = GUI.button.new(win, Rect(60, 284, 50, 18))
 
 startPlayFunc = {
 	var onsetsList;
-	onsetsList = bufPlot.getOnsetsList;
+	onsetsList = bufPlot !? { bufPlot.getOnsetsList }; // the plot is created with a delay
 	 bufSec = (myTempBuffer.numFrames/myTempBuffer.numChannels)/s.sampleRate;
 	 time = Main.elapsedTime;
 	if(freqAnalysisFlag == false, {
@@ -367,6 +367,7 @@ startPlayFunc = {
 };
 
 startIndexDrawClock = {
+	time = time ? Main.elapsedTime;
 	indexDrawClock = Task({
 		0.1.wait;
 		inf.do({

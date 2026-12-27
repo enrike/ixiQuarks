@@ -413,7 +413,8 @@ loopRangeList.add(RangeSlider.new(win, Rect(120+(virIndex+i*rowspace), 250+lowRo
 			if(try {XQ.globalBufferDict.at(poolName)[0]} != nil, {
 				tracks.do({arg i; var startPos, endPos;
 					sfdropDownList[i].items = sndfiles;
-					sfdropDownList[i].value_(params[0][i]);
+					// there can be fewer sounds in the pool than tracks
+					sfdropDownList[i].value_((params[0][i] ? 0) % sndfiles.size.max(1));
 					{stMonoList.at(i).string_(
 						if(XQ.buffers(poolName).wrapAt(i).numChannels == 2, 
 							{"stereo"}, {"mono"})
@@ -517,6 +518,7 @@ loopRangeList.add(RangeSlider.new(win, Rect(120+(virIndex+i*rowspace), 250+lowRo
 		});
 		
 		lo = startPos/XQ.selections(poolName)[params[0][selfile]][1];
+		hi = lo+(numSelectedFrames/XQ.selections(poolName)[params[0][selfile]][1]);
 		loopRangeList[chnl]
 			.lo_(lo)
 			.hi_(hi);

@@ -284,7 +284,7 @@ params = if(setting.isNil, {[4, 18, 20, 1, 0, 0.4]}, {setting[2]});
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({arg sl; 
 				predatorArray.do({|predator, i| predator.restlessSeed = sl.value});
-				params[3] = sl.value;
+				params[2] = sl.value;
 			});
 		
 		// -- stuff to do when GUIs are created

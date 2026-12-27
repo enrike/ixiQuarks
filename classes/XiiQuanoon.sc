@@ -82,7 +82,7 @@ XiiQuanoon {
 	tablet	
 		.canFocus_(false)
 		.background_(Color.clear)
-		.mouseDownAction_({ arg  view, x, y;
+		.mouseDownAction_({ arg  view, x, y; var pressure = 0.7;
 			lastX = x; // jump between strings without playing all in between
 			strings.do({|string, i|
 				if(string.contains(Point(x, y)), {
@@ -90,7 +90,7 @@ XiiQuanoon {
 					Synth(\xiiQuanoon, [
 						\freq, (fundamental*scale[i]*[1,2,4,8,16][(5-(y/132).floor(1))]), 
 						\dur, ((y/135)-(y/135).floor(1)*6),
-						\amp, vol, 
+						\amp, pressure*vol, 
 						\outbus, outbus]);
 				});
 			});
@@ -109,7 +109,7 @@ XiiQuanoon {
 							Synth(\xiiQuanoon, [
 								\freq, (fundamental*scale[i]*[1,2,4,8,16][(4-(y/135).floor(1))]), 
 								\dur, ((y/135)-(y/135).floor(1)*6),
-								\amp, vol, 
+								\amp, pressure*vol, 
 								\outbus, outbus]);
 							0.01.wait;
 							lastX = x;
@@ -293,7 +293,7 @@ XiiQuanoon {
 	GUI.userView.new(win, Rect(10,10,280, 680))
 		.canFocus_(false)
 		.background_(Color.clear)
-		.mouseDownAction_({ arg  view, x, y;
+		.mouseDownAction_({ arg  view, x, y; var pressure = 0.7;
 			lastX = x; // jump between strings without playing all in between
 			strings.do({|string, i|
 				if(string.contains(Point(x, y)), {
@@ -306,7 +306,7 @@ XiiQuanoon {
 				});
 			});
 		})
-		.mouseMoveAction_({ arg view, x, y;
+		.mouseMoveAction_({ arg view, x, y; var pressure = 0.7; // no tablet view in Qt
 			thisX = x;
 			thisY = y;
 			if(thisY< 675, { // if cursor is above the control bar at the bottom
