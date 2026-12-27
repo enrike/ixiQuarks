@@ -85,7 +85,7 @@ XiiChannelMeter {
 		func = {
 			numRMSSamps = Server.default.sampleRate / updateFreq;
 			numRMSSampsRecip = 1 / numRMSSamps;
-			inresp = OSCresponder(nil, "/ixiInLevels", { |t, r, msg| 			{try {
+			inresp = XiiOSCresponder(nil, "/ixiInLevels", { |t, r, msg| 			{try {
 				msg.copyToEnd(3).pairsDo({|val, peak, i| 
 					var meter;
 					i = i * 0.5;
@@ -94,7 +94,7 @@ XiiChannelMeter {
 					meter.peakLevel = peak.ampdb.linlin(dBLow, 0, 0, 1);
 				}) }}.defer; 
 			}).add;
-			outresps = Array.fill(2, {arg i; OSCresponder(nil, "/ixiOutLevels"++i.asString, { |t, r, msg| 			{try {
+			outresps = Array.fill(2, {arg i; XiiOSCresponder(nil, "/ixiOutLevels"++i.asString, { |t, r, msg| 			{try {
 				msg.copyToEnd(3).pairsDo({|val, peak, it | 
 					var meter;
 					it = it * 0.5;

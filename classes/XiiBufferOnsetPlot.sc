@@ -28,13 +28,13 @@ SynthDef("test",{ arg out=0,bufnum=0;
 a.redraw(0.1)
 
 
-x = SCWindow.new("aa", Rect(100,100, 600, 200)).front;
+x = Window.new("aa", Rect(100,100, 600, 200)).front;
 
 a = XiiBufferOnsetPlot.new(b, x, Rect( 100,10, 490, 170))
 
 t = Task({20.do({a.redraw; 1.wait})}).play
 
-x = SCWindow.new("aa", Rect(100,100, 815, 510)).front;
+x = Window.new("aa", Rect(100,100, 815, 510)).front;
 
 a = XiiBufferOnsetPlot.new(b, x, Rect( 100,10, 705, 170))
 c = XiiBufferOnsetPlot.new(b, x, Rect( 100, 190, 705, 170))
@@ -173,7 +173,7 @@ XiiBufferOnsetPlot {
 	}
 	
 	drawOnsets {
-		win.drawHook_({
+		win.drawFunc_({
 			Pen.width = 1;
 			onsetsList.do({arg point, i;
 				GUI.pen.color = Color.red.alpha_(0.2);
@@ -189,7 +189,7 @@ XiiBufferOnsetPlot {
 	}
 	
 	drawFFTMushrooms {arg fftOnsets;
-		win.drawHook_({
+		win.drawFunc_({
 			Pen.width = 1;
 			fftOnsets.do({arg point, i; 
 				GUI.pen.color = Color.red.alpha_(0.2);

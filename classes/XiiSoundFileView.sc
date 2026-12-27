@@ -55,7 +55,7 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 //							resizable:false).front;	
 //		});
 
-		win.drawHook = {
+		win.drawFunc = {
 			GUI.pen.color = Color.new255(255, 100, 0);
 			GUI.pen.width = 3;
 			GUI.pen.translate(17,204);

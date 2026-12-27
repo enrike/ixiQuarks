@@ -568,7 +568,7 @@ XiiQuarks {
 	
 		txtv.focus(true);
 		
-		win.drawHook = {
+		win.drawFunc = {
 			GUI.pen.color = XiiColors.ixiorange;
 			GUI.pen.width = 3;
 			GUI.pen.translate(30,182);

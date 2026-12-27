@@ -56,7 +56,7 @@ params = if(setting.isNil, {[1, [0,0]]}, {setting[2]});
 outbusarray = params[1];
 
 win = GUI.window.new("- grainbox -", Rect(point.x, point.y, 756, 300), resizable:false);
-win.drawHook = {
+win.drawFunc = {
 	GUI.pen.color = Color.new255(255, 100, 0);
 	GUI.pen.width = 3;
 	GUI.pen.translate(45,210);

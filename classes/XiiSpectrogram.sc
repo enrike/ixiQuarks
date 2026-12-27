@@ -36,7 +36,7 @@ SpectrogramXii {
 		bounds = boundsarg ? window.view.bounds;
 		this.setWindowImage;
 		if(parent.isNil, { // view is not in a user-defined window another drawhook is needed
-			window.drawHook_({
+			window.drawFunc_({
 				index = index+1;
 				image.drawInRect(window.view.bounds, image.bounds, 2, 1.0);
 				image.setPixels(fftDataArray, Rect(index%bounds.width, 0, 1, (tobin - frombin + 1))) ;
@@ -100,9 +100,9 @@ SpectrogramXii {
 		image.free;
 		if ( GUI.id == \cocoa,
 			{
-				image = SCImage.color(window.bounds.width, bufSize/2, background);		
+				image = Image.color(window.bounds.width, bufSize/2, background);		
 			//},{
-			//	image = JSCImage(window.bounds.width, bufSize/2);
+			//	image = JImage(window.bounds.width, bufSize/2);
 			}
 		);
 		this.recalcGradient;
@@ -139,14 +139,14 @@ SpectrogramXii {
 	setWindowImage {
 		if ( GUI.id == \cocoa,
 			{
-				image = SCImage.color(bounds.width, (tobin - frombin + 1), background);		
+				image = Image.color(bounds.width, (tobin - frombin + 1), background);		
 			//},{
-			//	image = JSCImage(bounds.width, (tobin - frombin + 1));
+			//	image = JImage(bounds.width, (tobin - frombin + 1));
 			}
 		);
 		
 		index = 0;
-		window.drawHook_({
+		window.drawFunc_({
 			index = index + 1;
 			image.drawInRect(window.view.bounds.insetAll(30, 10, 42, 10), image.bounds, 2, 1.0);
 			image.setPixels(fftDataArray, Rect(index%bounds.width, 0, 1, (tobin - frombin + 1))) ;

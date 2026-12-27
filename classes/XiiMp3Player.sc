@@ -69,20 +69,20 @@ XiiMp3Player{
 						mp3files = files.reject({arg file; file.splitext[1] != "mp3" }); // get rid of other files than mp3
 						files.do({arg file; if((file.splitext[1] == "jpg")||(file.splitext[1] == "bmp"), { jpg = file }) });
 						if(jpg.isNil, { jpg = blackjpg });
-						view.backgroundImage_(SCImage.new(jpg),10,0.3);
+						view.backgroundImage_(Image.new(jpg),10,0.3);
 						view.items_(mp3files.collect({arg file; file.basename }));
 					 });
 				});
 				if(key==24, { // the = sign
 					files = [];
 					view.items_(files);
-					view.backgroundImage_(SCImage.new(blackjpg),10,0.3);
+					view.backgroundImage_(Image.new(blackjpg),10,0.3);
 				});
 			})
 			.canReceiveDragHandler_(true)
 			.receiveDragHandler_({ arg view;
 				var draggedfiles, mp3files;
-				draggedfiles = SCView.currentDrag;
+				draggedfiles = View.currentDrag;
 				draggedfiles.do({ arg file;
 					if(file.isFolder, {
 						files = files ++ (file++"/*").pathMatch;
@@ -94,7 +94,7 @@ XiiMp3Player{
 				mp3files = files.reject({arg file; file.splitext[1] != "mp3" }); // get rid of all other files than mp3
 				files.do({arg file; if((file.splitext[1] == "jpg")||(file.splitext[1] == "bmp"), { jpg = file }) });
 				[\jpg, jpg].postln;
-				view.backgroundImage_(SCImage.new(jpg),10,0.3);
+				view.backgroundImage_(Image.new(jpg),10,0.3);
 				view.items_(mp3files.collect({arg file; file.basename }));
 			});
 			

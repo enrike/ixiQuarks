@@ -273,7 +273,7 @@ XiiQuanoon {
 				.background_(Gradient.new(XiiColors.listbackground, XiiColors.darkgreen.alpha_(0.6), \v, 19)) 
 	}); // octave bands
 	
-	userView = SCUserView.new(win, Rect(10,10,280, 680))
+	userView = UserView.new(win, Rect(10,10,280, 680))
 		.relativeOrigin_(true)
 		.clearOnRefresh_(false)
 		.canFocus_(false)

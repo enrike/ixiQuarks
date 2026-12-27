@@ -26,7 +26,7 @@ XiiAlert {
 			{ win = Window.new("ixiQuarks alert!", Rect(128, 500, 400,170), resizable:false).front }
 		);
 
-		win.drawHook = {
+		win.drawFunc = {
 			// set the Color
 			GUI.pen.color = Color.new255(255, 100, 0);
 			GUI.pen.width = 3;
@@ -74,7 +74,7 @@ XiiAlertSheet {
 		];
 
 		sheet = SCModalSheet.new(parent, rect, resizable:false );
-		sheet.drawHook = {
+		sheet.drawFunc = {
 			// set the Color
 			GUI.pen.color = Color.new255(255, 100, 0);
 			GUI.pen.width = 3;

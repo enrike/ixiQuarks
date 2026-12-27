@@ -124,8 +124,8 @@ XiiBufferPool {
 			
 			.canReceiveDragHandler_(true)
 			.receiveDragHandler_({ 
-				//v.items = v.items.addAll(SCView.currentDrag);
-				this.loadBuffers(SCView.currentDrag);
+				//v.items = v.items.addAll(View.currentDrag);
+				this.loadBuffers(View.currentDrag);
 			});
 		
 
@@ -225,7 +225,7 @@ XiiBufferPool {
 									[\inbus, inbus, \amp, amp], addAction:\addToTail);
 					};
 					ampAnalFunc.value;
-					responder = OSCresponderNode(server.addr,'/tr',{ arg time, responder, msg;
+					responder = XiiOSCresponder(server.addr,'/tr',{ arg time, responder, msg;
 						if (msg[1] == ampAnalyserSynth.nodeID, {
 							{ 
 								win.isClosed.not.if({ // if window is not closed, update...

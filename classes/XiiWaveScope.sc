@@ -63,7 +63,7 @@ XiiWaveScope {
 		style = params[2];
 //		if(view.isNil) {
 //			"view is NIL".postln;
-//			win = SCWindow(name, this.makeBounds(point));
+//			win = Window(name, this.makeBounds(point));
 //			view = win.view;
 //			view.decorator = FlowLayout(win.view.bounds);
 //			win.front;

@@ -718,7 +718,7 @@ XiiEqualizer {
 		Ê Ê}); 
 		
 		// drawing the line
-		win.drawHook = {
+		win.drawFunc = {
 				GUI.pen.color = Color.new255(0, 100, 0, 100);
 				31.do({arg i;
 					GUI.pen.moveTo(mslwLeft+ 6+ (i*16) @ (mslwTop));

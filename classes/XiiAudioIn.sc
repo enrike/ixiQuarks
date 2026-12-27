@@ -66,7 +66,7 @@ XiiAudioIn {
 						params[1] = sl.value;
 					});
 		
-		responder = OSCresponderNode(s.addr, '/tr', { arg t, r, msg;
+		responder = XiiOSCresponder(s.addr, '/tr', { arg t, r, msg;
 			{
 			win.isClosed.not.if({ 
 				if(msg[2] == 800, { inmeterl.hi_(1-(msg[3].ampdb.abs * 0.01)) });

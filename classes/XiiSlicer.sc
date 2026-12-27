@@ -597,7 +597,7 @@ XiiSlicer {
 			});
 		};
 
-		playheadsResponder = OSCresponderNode( server.addr, '/ixi/slicer/playheads'+instanceindex, setplayheads ).add;
+		playheadsResponder = XiiOSCresponder( server.addr, '/ixi/slicer/playheads'+instanceindex, setplayheads ).add;
 
 
 		/// GUI //////

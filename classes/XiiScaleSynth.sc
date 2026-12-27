@@ -48,7 +48,7 @@ params = if(setting.isNil, {[0,0]}, {setting[2]}); // not used for now
 				});
 			
 		if ( GUI.id == \cocoa, {	
-		win.drawHook = { 
+		win.drawFunc = { 
 			17.do({arg j;
 			15.do({ arg i;
 				GUI.pen.use{

@@ -34,9 +34,9 @@ SynthDef(\xiiEventAnalyser, {arg out=122, fftbuf, inbus=8, prerectime=0.01, onse
 	SendReply.kr(Done.kr(env), '/xiidone', onsettrig);
 }).load(s);
 
-o.remove; o = OSCresponder(s.addr, '/onset', { |t, r, msg| msg.postln }).add;
-//r.remove; r = OSCresponder(s.addr, '/trail', { |t, r, msg| msg.postln }).add;
-q.remove; q = OSCresponder(s.addr, '/xiidone', { |t, r, msg| msg.postln }).add;
+o.remove; o = XiiOSCresponder(s.addr, '/onset', { |t, r, msg| msg.postln }).add;
+//r.remove; r = XiiOSCresponder(s.addr, '/trail', { |t, r, msg| msg.postln }).add;
+q.remove; q = XiiOSCresponder(s.addr, '/xiidone', { |t, r, msg| msg.postln }).add;
 
 
 b = Buffer.alloc(s, 512);
@@ -241,13 +241,13 @@ XiiEventRecorder {
 
 		// responder to trigger synth
 
-		oscOnset = OSCresponderNode(server.addr, '/onset', { arg time, responder, msg;
+		oscOnset = XiiOSCresponder(server.addr, '/onset', { arg time, responder, msg;
 				startEventTime = Main.elapsedTime;
 				{recbang.setState_(true)}.defer;
 				if(recording, { recsynth.run(true) });
 		}).add;
 	
-		oscEnd = OSCresponderNode(server.addr, '/xiidone', { arg time, responder, msg;
+		oscEnd = XiiOSCresponder(server.addr, '/xiidone', { arg time, responder, msg;
 			{recbang.setState_(false)}.defer; 
 			if(recording, {
 				recsynth.run(false);

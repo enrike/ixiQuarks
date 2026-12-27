@@ -34,7 +34,7 @@ XiiRecorder {
 		inbus = params[2];
 		outbus = 0;
 		amp = 1.0;
-		responder = OSCresponderNode(s.addr,'/tr',{ arg time, responder, msg;
+		responder = XiiOSCresponder(s.addr,'/tr',{ arg time, responder, msg;
 			if (msg[1] == ampAnalyserSynth.nodeID, {
 				{ 
 					win.isClosed.not.if({ 

@@ -74,7 +74,7 @@ settingsPool = poolName;
 windowSize = Rect(point.x, point.y, 1015, (tracks/8).round(1)*270);
 
 win = GUI.window.new("- bufferplayer -", windowSize, resizable:false);
-win.drawHook = {
+win.drawFunc = {
 	GUI.pen.color = Color.new255(255, 100, 0);
 	GUI.pen.width = 3;
 	GUI.pen.translate(48,48);
@@ -441,7 +441,7 @@ loopRangeList.add(RangeSlider.new(win, Rect(120+(virIndex+i*rowspace), 250+lowRo
 					});
 					
 		createResponder = {
-			responder = OSCresponderNode(s.addr, '/tr', { arg time, responder, msg;
+			responder = XiiOSCresponder(s.addr, '/tr', { arg time, responder, msg;
 				{ 
 				win.isClosed.not.if({ // if window is not closed, update GUI...
 					if((msg[2]-idNum >= 0) && (msg[2] <= (idNum+(tracks*2))), {

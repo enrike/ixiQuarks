@@ -95,7 +95,7 @@
 	}
 }
 
-//+ SCEnvelopeView {
+//+ EnvelopeView {
 + EnvelopeView {
 	// an Env has times in sec for each point, an EnvView has points (x,y) in the view (0 to 1)
 	// this method formats that
@@ -383,10 +383,10 @@ a.path_(XQ.soundsPath("aaa.aif"))
 //e = Env.triangle(1, 1);
 //e = Env.adsr(0.02, 0.2, 0.25, 1, 1, -4);
 
-a = SCWindow("envelope", Rect(200 , 450, 250, 100));
+a = Window("envelope", Rect(200 , 450, 250, 100));
 a.view.decorator =  FlowLayout(a.view.bounds);
 
-b = SCEnvelopeView(a, Rect(0, 0, 230, 80))
+b = EnvelopeView(a, Rect(0, 0, 230, 80))
 	.drawLines_(true)
 	.selectionColor_(Color.red)
 	.drawRects_(true)

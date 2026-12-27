@@ -392,7 +392,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 			if(char.asString == "h", {horizontalFlag = false});
 		});
 		
-		win.drawHook_({
+		win.drawFunc_({
 			if ( GUI.id == \cocoa, { pointcolor.set },{ Pen.color_(pointcolor) });
 		
 			// scratching or warping
@@ -1376,7 +1376,7 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 		});
 			
 		/*
-		win.drawHook_({
+		win.drawFunc_({
 			pointcolor.set;
 			// scratching or warping
 			if(drawLineFlag && grainFlag.not, {

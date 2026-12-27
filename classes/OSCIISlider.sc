@@ -120,10 +120,10 @@ OSCIISliderX {
 		numberrect= Rect(bounds.left+(bounds.width)-20,(bounds.height)+bounds.top,38,20);
 		slidrect= Rect(bounds.left,bounds.top,bounds.width,bounds.height);
 		
-		nameText = SCStaticText(w, namerect)
+		nameText = StaticText(w, namerect)
 			.font_(font)		
 			.string_(name);
-		valueText = SCStaticText(w, numberrect)
+		valueText = StaticText(w, numberrect)
 					.string_(lastval)
 					.font_(font);
 		slider = SmoothSlider.new( w, slidrect)

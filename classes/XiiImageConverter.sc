@@ -38,17 +38,17 @@ XiiImageConverter{
 				});
 				if(key==125, { // down
 					view.value_(view.value+1);
-					view.backgroundImage_(SCImage.new(files[view.value]), 10, 0.5);
+					view.backgroundImage_(Image.new(files[view.value]), 10, 0.5);
 				});
 				if(key==126, { // up
 					view.value_(view.value-1);
-					view.backgroundImage_(SCImage.new(files[view.value]), 10, 0.5);
+					view.backgroundImage_(Image.new(files[view.value]), 10, 0.5);
 				});
 			})
 			.canReceiveDragHandler_(true)
 			.receiveDragHandler_({ arg view;
 				var draggedfiles;
-				draggedfiles = SCView.currentDrag;
+				draggedfiles = View.currentDrag;
 				draggedfiles.do({ arg file;
 					if(file.isFolder, {
 						files = files ++ (file++"/*").pathMatch;
@@ -56,7 +56,7 @@ XiiImageConverter{
 						files = files.add(file);
 					})
 				});
-				view.backgroundImage_(SCImage.new(files[0]), 10, 0.5);
+				view.backgroundImage_(Image.new(files[0]), 10, 0.5);
 				view.items_(files.collect({arg file; file.basename }));
 			});
 			

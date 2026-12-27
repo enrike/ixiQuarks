@@ -263,7 +263,7 @@ XiiAutoloop {
 		]; // ixi logo points
 
 
-		win.drawHook = 
+		win.drawFunc = 
 		{
 			// frame around widgets
 			Pen.color = Color.new255(200, 200, 200);

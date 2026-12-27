@@ -73,7 +73,7 @@ synthDefPrototype =
 }).play(Server.default)}.asCompileString;
 
 
-oscResponder =  OSCresponderNode(s.addr,'/tr',{ arg thistime, responder, msg;
+oscResponder =  XiiOSCresponder(s.addr,'/tr',{ arg thistime, responder, msg;
 	if(msg[2] == 840, {
 		if(freqAnalysisFlag, {	// analysing sound
 			fftOnsets.add( Point(	120+((thistime-time)/((myTempBuffer.numFrames/s.sampleRate)/680)), 

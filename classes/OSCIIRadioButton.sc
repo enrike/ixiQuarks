@@ -117,7 +117,7 @@ OSCIIRadioButtonX {
 							string.size * 5, // size of each letter around 5 pixels?
 							16);
 							
-		stringview = SCStaticText(w, stringbounds)
+		stringview = StaticText(w, stringbounds)
 					.string_(string);
 		
 		// toggle radio when clicked on string

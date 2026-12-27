@@ -19,7 +19,7 @@ XixiPainter {
 	//	bounds = Rect(bounds.left , bounds.top,  bounds.width, bounds.height);
 		
 		win = w;
-		// ? SCWindow("XixiDrawer", 
+		// ? Window("XixiDrawer", 
 		//	Rect(10, 250, bounds.left + bounds.width + 40, bounds.top + bounds.height+30));
 		win.front;
 		//win.acceptsMouseOver = true;
@@ -84,7 +84,7 @@ XixiPainter {
 				GUI.pen.strokeRect(Rect(0.5, 0.5, rect.width-1, rect.height-1)); // background frame
 			});
 		/*			
-			win.drawHook_({	
+			win.drawFunc_({	
 				GUI.pen.color = background; // background color
 				GUI.pen.fillRect(bounds); // background fill
 				GUI.pen.color = Color.black;

@@ -58,9 +58,9 @@ XiiPlayer {
 			})
 			.canReceiveDragHandler_(true)
 			.receiveDragHandler_({ 
-				//v.items = v.items.addAll(SCView.currentDrag);
-				//this.loadBuffers(SCView.currentDrag);
-				SCView.currentDrag.do({ arg p;
+				//v.items = v.items.addAll(View.currentDrag);
+				//this.loadBuffers(View.currentDrag);
+				View.currentDrag.do({ arg p;
 					addedSounds = addedSounds.add(p);
 					addedSoundNames = addedSoundNames.add(p.basename);
 				});

@@ -163,7 +163,7 @@ XiiTrigRecorder {
 		});
 		
 		// responder to trigger synth
-		osc = OSCresponderNode(server.addr, '/tr', { arg time, responder, msg;
+		osc = XiiOSCresponder(server.addr, '/tr', { arg time, responder, msg;
 			if(msg[2]==666, {
 				{sensibang.setState_(true)}.defer;
 				AppClock.sched(0.25, {

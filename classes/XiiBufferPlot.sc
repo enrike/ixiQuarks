@@ -22,7 +22,7 @@ SynthDef("test",{ arg out=0,bufnum=0;
 a.redraw
 
 
-x = SCWindow.new("aa", Rect(100,100, 600, 200)).front;
+x = Window.new("aa", Rect(100,100, 600, 200)).front;
 b = Buffer.read(s,"sounds/a11wlk01.wav"); // 1 channel
 
 a = XiiBufferPlot.new(b, x, Rect( 100,10, 490, 170))
@@ -33,7 +33,7 @@ a.remove;
 x.refresh;
 a = XiiBufferPlot.new(b, x, Rect( 100,10, 490, 170))
 
-x = SCWindow.new("aa", Rect(100,100, 815, 510)).front;
+x = Window.new("aa", Rect(100,100, 815, 510)).front;
 
 a = XiiBufferPlot.new(b, x, Rect( 100,10, 705, 170))
 c = XiiBufferPlot.new(b, x, Rect( 100, 190, 705, 170))

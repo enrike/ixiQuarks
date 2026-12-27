@@ -605,10 +605,10 @@ lastStateNum = params[3];
 			win = GUI.window.new("audiostream inbus", Rect(200, 450, 250, 100), resizable:false).front;
 			win.alwaysOnTop = true;
 			
-//			SCStaticText(win, Rect(20, 15, 220, 16))
+//			StaticText(win, Rect(20, 15, 220, 16))
 //				.font_(GUI.font.new("Helvetica", 9))
 //				.string_("NOTE: you might have to restart Polymachine"); 
-//			SCStaticText(win, Rect(20, 30, 220, 16))
+//			StaticText(win, Rect(20, 30, 220, 16))
 //				.font_(GUI.font.new("Helvetica", 9))
 //				.string_("in order to receive stream from a bus"); 
 				
