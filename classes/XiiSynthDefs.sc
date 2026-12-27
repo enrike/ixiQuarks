@@ -100,8 +100,8 @@ XiiSynthDefs {
 	
 		this.define(\xiiAudioIn, { arg out=0, volL, volR, panL, panR;
 			var updateRate=40, ampl, ampr, left, right;
-			left =  AudioIn.ar(1) * volL;
-			right = AudioIn.ar(2) * volR;
+			left =  SoundIn.ar(0) * volL;
+			right = SoundIn.ar(1) * volR;
 			ampl = Amplitude.kr(left);
 			ampr = Amplitude.kr(right);
 			SendTrig.kr(Impulse.kr(updateRate), 800, ampl);

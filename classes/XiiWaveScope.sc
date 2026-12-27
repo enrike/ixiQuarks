@@ -71,7 +71,7 @@ XiiWaveScope {
 //			//win.onClose = { this.free };
 //		};
 		
-		n = GUI.scopeView.new(view, Rect(view.bounds.left+20, 5, view.bounds.width - 20, view.bounds.height - 40));
+		n = ScopeView.new(view, Rect(view.bounds.left+20, 5, view.bounds.width - 20, view.bounds.height - 40));
 		n.server = server;
 		n.background = Color.green(0.1);
 		n.resize = 5;

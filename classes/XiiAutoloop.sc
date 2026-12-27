@@ -48,7 +48,7 @@ XiiAutoloop {
 
 		SynthDef(\recBufStereo, { arg in=2, bufnum=0, run=0, recLevel=1.0, preLevel=0.0 ;
 			var sig;
-			sig = AudioIn.ar([in, in+1]);
+			sig = SoundIn.ar([in-1, in]);
 			RecordBuf.ar(sig, bufnum, run:run, recLevel:recLevel, preLevel:preLevel, loop:1);
 		}).load(server);
 
@@ -63,7 +63,7 @@ XiiAutoloop {
 
 		SynthDef(\recBufMono, { arg in=2, bufnum=0, run=0, recLevel=1.0, preLevel=0.0 ;
 			var sig;
-			sig = AudioIn.ar(in);
+			sig = SoundIn.ar(in-1);
 			RecordBuf.ar(sig, bufnum, run:run, recLevel:recLevel, preLevel:preLevel, loop:1);
 		}).load(server);
 

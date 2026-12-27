@@ -301,7 +301,7 @@ XiiToshioMorpher {
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)		
 			.action_({ 
-				toshioNodeSampleIndexArray = {{((bufferList.size-1).rand)} ! 10} ! 10;
+				toshioNodeSampleIndexArray = {{((bufferList.size+1).rand)} ! 10} ! 10;
 				params[0] = toshioNodeSampleIndexArray;
 				toshioArray.do({arg row, x; 
 					row.do({arg toshio, y; 

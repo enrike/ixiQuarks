@@ -104,7 +104,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 			.timeCursorColor_(Color.white)
 			.drawsWaveForm_(true)
 			.gridOn_(false)
-			.waveColors_([ foreColor, foreColor ])
+			.waveColors_([ foreColor, foreColor ]).rmsColor_(foreColor)
 			.background_(bgColor)
 			.canFocus_(false)
 			.setSelectionColor(0, Color.new255(105, 185, 125));
@@ -123,7 +123,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 			.mouseDownAction_({arg view, x, y, pressure=1;
 				//gPressure = pressure; // TESTING
 				mouseLoc = [x, y];
-				gPressure = if(wacomFlag, {pressure}, {0.5}); // fixing pointsize mouse/wacom
+				gPressure = if(wacomFlag && (GUI.id == \cocoa), {pressure}, {0.5}); // fixing pointsize mouse/wacom
 				if( playPathFlag == true, {playPathTask.stop; recordPathButt.valueAction_(0)});
 				
 				startPoint = Point(x,y);
@@ -297,7 +297,9 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 
 	if ( GUI.id == \cocoa, 
 		{ tabletView.action_(moveAction) },
-		{ tabletView.mouseMoveAction_(moveAction) }
+		{ // the fourth argument is the modifier keys here, not the pressure
+			tabletView.mouseMoveAction_({arg view, x, y; moveAction.value(view, x, y, 0.5) }) 
+		}
 	);
 
 
@@ -1111,7 +1113,7 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 			.timeCursorColor_(Color.white)
 			.drawsWaveForm_(true)
 			.gridOn_(false)
-			.waveColors_([ foreColor, foreColor ])
+			.waveColors_([ foreColor, foreColor ]).rmsColor_(foreColor)
 			.background_(bgColor)
 			.canFocus_(false)
 			.setSelectionColor(0, Color.new255(105, 185, 125));

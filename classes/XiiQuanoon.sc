@@ -88,7 +88,7 @@ XiiQuanoon {
 				if(string.contains(Point(x, y)), {
 					playdstrings[i] = playdstrings[i] + 1;
 					Synth(\xiiQuanoon, [
-						\freq, (fundamental*scale[i]*[1,2,4,8,16][(5-(y/132).floor(1))]), 
+						\freq, (fundamental*scale[i]*[1,2,4,8,16][(4-(y/135).floor(1)).clip(0, 4)]), 
 						\dur, ((y/135)-(y/135).floor(1)*6),
 						\amp, pressure*vol, 
 						\outbus, outbus]);
@@ -107,7 +107,7 @@ XiiQuanoon {
 							((str.left<lastX) && (str.left>thisX)), {
 							playdstrings[i] = playdstrings[i] + 1;
 							Synth(\xiiQuanoon, [
-								\freq, (fundamental*scale[i]*[1,2,4,8,16][(4-(y/135).floor(1))]), 
+								\freq, (fundamental*scale[i]*[1,2,4,8,16][(4-(y/135).floor(1)).clip(0, 4)]), 
 								\dur, ((y/135)-(y/135).floor(1)*6),
 								\amp, pressure*vol, 
 								\outbus, outbus]);
@@ -123,7 +123,7 @@ XiiQuanoon {
 						((str.left<(lastX+2)) && (str.left>(thisX-2))), {
 						playdstrings[i] = playdstrings[i] + 1;
 						Synth(\xiiQuanoon, [
-							\freq, (fundamental*scale[i]*[1,2,4,8,16][(4-(y/135).floor(1))]),
+							\freq, (fundamental*scale[i]*[1,2,4,8,16][(4-(y/135).floor(1)).clip(0, 4)]),
 							\dur, ((y/135)-(y/135).floor(1)*6), 
 							\amp, vol,
 							\outbus, outbus]);
@@ -136,7 +136,8 @@ XiiQuanoon {
 	if(GUI.id == \cocoa, {
 		tablet.action_(mouseMoveFunc);
 	},{
-		tablet.mouseMoveAction_(mouseMoveFunc);
+		// the fourth argument is the modifier keys here, not the pressure
+		tablet.mouseMoveAction_({arg view, x, y; mouseMoveFunc.value(view, x, y, 0.7) });
 	});
 		
 		GUI.popUpMenu.new(win, Rect(20, 700, 80, 16))
@@ -186,13 +187,11 @@ XiiQuanoon {
 			})	
 		});
 		
+		XiiWindowLocation.track(name, win);
 		win.onClose_({
 			var t;
 			XQ.globalWidgetList.do({arg widget, i; if(widget === this, { t = i})});
 			try{XQ.globalWidgetList.removeAt(t)};
-			// write window position to archive.sctxar
-			point = Point(win.bounds.left, win.bounds.top);
-			XiiWindowLocation.storeLoc(name, point);
 			try{ fundwin.close };
 		});
 
@@ -273,12 +272,12 @@ XiiQuanoon {
 				.background_(Gradient.new(XiiColors.listbackground, XiiColors.darkgreen.alpha_(0.6), \v, 19)) 
 	}); // octave bands
 	
-	userView = UserView.new(win, Rect(10,10,280, 680))
+	userView = SCUserView.new(win, Rect(10,10,280, 680))
 		.relativeOrigin_(true)
 		.clearOnRefresh_(false)
 		.canFocus_(false)
 		.drawFunc_({
-			if(GUI.id == \cocoa, { Pen.setShadow(1@1, 5, Color.black) });
+			Pen.setShadow(1@1, 5, Color.black); // XXX
 
 			GUI.pen.translate(0.5,0.5);
 			8.do({|i| GUI.pen.line(Point(30+(i*30), 10), Point(30+(i*30), 670)) }); // strings
@@ -290,10 +289,10 @@ XiiQuanoon {
 		});
 	
 		
-	GUI.userView.new(win, Rect(10,10,280, 680))
+	GUI.tabletView.new(win, Rect(10,10,280, 680))
 		.canFocus_(false)
 		.background_(Color.clear)
-		.mouseDownAction_({ arg  view, x, y; var pressure = 0.7;
+		.mouseDownAction_({ arg  view, x, y, pressure;
 			lastX = x; // jump between strings without playing all in between
 			strings.do({|string, i|
 				if(string.contains(Point(x, y)), {
@@ -306,7 +305,7 @@ XiiQuanoon {
 				});
 			});
 		})
-		.mouseMoveAction_({ arg view, x, y; var pressure = 0.7; // no tablet view in Qt
+		.action_({ arg view, x, y, pressure;
 			thisX = x;
 			thisY = y;
 			if(thisY< 675, { // if cursor is above the control bar at the bottom

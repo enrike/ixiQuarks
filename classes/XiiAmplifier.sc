@@ -130,6 +130,7 @@ XiiAmplifier {
 		CmdPeriod.add(cmdPeriodFunc);
 			
 		win.front;
+		XiiWindowLocation.track(name, win);
 		win.onClose_({
 			var t;
 			onOffButt.valueAction_(0);
@@ -137,8 +138,6 @@ XiiAmplifier {
 			XQ.globalWidgetList.do({arg widget, i; if(widget === this, { t = i})});
 			try{XQ.globalWidgetList.removeAt(t)};
 			synth.free;
-			point = Point(win.bounds.left, win.bounds.top);
-			XiiWindowLocation.storeLoc(name, point);
 		});
 	}
 	

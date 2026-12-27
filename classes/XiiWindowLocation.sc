@@ -29,6 +29,15 @@ XiiWindowLocation {
 		// END OF ARCHIVE CODE... Thanks blackrain.
 	}
 	
+	// remember where the window is moved to. (this can not wait until the window is closed,
+	// as it has no bounds then). name can be a function
+	*track {arg name, win;
+		win.view.onMove_({
+			var bounds = win.bounds;
+			if(bounds.notNil, { this.storeLoc(name.value, Point(bounds.left, bounds.top)) });
+		});
+	}
+	
 	*storeLoc {arg name, point;
 		Archive.global.at(\win_position).put(name.asSymbol, point);
 	}

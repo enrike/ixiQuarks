@@ -737,8 +737,8 @@ XiiSlicer {
 					//this.closeAll;
 					buffer = XQ.globalBufferDict.at(poolName)[0][popup.value];
 					//if ( startButt.value == 1, { this.initAll }); //restart to update						
-					bufferGlobalLimits[0] = XQ.globalBufferDict.at(poolName)[1][popup.value][0] / buffer.numFrames;
-					bufferGlobalLimits[1] = XQ.globalBufferDict.at(poolName)[1][popup.value][1] / buffer.numFrames;
+					bufferGlobalLimits[0] = XQ.globalBufferDict.at(poolName)[1][popup.value][0] / (buffer.numFrames ? 1); // (nil if still being loaded)
+					bufferGlobalLimits[1] = XQ.globalBufferDict.at(poolName)[1][popup.value][1] / (buffer.numFrames ? 1); // (nil if still being loaded)
 					XiiSlicerDisplay.selectionDelta = bufferGlobalLimits[1]-bufferGlobalLimits[0];		
 					
 					try{ players.do({ arg i; i.set(\buffer, buffer) }) };	

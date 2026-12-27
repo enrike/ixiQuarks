@@ -195,11 +195,10 @@ XiiTrigRecorder {
 					countDownTask.stop
 				};
 				
+		XiiWindowLocation.track(name, win);
 		win.onClose_({ 
 			var t;
 			endFunc.value;
-			point = Point(win.bounds.left, win.bounds.top);
-			XiiWindowLocation.storeLoc(name, point);
 			XQ.globalWidgetList.do({arg widget, i; if(widget === this, { t = i})});
 			try{XQ.globalWidgetList.removeAt(t)};
 		 });	 

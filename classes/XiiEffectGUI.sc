@@ -205,6 +205,7 @@ XiiEffectGUI {
 		cmdPeriodFunc = { onOffButt.valueAction_(0)};
 		CmdPeriod.add(cmdPeriodFunc);
 
+		XiiWindowLocation.track(name, win);
 		win.onClose_({
 			var t;
 			param[0].do({|slider| 
@@ -222,9 +223,6 @@ XiiEffectGUI {
 			XQ.globalWidgetList.do({arg widget, i; if(widget === creator, { t = i})});
 			try{XQ.globalWidgetList.removeAt(t)};
 
-			// write window position to archive.sctxar
-			point = Point(win.bounds.left, win.bounds.top);
-			XiiWindowLocation.storeLoc(name, point);
 		}); 
 		
 		// on or off?

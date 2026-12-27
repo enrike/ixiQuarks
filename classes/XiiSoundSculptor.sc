@@ -60,7 +60,7 @@ XiiSoundSculptor {
 			.timeCursorColor_(Color.white)
 			.drawsWaveForm_(true)
 			.gridOn_(false)
-			.waveColors_([ XiiColors.darkgreen, XiiColors.darkgreen ])
+			.waveColors_([ XiiColors.darkgreen, XiiColors.darkgreen ]).rmsColor_(XiiColors.darkgreen)
 			.background_(XiiColors.lightgreen)
 			.canFocus_(false)
 			.setSelectionColor(0, Color.new255(105, 185, 125));

@@ -272,8 +272,11 @@ SynthDef(\droneSynth,{ arg out=0, vol=0.2, volLag=0.1, freq = 261;
 	)
 }).load(server);
 
-		synth = Synth(\scaleSynth, [\buf1, scaleBuf.bufnum, \buf2, transBuf.bufnum, \glvol, glvol]);
-		drone = Synth(\droneSynth, [\vol, 0]);
+		{
+			server.sync; // wait for the SynthDefs
+			synth = Synth(\scaleSynth, [\buf1, scaleBuf.bufnum, \buf2, transBuf.bufnum, \glvol, glvol]);
+			drone = Synth(\droneSynth, [\vol, 0]);
+		}.fork(AppClock);
 		
 }
 

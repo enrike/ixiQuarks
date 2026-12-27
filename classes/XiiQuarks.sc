@@ -561,9 +561,8 @@ XiiQuarks {
 			});
 		});
 		
+		XiiWindowLocation.track(name, win);
 		win.onClose_({ 
-			point = Point(win.bounds.left, win.bounds.top);
-			XiiWindowLocation.storeLoc(name, point);
 		}); 
 	
 		txtv.focus(true);

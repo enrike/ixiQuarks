@@ -97,7 +97,7 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 			.gridOn_(true)
 			.gridResolution_(1)
 			.gridColor_(Color.white)
-			.waveColors_([ foreColor, foreColor ])
+			.waveColors_([ foreColor, foreColor ]).rmsColor_(foreColor)
 			.background_(bgColor)
 			.canFocus_(false)
 			.setSelectionColor(0, Color.new255(105, 185, 125))
@@ -409,6 +409,7 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 			})
 			.focus(true);
 			
+		XiiWindowLocation.track(poolname, win);
 		win.onClose_({ 
 			// write window position to archive.sctxar
 			this.close;
@@ -417,8 +418,6 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 			//	"caller is bufferplayer".postln;
 				caller.viewerList[chnl] = nil;
 			});
-			point = Point(win.bounds.left, win.bounds.top);
-			Archive.global.at(\win_position).put(poolname.asSymbol, point);
 		}); 		
 	}	
 	

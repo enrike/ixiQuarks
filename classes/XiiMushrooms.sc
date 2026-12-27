@@ -634,6 +634,8 @@ volSl.valueAction_(params[6]);
 onsetVolSl.valueAction_(params[7]);
 outBusPop.valueAction_(params[8]);
 drawIndexButt.valueAction_(params[9]);
+// load the first sound, if there is any
+if(XQ.buffers(poolName).size > 0, { bufferPop.action.value(0) });
 
 ///////////////////
 	}

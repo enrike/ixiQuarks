@@ -212,15 +212,13 @@ XiiPlayer {
 		CmdPeriod.add(cmdPeriodFunc);
 
 		win.front;
+		XiiWindowLocation.track(name, win);
 		win.onClose_({
 			var t;
 			playButton.valueAction_(0);
 			CmdPeriod.remove(cmdPeriodFunc);
 			XQ.globalWidgetList.do({arg widget, i; if(widget === this, { t = i})});
 			try{XQ.globalWidgetList.removeAt(t)};
-			// write window position to archive.sctxar
-			point = Point(win.bounds.left, win.bounds.top);
-			XiiWindowLocation.storeLoc(name, point);
 		});
 	}
 	

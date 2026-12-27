@@ -192,6 +192,7 @@ XiiSpectralEQ {
 		cmdPeriodFunc = { onOffButt.valueAction_(0);};
 		CmdPeriod.add(cmdPeriodFunc);
 
+		XiiWindowLocation.track(name, win);
 		win.onClose_({ 
 			var t;
 			synth.free;
@@ -199,8 +200,6 @@ XiiSpectralEQ {
 			CmdPeriod.remove(cmdPeriodFunc);
 			XQ.globalWidgetList.do({arg widget, i; if(widget == this, {t = i})});
 			try{XQ.globalWidgetList.removeAt(t)};
-			point = Point(win.bounds.left, win.bounds.top);
-			Archive.global.at(\win_position).put(name.asSymbol, point);
 			}); 
 		win.refresh;
 	}

@@ -15,7 +15,7 @@ a = XiiBufferPlot.new(b)
 SynthDef("test",{ arg out=0,bufnum=0;
 	RecordBuf.ar(SinOsc.ar(2990*SinOsc.ar(MouseX.kr(1, 20)), 0, MouseY.kr(0, 1)!2), bufnum, 0, 1, 0);
 //	RecordBuf.ar(LoopBuf.ar(2, y.bufnum, 1, 1, 0, 0, y.numFrames), bufnum, 0, 1, 0);
-//	RecordBuf.ar(AudioIn.ar([1,2]), bufnum, 0, 1, 0); // mixes equally with existing data
+//	RecordBuf.ar(SoundIn.ar([0, 1]), bufnum, 0, 1, 0); // mixes equally with existing data
 }).play(s,[\out, 0, \bufnum, b.bufnum]);
 )
 

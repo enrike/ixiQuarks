@@ -421,9 +421,10 @@ XiiBufferPool {
 		CmdPeriod.add(cmdPeriodFunc);
 
 		win.front;
+		XiiWindowLocation.track({ name }, win);
 		win.onClose_({
 			var t;
-			recButton.valueAction_(0); // stop recording
+			if(recButton.value == 1, { recButton.valueAction_(0) }); // stop recording
 			CmdPeriod.remove(cmdPeriodFunc);
 			soundFileWindowsList.do(_.close);
 			bufferList.do(_.free);
@@ -434,9 +435,6 @@ XiiBufferPool {
 			
 			XQ.globalWidgetList.do({arg widget, i; if(widget === this, { t = i})});
 			try{XQ.globalWidgetList.removeAt(t)};
-			// write window position to archive.sctxar
-			point = Point(win.bounds.left, win.bounds.top);
-			XiiWindowLocation.storeLoc(name, point);
 		});
 		
 		// This is taken care of here because GUI items have to be instantiated first
