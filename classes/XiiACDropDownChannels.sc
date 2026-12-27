@@ -19,7 +19,7 @@ XiiACDropDownChannels {
 	*getStereoChnList {
 		var stereolist;
 		stereolist = [];
-		(numChannels/2).do({ arg i;
+		(numChannels div: 2).do({ arg i;
 			stereolist = stereolist.add(((i*2).asString++","+((i*2)+1).asString)); 
 		});
 		//stereolist = stereolist.insert(4, "-");
