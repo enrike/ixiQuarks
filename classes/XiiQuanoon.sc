@@ -82,7 +82,7 @@ XiiQuanoon {
 	tablet	
 		.canFocus_(false)
 		.background_(Color.clear)
-		.mouseDownAction_({ arg  view, x, y, pressure;
+		.mouseDownAction_({ arg  view, x, y;
 			lastX = x; // jump between strings without playing all in between
 			strings.do({|string, i|
 				if(string.contains(Point(x, y)), {
@@ -278,7 +278,7 @@ XiiQuanoon {
 		.clearOnRefresh_(false)
 		.canFocus_(false)
 		.drawFunc_({
-			Pen.setShadow(1@1, 5, Color.black); // XXX
+			if(GUI.id == \cocoa, { Pen.setShadow(1@1, 5, Color.black) });
 
 			GUI.pen.translate(0.5,0.5);
 			8.do({|i| GUI.pen.line(Point(30+(i*30), 10), Point(30+(i*30), 670)) }); // strings
@@ -290,10 +290,10 @@ XiiQuanoon {
 		});
 	
 		
-	GUI.tabletView.new(win, Rect(10,10,280, 680))
+	GUI.userView.new(win, Rect(10,10,280, 680))
 		.canFocus_(false)
 		.background_(Color.clear)
-		.mouseDownAction_({ arg  view, x, y, pressure;
+		.mouseDownAction_({ arg  view, x, y;
 			lastX = x; // jump between strings without playing all in between
 			strings.do({|string, i|
 				if(string.contains(Point(x, y)), {
@@ -306,7 +306,7 @@ XiiQuanoon {
 				});
 			});
 		})
-		.action_({ arg view, x, y, pressure;
+		.mouseMoveAction_({ arg view, x, y;
 			thisX = x;
 			thisY = y;
 			if(thisY< 675, { // if cursor is above the control bar at the bottom

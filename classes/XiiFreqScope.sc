@@ -4,7 +4,7 @@ XiiFreqScope {
 	var <>xiigui, params;
 
 	*new { arg server, channels, setting = nil;
-		if(Server.default == GUI.stethoscope.defaultServer, {
+		if(Server.default.isLocal, {
 			^super.new.initFreqScope(setting);
 		},{
 			if(GUI.id == \cocoa, {

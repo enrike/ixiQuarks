@@ -10,7 +10,7 @@ XiiMasterEQ {
 	*new { | server, numCha = (2), setting|
 		
 		if( \TabbedView.asClass.notNil )
-			{ if( eq.isNil or: { win.dataptr.isNil } )
+			{ if( eq.isNil or: { win.isClosed } )
 				{ ^this.newMasterEQ(  server, numCha, setting ) }
 				{ if( eq[ \numChannels ] != numCha )
 					{ if( eq[ \playing ] ) { eq[ \free ].value; };
@@ -253,10 +253,10 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 					if( xnames.includes( name ).not )
 						{ addPreset.value( name ); }
 						{ 
-		SCAlert( "EQ preset '%' cannot be overwritten.\nPlease choose a different name"
+		XiiConfirm( "EQ preset '%' cannot be overwritten.\nPlease choose a different name"
 								.format( name ), ["ok"] ); };
 					} {
-		SCAlert( "EQ preset '%' already exists.\nDo you want to overwrite it?"
+		XiiConfirm( "EQ preset '%' already exists.\nDo you want to overwrite it?"
 								.format( name ), ["cancel","ok"], 
 								[{}, { replacePreset.value( name, index ) }] ); 
 					};
@@ -275,13 +275,13 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 				eq[ \pumenu_check ].value;
 				};
 			
-			SCRequestString(  "user", "Enter a short name for the new preset",
+			XiiRequestString(  "user", "Enter a short name for the new preset",
 				{ |str| testPreset.value(str); });
 				
 			};
 		
 		eq[ \pu_buttons ][1].action = { |bt|
-			 SCAlert( "Are you sure you want to\ndelete preset '%'"
+			 XiiConfirm( "Are you sure you want to\ndelete preset '%'"
 						.format( eq[ \pumenu ].items[ eq[ \pumenu ].value ] ), ["cancel","ok"], 
 						[{}, {
 						eq[ \frpresets ].removeAt(  eq[ \pumenu ].value * 2 );

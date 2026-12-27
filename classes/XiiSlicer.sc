@@ -658,8 +658,7 @@ XiiSlicer {
 		canvas = UserView(win, Rect(120, 2, 650, 482))
 			.canFocus_(false)
 			.drawFunc_({ arg view;
-				// smoothing off ONLY if button is activated
-				if ( lowGraphicsMode == 1, { Pen.smoothing_(false) } ); // faster rendering in java
+				Pen.smoothing_(lowGraphicsMode != 1); // faster rendering in java
 		
 				Pen.color = Color(0.5, 0.5, 0.5, 1);
 				Pen.strokeRect( Rect(0.5, 0.5, 640+0.5, 480+0.5 ) );
@@ -1001,7 +1000,7 @@ XiiSlicer {
 					boxes.do({ arg i; i.lowGraphicsMode = lowGraphicsMode });
 					selection.lowGraphicsMode = lowGraphicsMode; 
 
-					if ( lowGraphicsMode == 1, { Pen.smoothing_(false) }, {Pen.smoothing_(true)} ); 
+					Pen.smoothing_(lowGraphicsMode != 1); 
 				});
 		//  end GUI description
 

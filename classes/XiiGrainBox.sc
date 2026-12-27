@@ -316,7 +316,6 @@ envView.connect(0, [5.0]);
 envView.connect(6, [7.0, 8.0]);
 envView.connect(1, [9.0]);
 envView.drawLines_(true);
-envView.select(-1); 
 
 // ================================ END OF ENVELOPE VIEW CODE ======================
 

@@ -21,10 +21,7 @@ XiiAlert {
 		Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 		];
 		
-		if ( GUI.id == \cocoa,
-			{ win = SCModalWindow.new("ixiQuarks alert!", Rect(128, 500, 400,170)) }, 
-			{ win = Window.new("ixiQuarks alert!", Rect(128, 500, 400,170), resizable:false).front }
-		);
+		win = Window.new("ixiQuarks alert!", Rect(128, 500, 400,170), resizable:false).front;
 
 		win.drawFunc = {
 			// set the Color
@@ -73,7 +70,8 @@ XiiAlertSheet {
 		Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 		];
 
-		sheet = SCModalSheet.new(parent, rect, resizable:false );
+		sheet = Window.new("ixiQuarks alert!", 
+			rect.moveTo(parent.bounds.left+20, parent.bounds.top+20), resizable:false ).alwaysOnTop_(true).front;
 		sheet.drawFunc = {
 			// set the Color
 			GUI.pen.color = Color.new255(255, 100, 0);
@@ -100,3 +98,32 @@ XiiAlertSheet {
 	}
 }
 
+// a small dialog asking for a text
+XiiRequestString {
+	*new {arg default, message, okAction;
+		var win, field, ok;
+		win = Window.new("ixiQuarks", Rect(200, 500, 300, 90), resizable:false);
+		ok = { okAction.value(field.string); win.close };
+		StaticText(win, Rect(10, 5, 280, 20)).string_(message);
+		field = TextField(win, Rect(10, 30, 280, 20)).string_(default).action_(ok);
+		Button(win, Rect(150, 60, 65, 20)).states_([["cancel"]]).action_({ win.close });
+		Button(win, Rect(225, 60, 65, 20)).states_([["ok"]]).action_(ok);
+		win.front;
+		field.focus;
+	}
+}
+
+// a small dialog with one button (and one action) for each label
+XiiConfirm {
+	*new {arg message, labels, actions;
+		var win;
+		win = Window.new("ixiQuarks", Rect(200, 500, 300, 90), resizable:false);
+		StaticText(win, Rect(10, 5, 280, 45)).string_(message);
+		labels.do({arg label, i;
+			Button(win, Rect(290-((labels.size-i)*75), 60, 65, 20))
+				.states_([[label]])
+				.action_({ win.close; actions[i].value });
+		});
+		win.front;
+	}
+}

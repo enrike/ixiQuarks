@@ -7,14 +7,14 @@ XiiWaveScope {
 	classvar ugenScopes;
 	var <server, <numChannels, <index;
 	var inbus;
-	var <bufsize, buffer, synth;
+	var <bufsize = 4096, scopeSynth, isRunning = false;
 	var n, c, d, sl, style=0, sizeToggle=0, zx, zy, ai=0;
 	var onOffButt, onOffState = false;
 	
 	
 	*new { arg server, numChannels = 2, setting = nil;
 		var win, name, point;
-		if(Server.default == GUI.stethoscope.defaultServer, {
+		if(Server.default.isLocal, {
 			name = "- wavescope -";
 			point = if(setting.isNil, {XiiWindowLocation.new(name)}, {setting[1]});
 			win = GUI.window.new(name, Rect(point.x, point.y, 400, 328));
@@ -30,13 +30,14 @@ XiiWaveScope {
 		});
 	}
 
-	initWaveScope { arg server, numChannels = 2, setting, win;
+	initWaveScope { arg argserver, numCh = 2, setting, win;
+		server = argserver;
+		numChannels = 2;
+		scopeSynth = BusScopeSynth(server);
 		// if(server.inProcess.not, { " ixi wavescope works only with internal server".warn; ^nil });
 		this.makeWindow(win, setting);
 		this.index_(0);
-		this.zoom_(10);
-		this.allocBuffer(4096, server.bufferAllocator.alloc(1));
-		this.numChannels = 2;
+		this.zoom_(1);
 	}
 	
 	*tileBounds {
@@ -71,6 +72,7 @@ XiiWaveScope {
 //		};
 		
 		n = GUI.scopeView.new(view, Rect(view.bounds.left+20, 5, view.bounds.width - 20, view.bounds.height - 40));
+		n.server = server;
 		n.background = Color.green(0.1);
 		n.resize = 5;
 		n.style = style;
@@ -203,7 +205,7 @@ XiiWaveScope {
 				
 				if(char === $A) {  this.adjustBufferSize; ^this  };
 				if(char === $m) { this.toggleSize; ^this  };
-				if(char === $.) { if(synth.isPlaying) { synth.free } };
+				if(char === $.) { this.stop };
 
 	}
 	
@@ -214,60 +216,53 @@ XiiWaveScope {
 				if(zoom.notNil) { this.zoom = zoom };
 	}
 	
-	allocBuffer { arg argbufsize, argbufnum;
+	allocBuffer { arg argbufsize;
 		bufsize = argbufsize ? bufsize;
-		if(buffer.notNil) { buffer.free };
-		buffer = Buffer.alloc(server, bufsize, numChannels, nil, argbufnum);
-		n.bufnum = buffer.bufnum;
-		if(synth.isPlaying) { synth.set(\bufnum, buffer.bufnum) };
+		if(isRunning) { this.run };
 	}
 	
 	run {
-		if(synth.isPlaying.not) {
-			synth = SynthDef("xiistethoscope", { arg in, switch, bufnum;
-				ScopeOut.ar(In.ar(in, numChannels), bufnum);
-			}).play(RootNode(server), [\bufnum, buffer.bufnum, \in, inbus],
-				\addToTail
-			);
-			synth.isPlaying = true;
-			NodeWatcher.register(synth);
-		}
+		if(server.serverRunning.not) { ^this };
+		scopeSynth.play(bufsize, Bus(\audio, inbus, numChannels, server), this.cycle);
+		n.bufnum = scopeSynth.bufferIndex;
+		n.start;
+		isRunning = true;
 	}
 	
 	stop { // added by THOR
-		if(synth.isPlaying) {
-			synth.free;
-			synth.isPlaying = false;
-			NodeWatcher.unregister(synth);
+		if(isRunning) {
+			n.stop;
+			scopeSynth.stop;
+			isRunning = false;
 		}
 	}
 	
 	free {
-		buffer.free;
-		if(synth.isPlaying) {  synth.free };
-		synth = nil;
+		isRunning = false;
+		scopeSynth.free;
 	}
+	
+	// number of samples shown
+	cycle { ^(1024 / this.xZoom).clip(64, bufsize) }
 	
 	quit {
 		win.close;
 		this.free;
 	}
 	
-	numChannels_ { arg n;
-		var isPlaying;
-		if(n > 16) { "cannot display more than 16 channels at once".inform; n = 16 };
-		if(n != numChannels and: { n > 0 }) {  
-			isPlaying = synth.isPlaying;
-			if(isPlaying) { synth.free; synth.isPlaying = false; synth = nil }; // immediate
-			numChannels = n;
-			this.allocBuffer;
-			if(isPlaying) {  this.run };
+	numChannels_ { arg num;
+		if(num > 16) { "cannot display more than 16 channels at once".inform; num = 16 };
+		if(num != numChannels and: { num > 0 }) {
+			numChannels = num;
+			if(isRunning) { this.run };
 			this.updateColors;
 		};
 	}
 	
 	index_ { arg val=0;
-		if(synth.isPlaying) { synth.set(\in, val) };
+		index = val;
+		inbus = val;
+		scopeSynth.setBusIndex(val);
 	}
 	
 	size_ { arg val; if(win.notNil) { win.bounds = this.makeBounds(val) } }
@@ -276,7 +271,7 @@ XiiWaveScope {
 					{ sizeToggle = 0; this.size_(212) } 
 	}
 	
-	xZoom_ { arg val; n.xZoom = val; zx = val.log2 }
+	xZoom_ { arg val; zx = val.log2; scopeSynth.setCycle(this.cycle) }
 	yZoom_ { arg val; n.yZoom = val; zy = val.log2 }
 	xZoom { ^2.0 ** zx }
 	yZoom { ^2.0 ** zy }

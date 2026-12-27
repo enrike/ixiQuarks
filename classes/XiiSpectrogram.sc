@@ -70,7 +70,7 @@ SpectrogramXii {
 							).magnitude.reverse*2).clip(0, 255); // times 2 in order to strenghten color
 						complexarray.do({|val, i|
 							val = val * intensity;
-							fftDataArray[i] = colints.clipAt((val/16).round);
+							fftDataArray[i] = colints.clipAt((val/16).round.asInteger);
 						});
 						{ window.refresh }.defer;
 					}); 
@@ -98,9 +98,9 @@ SpectrogramXii {
 	background_ {arg backgroundarg;
 		background = backgroundarg;
 		image.free;
-		if ( GUI.id == \cocoa,
+		if ( GUI.id != \swing,
 			{
-				image = Image.color(window.bounds.width, bufSize/2, background);		
+				image = Image.color(window.bounds.width.asInteger, (bufSize/2).asInteger, background);		
 			//},{
 			//	image = JImage(window.bounds.width, bufSize/2);
 			}
@@ -112,11 +112,11 @@ SpectrogramXii {
 		var colors;
 		colors = (0..16).collect{|val| blend(background, color, val/16)};
 		colints = colors.collect{|col|
-			Integer.fromRGBA(
+			Image.colorToPixel(Color.new255(
 				(col.red * 255 ).asInteger, 
 				(col.green * 255).asInteger, 
 				(col.blue * 255 ).asInteger, 
-				(col.alpha * 255 ).asInteger);
+				(col.alpha * 255 ).asInteger));
 		};
 	}
 	
@@ -137,9 +137,9 @@ SpectrogramXii {
 	}
 	
 	setWindowImage {
-		if ( GUI.id == \cocoa,
+		if ( GUI.id != \swing,
 			{
-				image = Image.color(bounds.width, (tobin - frombin + 1), background);		
+				image = Image.color(bounds.width.asInteger, (tobin - frombin + 1).asInteger, background);		
 			//},{
 			//	image = JImage(bounds.width, (tobin - frombin + 1));
 			}
@@ -314,7 +314,7 @@ XiiSpectrogram : SpectrogramXii {
 + Function {
 	spectrogram {
 		this.play;
-		if(SpectrogramWindow.scopeOpen != true, {
+		if(XiiSpectrogram.scopeOpen != true, {
 			XiiSpectrogram.new.start;
 		});
 	}

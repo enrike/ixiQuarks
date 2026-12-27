@@ -45,12 +45,12 @@ XiiChannelMeter {
 				.stringColor_(Color.white)
 				.string_(i.asString);
 			if (GUI.id == \cocoa, 
-				{ level = SCLevelIndicator( comp, Rect(0,0,meterWidth,180) ).warning_(0.9).critical_(1.0) },
-				{ level = LevelIndicator( win, Rect(0,0,meterWidth,180) ).warning_(0.9).critical_(1.0) }
+				{ level = LevelIndicator( comp, Rect(0,0,meterWidth,180) ).warning_(0.9).critical_(1.0) },
+				{ level = LevelIndicator( comp, Rect(0,0,meterWidth,180) ).warning_(0.9).critical_(1.0) }
 			);
 				level.drawsPeak_(true)
 				.numTicks_(9)
-				.style_(2)
+				.style_(\led)
 				.numSteps_(20)
 				.numMajorTicks_(3);
 		});
@@ -74,7 +74,7 @@ XiiChannelMeter {
 				.font_(Font("Helvetica-Bold", 9))
 				.stringColor_(Color.white)
 				.string_(i.asString);
-			SCLevelIndicator( comp, Rect(0,0,meterWidth,180) ).warning_(0.9).critical_(1.0)
+			LevelIndicator( comp, Rect(0,0,meterWidth,180) ).warning_(0.9).critical_(1.0)
 				.drawsPeak_(true)
 				.numTicks_(9)
 				.numMajorTicks_(3);
@@ -144,7 +144,7 @@ XiiChannelMeter {
 		});
 		
 		ServerTree.add(func);
-		if(Server.default.inProcess, func); // otherwise starts when booted
+		if(Server.default.serverRunning, func); // otherwise starts when booted
 	}
 
 }
