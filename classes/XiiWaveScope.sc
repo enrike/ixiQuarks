@@ -137,8 +137,8 @@ XiiWaveScope {
 			});
 
 		onOffButt = GUI.button.new(view, Rect(195, 15, 30, 16))
-			.states_([["On", Color.black, Color.clear], 
-			["Off", Color.black, Color.green(alpha:0.2)]]) 
+			.states_([["On", Color.black], 
+			["Off", Color.black, XiiColors.onbutton]]) 
 			.resize_(9)
 			.action_({ arg view;
 				if(view.value == 1, {

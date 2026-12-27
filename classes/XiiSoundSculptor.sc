@@ -144,7 +144,7 @@ XiiSoundSculptor {
 				}
 				{ 123 } { // left
 					morphsParamsButtArray[selParameter].states_(
-						[[morphsParamsButtArray[selParameter].states[0][0], Color.black, Color.clear]]);
+						[[morphsParamsButtArray[selParameter].states[0][0], Color.black]]);
 					if(selParameter==0, {
 						selParameter = controls.size-1;
 					}, {
@@ -156,7 +156,7 @@ XiiSoundSculptor {
 				}
 				{ 124 } { // right
 					morphsParamsButtArray[selParameter].states_(
-						[[morphsParamsButtArray[selParameter].states[0][0], Color.black, Color.clear]]);
+						[[morphsParamsButtArray[selParameter].states[0][0], Color.black]]);
 					if(selParameter>(controls.size-2), {
 						selParameter = 0;
 					}, {
@@ -310,7 +310,7 @@ XiiSoundSculptor {
 						.states_([["params"]])
 						.action_({arg view;
 							morphsParamsButtArray.do({arg butt;
-								butt.states_([[butt.states[0][0], Color.black, Color.clear]]);				
+								butt.states_([[butt.states[0][0], Color.black]]);				
 							});		
 							morphButtsArray[selMorpher].focus(true);
 							if(i<controls.size, {
@@ -441,7 +441,7 @@ XiiSoundSculptor {
 				startButt = Button.new(win, Rect(62, 472, 48, 16))
 					.font_(Font.new("Helvetica", 9))
 					.canFocus_(true)
-					.states_([["start", Color.black, Color.clear], ["stop", Color.black, Color.green(alpha:0.3)]])
+					.states_([["start", Color.black], ["stop", Color.black, XiiColors.onbutton]])
 					.action_({arg view;
 						if(view.value == 1, {
 							playSound.value;

@@ -363,7 +363,7 @@ volMsl = GUI.multiSliderView.new(win, Rect(120, 210, 680, 22))
 			scaleButt = GUI.button.new(win, Rect(120, 266, 74, 16))
 							.font_(GUI.font.new("Helvetica", 9))
 							.canFocus_(false)
-							.states_([["scales", Color.black, Color.clear]])
+							.states_([["scales", Color.black]])
 							.action_({
 								createScalesWin.value;
 							});
@@ -432,8 +432,8 @@ volMsl = GUI.multiSliderView.new(win, Rect(120, 210, 680, 22))
 	tonalityButt = GUI.button.new(win, Rect(120, 316, 74, 16))
 					.font_(GUI.font.new("Helvetica", 9))
 					.canFocus_(false)
-					.states_([	["tonal", Color.black, Color.clear], 
-								["microtonal", Color.black, Color.clear]])
+					.states_([	["tonal", Color.black], 
+								["microtonal", Color.black]])
 					.action_({ |bt|
 						tonal = tonal.not;
 						generateNoteViews.(resolution);
@@ -512,7 +512,7 @@ volMsl = GUI.multiSliderView.new(win, Rect(120, 210, 680, 22))
 		loadArchive = GUI.button.new(win, Rect(10, 70, 47, 18))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["load", Color.black, Color.clear]])
+			.states_([["load", Color.black]])
 			.action_({arg butt;
 				GUI.dialog.getPaths({ arg paths; var chosenstate;
 					paths.do({ arg p;
@@ -553,7 +553,7 @@ volMsl = GUI.multiSliderView.new(win, Rect(120, 210, 680, 22))
 		saveArchive = GUI.button.new(win, Rect(60, 70, 47, 18))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["save", Color.black, Color.clear]])
+			.states_([["save", Color.black]])
 			.action_({arg butt;
 				GUI.dialog.savePanel({ arg path;
 					stateDict.writeArchive(path++".rdr");
@@ -611,7 +611,7 @@ volMsl = GUI.multiSliderView.new(win, Rect(120, 210, 680, 22))
 		clearButt = GUI.button.new(win, Rect(10, 113, 47, 18))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["clear", Color.black, Color.clear]])
+			.states_([["clear", Color.black]])
 			.action_({arg butt;
 				stateNum = 0;
 				stateDict = ();
@@ -621,7 +621,7 @@ volMsl = GUI.multiSliderView.new(win, Rect(120, 210, 680, 22))
 		storeButt = GUI.button.new(win, Rect(60, 113, 47, 18))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["store", Color.black, Color.clear]])
+			.states_([["store", Color.black]])
 			.action_({arg butt; var statesarray;
 				
 				stateNum = stateNum + 1;
@@ -699,7 +699,7 @@ speedSl = OSCIISlider(win, Rect(10, 190, 100, 8), "- speed", 2, 16, params[7], 0
 			});
 
 		setToTopButt = GUI.button.new(win, Rect(10, 218, 47, 18))
-			.states_([["init", Color.black, Color.clear]])
+			.states_([["init", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({arg butt;
@@ -708,7 +708,7 @@ speedSl = OSCIISlider(win, Rect(10, 190, 100, 8), "- speed", 2, 16, params[7], 0
 			});
 
 		randButt = GUI.button.new(win, Rect(60, 218, 47, 18))
-			.states_([["scramble", Color.black, Color.clear]])
+			.states_([["scramble", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({arg butt;
@@ -719,7 +719,7 @@ speedSl = OSCIISlider(win, Rect(10, 190, 100, 8), "- speed", 2, 16, params[7], 0
 			});
 
 		GUI.button.new(win, Rect(10, 238, 47, 18))
-			.states_([["reset", Color.black, Color.clear]])
+			.states_([["reset", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({arg butt;
@@ -736,7 +736,7 @@ speedSl = OSCIISlider(win, Rect(10, 190, 100, 8), "- speed", 2, 16, params[7], 0
 			});
 
 		GUI.button.new(win, Rect(60, 238, 47, 18))
-			.states_([["rand", Color.black, Color.clear]])
+			.states_([["rand", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({arg butt;
@@ -788,7 +788,7 @@ speedSl = OSCIISlider(win, Rect(10, 190, 100, 8), "- speed", 2, 16, params[7], 0
 			});
 
 	startButt = GUI.button.new(win, Rect(65, 316, 45, 16))
-			.states_([["start", Color.black, Color.clear],
+			.states_([["start", Color.black],
 					["stop", Color.black, XiiColors.onbutton]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
@@ -840,7 +840,7 @@ speedSl = OSCIISlider(win, Rect(10, 190, 100, 8), "- speed", 2, 16, params[7], 0
 					soundFuncArray[slIndex].code.asString;
 				);
 		test = GUI.button.new(view, Rect(270,150,50,18))
-				.states_([["test",Color.black,Color.clear]])
+				.states_([["test",Color.black]])
 				.resize_(9)
 				.font_(GUI.font.new("Helvetica", 9))
 				.action_({
@@ -848,7 +848,7 @@ speedSl = OSCIISlider(win, Rect(10, 190, 100, 8), "- speed", 2, 16, params[7], 0
 				});
 				
 		subm = GUI.button.new(view, Rect(330,150,50,18))
-				.states_([["submit",Color.black,Color.clear]])
+				.states_([["submit",Color.black]])
 				.resize_(9)
 				.focus(true)
 				.font_(GUI.font.new("Helvetica", 9))
@@ -882,7 +882,7 @@ speedSl = OSCIISlider(win, Rect(10, 190, 100, 8), "- speed", 2, 16, params[7], 0
 			});
 
 		setButt = GUI.button.new(aswin, Rect(120, 55, 60, 16))
-			.states_([["set inbus", Color.black, Color.clear]])
+			.states_([["set inbus", Color.black]])
 			.focus(true)
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({
@@ -926,7 +926,7 @@ speedSl = OSCIISlider(win, Rect(10, 190, 100, 8), "- speed", 2, 16, params[7], 0
 			});
 
 		setRandButt = GUI.button.new(scalewin, Rect(150, 15, 60, 16))
-				.states_([["set random", Color.black, Color.clear]])
+				.states_([["set random", Color.black]])
 				.canFocus_(false)
 				.font_(GUI.font.new("Helvetica", 9))
 				.action_({
@@ -937,7 +937,7 @@ speedSl = OSCIISlider(win, Rect(10, 190, 100, 8), "- speed", 2, 16, params[7], 0
 				});
 		
 		clearButt = GUI.button.new(scalewin, Rect(150, 35, 60, 16))
-				.states_([["clear keyb", Color.black, Color.clear]])
+				.states_([["clear keyb", Color.black]])
 				.canFocus_(false)
 				.font_(GUI.font.new("Helvetica", 9))
 				.action_({
@@ -946,7 +946,7 @@ speedSl = OSCIISlider(win, Rect(10, 190, 100, 8), "- speed", 2, 16, params[7], 0
 				});
 				
 		GUI.button.new(scalewin, Rect(50, 65, 160, 16))
-				.states_([["set last note as fundamental", Color.black, Color.clear]])
+				.states_([["set last note as fundamental", Color.black]])
 				.canFocus_(false)
 				.font_(GUI.font.new("Helvetica", 9))
 				.action_({

@@ -79,7 +79,7 @@ codeList = params[0];
 		.focus(false);
 	
 		Button(win, Rect(280, 340, 65, 16))
-			.states_([["store code", Color.black, Color.clear]])
+			.states_([["store code", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({
 				templateCodeDict.add(templateNameField.string.asSymbol -> txtv.string);
@@ -88,7 +88,7 @@ codeList = params[0];
 			});
 	
 		Button(win, Rect(350, 340, 65, 16))
-			.states_([["delete code", Color.black, Color.clear]])
+			.states_([["delete code", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({
 				templateCodeDict.removeAt(templatePop.items[templatePop.value].asSymbol);
@@ -145,7 +145,7 @@ codeList = params[0];
 			Button(win, Rect(530,10+(i*22), 32, 16))
 			.states_(				
 				if(codeList[i] == "", {
-						[["code", Color.black, Color.clear], 
+						[["code", Color.black], 
 						["code", Color.black, XiiColors.darkgreen]]
 					}, {
 						[["code", Color.black, XiiColors.ixiorange.alpha_(0.2)], 
@@ -156,7 +156,7 @@ codeList = params[0];
 			.action_({
 				if(codeList[selectedChannel] == "", {
 					codeButtList[selectedChannel].states_(
-						[["code", Color.black, Color.clear], 
+						[["code", Color.black], 
 						["code", Color.black, XiiColors.darkgreen]])
 					}, {
 					codeButtList[selectedChannel].states_(

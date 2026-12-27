@@ -42,7 +42,7 @@ XiiAlert {
 		str = ["OK", "oh, ok!", "crap", "oh shit", "all right", "vale", "cool", 
 		"again?", "what the..."].wchoose([0.50, 0.10, 0.10,0.5,0.5,0.5,0.5,0.5,0.5]);
 		GUI.button.new(win ,Rect(220, 50, 60, 30))
-				.states_([[str, Color.black,Color.clear]])
+				.states_([[str, Color.black]])
 				.action_({ win.close;})
 				.focus(true);
 	}
@@ -92,7 +92,7 @@ XiiAlertSheet {
 		str = ["OK", "oh, ok!", "crap", "oh shit", "all right", "vale", "cool", 
 		"again?", "what the..."].wchoose([0.50, 0.10, 0.10,0.5,0.5,0.5,0.5,0.5,0.5]);
 		GUI.button.new(sheet ,Rect(160, 28, 60, 30))
-				.states_([[str, Color.black,Color.clear]])
+				.states_([[str, Color.black]])
 				.action_({ sheet.close;})
 				.focus(true);
 	}

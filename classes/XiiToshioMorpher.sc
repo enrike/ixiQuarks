@@ -297,7 +297,7 @@ XiiToshioMorpher {
 			.addAction({ bufferPop.action.value( bufferPop.value )}, \mouseDownAction);
 	
 		Button.new(win, Rect(10, 590, 100, 16))
-			.states_([["random buffers", Color.black, Color.clear]])
+			.states_([["random buffers", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)		
 			.action_({ 
@@ -315,7 +315,7 @@ XiiToshioMorpher {
 			 });
 	
 		Button.new(win, Rect(120, 530, 25, 16))
-			.states_([["<", Color.black, Color.clear]])
+			.states_([["<", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)		
 			.action_({ 
@@ -325,7 +325,7 @@ XiiToshioMorpher {
 			 });
 	
 		Button.new(win, Rect(150, 530, 25, 16))
-			.states_([[">", Color.black, Color.clear]])
+			.states_([[">", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)		
 			.action_({ 
@@ -335,7 +335,7 @@ XiiToshioMorpher {
 			 }); 
 	
 		Button.new(win, Rect(120, 550, 55, 16))
-			.states_([["automate", Color.black, Color.clear]])
+			.states_([["automate", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)		
 			.action_({ 
@@ -343,7 +343,7 @@ XiiToshioMorpher {
 			 });
 	
 		Button.new(win, Rect(120, 570, 55, 16))
-			.states_([["scramble", Color.black, Color.clear]])
+			.states_([["scramble", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)		
 			.action_({ 
@@ -354,7 +354,7 @@ XiiToshioMorpher {
 			 });
 	
 		Button.new(win, Rect(120, 590, 55, 16))
-			.states_([["free nodes", Color.black, Color.clear]])
+			.states_([["free nodes", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)		
 			.action_({ 
@@ -407,7 +407,7 @@ XiiToshioMorpher {
 			});
 	
 		Button.new(win, Rect(185, 550, 50, 16))
-			.states_([["store", Color.black, Color.clear]])
+			.states_([["store", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({
@@ -443,7 +443,7 @@ XiiToshioMorpher {
 			});
 	
 		Button.new(win, Rect(185, 570, 50, 16))
-			.states_([["clear", Color.black, Color.clear]])
+			.states_([["clear", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({
@@ -453,7 +453,7 @@ XiiToshioMorpher {
 			});
 	
 		Button.new(win, Rect(245, 530, 65, 16))
-			.states_([["new agent", Color.black, Color.clear]])
+			.states_([["new agent", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({
@@ -474,7 +474,7 @@ XiiToshioMorpher {
 			});
 			
 		Button.new(win, Rect(245, 550, 65, 16))
-			.states_([["kill agent", Color.black, Color.clear]])
+			.states_([["kill agent", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)		
 			.action_({ 
@@ -490,7 +490,7 @@ XiiToshioMorpher {
 			 
 	
 		startbutt = Button.new(win, Rect(245, 570, 65, 16))
-			.states_([["start", Color.black, Color.clear], ["stop", Color.black, XiiColors.lightgreen]])
+			.states_([["start", Color.black], ["stop", Color.black, XiiColors.lightgreen]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)		
 			.action_({ arg butt;

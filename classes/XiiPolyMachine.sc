@@ -152,7 +152,7 @@ lastStateNum = params[3];
 		
 		envButtArray = Array.fill(tracks, {arg i;
 			GUI.button.new(win, Rect(196, 10+(i*60) , 15, 16))
-				.states_([["e", Color.black, Color.clear]])
+				.states_([["e", Color.black]])
 				.font_(GUI.font.new("Helvetica", 9))
 				.canFocus_(false)
 				.action_({
@@ -161,7 +161,7 @@ lastStateNum = params[3];
 
 		envButtOnOffArray = Array.fill(tracks, {arg i;
 			GUI.button.new(win, Rect(214, 10+(i*60) , 15, 16))
-				.states_([["x", Color.black, Color.clear], ["o", Color.black, XiiColors.darkgreen]])
+				.states_([["x", Color.black], ["o", Color.black, XiiColors.darkgreen]])
 				.font_(GUI.font.new("Helvetica", 9))
 				.canFocus_(false)
 				.value_(1)
@@ -291,7 +291,7 @@ lastStateNum = params[3];
 		clearButt = GUI.button.new(win, Rect(10, 57, 47, 18))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["clear", Color.black, Color.clear]])
+			.states_([["clear", Color.black]])
 			.action_({arg butt;
 				stateNum = 0;
 				stateDict = ();
@@ -301,7 +301,7 @@ lastStateNum = params[3];
 		storeButt = GUI.button.new(win, Rect(60, 57, 47, 18))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["store", Color.black, Color.clear]])
+			.states_([["store", Color.black]])
 			.action_({arg butt; var statesarray;
 				stateNum = stateNum + 1;
 				statesPop.items_(Array.fill(stateNum, {|i| "state "++(i+1).asString}));
@@ -326,7 +326,7 @@ lastStateNum = params[3];
 		clearSeqButt = GUI.button.new(win, Rect(10, 82, 97, 18))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["clear sequencer", Color.black, Color.clear]])
+			.states_([["clear sequencer", Color.black]])
 			.action_({arg butt;
 				selectBoxArray.do({arg boxgrid; boxgrid.clearGrid});
 			});
@@ -334,7 +334,7 @@ lastStateNum = params[3];
 		loadArchive = GUI.button.new(win, Rect(10, 107, 47, 18))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["load", Color.black, Color.clear]])
+			.states_([["load", Color.black]])
 			.action_({arg butt;
 				GUI.dialog.getPaths({ arg paths; var chosenstate;
 					paths.do({ arg p;
@@ -364,7 +364,7 @@ lastStateNum = params[3];
 		saveArchive = GUI.button.new(win, Rect(60, 107, 47, 18))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["save", Color.black, Color.clear]])
+			.states_([["save", Color.black]])
 			.action_({arg butt;
 				GUI.dialog.savePanel({ arg path;
 					stateDict.writeArchive(path++".xpm");
@@ -432,7 +432,7 @@ lastStateNum = params[3];
 			});
 
 		startButt = GUI.button.new(win, Rect(65, 217, 45, 18))
-			.states_([["start", Color.black, Color.clear],
+			.states_([["start", Color.black],
 					["stop", Color.black, XiiColors.onbutton]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({arg butt;
@@ -548,7 +548,7 @@ lastStateNum = params[3];
 							});
 						);
 				test = GUI.button.new(view, Rect(270,150,50,18))
-						.states_([["test",Color.black,Color.clear]])
+						.states_([["test",Color.black]])
 						.resize_(9)
 						.font_(GUI.font.new("Helvetica", 9))
 						.action_({
@@ -556,7 +556,7 @@ lastStateNum = params[3];
 						});
 						
 				subm = GUI.button.new(view, Rect(330,150,50,18))
-						.states_([["submit",Color.black,Color.clear]])
+						.states_([["submit",Color.black]])
 						.resize_(9)
 						.focus(true)
 						.font_(GUI.font.new("Helvetica", 9))
@@ -591,7 +591,7 @@ lastStateNum = params[3];
 					.action_({arg sl; });
 			
 			setButt = GUI.button.new(win, Rect(160, 100, 60, 16))
-					.states_([["set envelope", Color.black, Color.clear]])
+					.states_([["set envelope", Color.black]])
 					.focus(true)
 					.font_(GUI.font.new("Helvetica", 9))
 					.action_({
@@ -626,7 +626,7 @@ lastStateNum = params[3];
 				});
 
 			setButt = GUI.button.new(win, Rect(120, 55, 60, 16))
-					.states_([["set inbus", Color.black, Color.clear]])
+					.states_([["set inbus", Color.black]])
 					.focus(true)
 					.font_(GUI.font.new("Helvetica", 9))
 					.action_({

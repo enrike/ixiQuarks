@@ -131,7 +131,7 @@ XiiBufferPool {
 
 
 		saveButt = GUI.button.new(win, Rect(31, 167, 40, 18))
-			.states_([["save",Color.black, Color.clear]])
+			.states_([["save",Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))			
 			.canFocus_(false)
 			.action_({ 
@@ -143,7 +143,7 @@ XiiBufferPool {
 			});	
 
 		freeButt = GUI.button.new(win, Rect(74, 167, 40, 18))
-			.states_([["free",Color.black, Color.clear]])
+			.states_([["free",Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))			
 			.canFocus_(false)
 			.action_({ arg butt; var fileindex, filename;
@@ -175,7 +175,7 @@ XiiBufferPool {
 			});	
 				
 		folderButt = GUI.button.new(win, Rect(117, 167, 55, 18))
-			.states_([["add file(s)",Color.black, Color.clear]])
+			.states_([["add file(s)",Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.focus(true)			
 			.action_({ arg butt;
@@ -186,7 +186,7 @@ XiiBufferPool {
 			});	
 			
 		viewButt = GUI.button.new(win, Rect(175, 167, 34, 18))
-			.states_([["view",Color.black, Color.clear]])
+			.states_([["view",Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))		
 			.canFocus_(false)
 			.action_({ arg butt;
@@ -214,7 +214,7 @@ XiiBufferPool {
 			});	
 
 		preRecButt = GUI.button.new(win, Rect(10, 167, 18, 18))
-			.states_([["R",Color.black, Color.clear], ["r",Color.black, Color.clear]])
+			.states_([["R",Color.black], ["r",Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({ arg butt;
@@ -282,7 +282,7 @@ XiiBufferPool {
 				.string_(filename);
 
 		recButton = GUI.button.new(win, Rect(104, 250, 46, 16))
-			.states_([["Record",Color.black, Color.clear], ["Stop",Color.red,Color.red(alpha:0.2)]])
+			.states_([["Record",Color.black], ["Stop",Color.red,XiiColors.recbutton]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({ arg butt; 
@@ -375,6 +375,7 @@ XiiBufferPool {
 			});	
 		
 		timeText = GUI.staticText.new(win, Rect(64, 250, 40, 16))
+					.font_(GUI.font.new("Helvetica", 12))
 					.string_("00:00");
 
 		// the vuuuuu meter

@@ -83,7 +83,7 @@ params = if(setting.isNil, {[4, 18, 20, 1, 0, 0.4]}, {setting[2]});
 		// add predator
 		GUI.button.new(win, Rect(10, 485, 65, 18))
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["add predator",Color.black,Color.clear]])
+			.states_([["add predator",Color.black]])
 			.action_({ var p;
 				p = XixiPredator.new(Point.new(1, 1), Rect(10,10, 620, 470), preyArray);
 				predatorArray = predatorArray.add(p);
@@ -97,7 +97,7 @@ params = if(setting.isNil, {[4, 18, 20, 1, 0, 0.4]}, {setting[2]});
 		// delete predator
 		GUI.button.new(win, Rect(10, 506, 65, 18))
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["del predator",Color.black,Color.clear]])
+			.states_([["del predator",Color.black]])
 			.action_({
 				if(predatorArray.size > 1, {predatorArray.removeAt(0)});
 				a.replaceDrawList(preyArray);
@@ -110,7 +110,7 @@ params = if(setting.isNil, {[4, 18, 20, 1, 0, 0.4]}, {setting[2]});
 		// add prey
 		GUI.button.new(win, Rect(78, 485, 50, 18))
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["add prey",Color.black,Color.clear]])
+			.states_([["add prey",Color.black]])
 			.action_({ var p;
 				p = XixiPrey.new(Point.new(150+(470.rand), 100+(280.rand)), Rect(10,10, 620, 470), soundFuncPop.value);
 				p.supplyTextFields([sampleNameField, pitchSampleField]);
@@ -129,7 +129,7 @@ params = if(setting.isNil, {[4, 18, 20, 1, 0, 0.4]}, {setting[2]});
 		// delete prey
 		GUI.button.new(win, Rect(78, 506, 50, 18))
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["del prey",Color.black,Color.clear]])
+			.states_([["del prey",Color.black]])
 			.action_({
 				if(preyArray.size > 1, {preyArray.removeAt(0)});
 				a.replaceDrawList(preyArray);
@@ -219,14 +219,14 @@ params = if(setting.isNil, {[4, 18, 20, 1, 0, 0.4]}, {setting[2]});
 		
 		GUI.button.new(win, Rect(510, 485, 70, 18))
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["fixed pitch",Color.black,Color.clear], ["locative pitch",Color.black,Color.clear]])
+			.states_([["fixed pitch",Color.black], ["locative pitch",Color.black]])
 			.action_({arg butt; 
 				preyArray.do({|prey| prey.setPitchMode_(butt.value)});
 				if(butt.value == 1, {
 					keybButt = GUI.button.new(win, Rect(477, 485, 26, 18))
 						.font_(GUI.font.new("Helvetica", 9))
 						.canFocus_(false)
-						.states_([["key",Color.black,Color.clear]])
+						.states_([["key",Color.black]])
 						.action_({var func, k;
 							func = {arg note; 	
 								preyArray.do({|prey| prey.setPitch_(note)})
@@ -249,7 +249,7 @@ params = if(setting.isNil, {[4, 18, 20, 1, 0, 0.4]}, {setting[2]});
 		// start stop
 		playButt = GUI.button.new(win, Rect(585, 485, 45, 18))
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["start",Color.black,Color.clear], ["stop",Color.black, Color.green(alpha:0.2)]])
+			.states_([["start",Color.black], ["stop",Color.black, XiiColors.onbutton]])
 			.action_({arg butt;
 				if(butt.value == 1, {
 					a.start;
@@ -296,7 +296,7 @@ params = if(setting.isNil, {[4, 18, 20, 1, 0, 0.4]}, {setting[2]});
 				envButt = GUI.button.new(win, Rect(477, 506, 26, 18))
 					.font_(GUI.font.new("Helvetica", 9))
 					.canFocus_(false)
-					.states_([["env",Color.black,Color.clear]])
+					.states_([["env",Color.black]])
 					.action_({var func, k;
 						createEnvWin.value;
 					});
@@ -324,7 +324,7 @@ params = if(setting.isNil, {[4, 18, 20, 1, 0, 0.4]}, {setting[2]});
 							});
 						);
 				test = GUI.button.new(view, Rect(280,160,50,18))
-						.states_([["test",Color.black,Color.clear]])
+						.states_([["test",Color.black]])
 						.resize_(9)
 						.font_(GUI.font.new("Helvetica", 9))
 						.action_({
@@ -332,7 +332,7 @@ params = if(setting.isNil, {[4, 18, 20, 1, 0, 0.4]}, {setting[2]});
 						});
 						
 				subm = GUI.button.new(view, Rect(340,160,50,18))
-						.states_([["submit",Color.black,Color.clear]])
+						.states_([["submit",Color.black]])
 						.resize_(9)
 						.font_(GUI.font.new("Helvetica", 9))
 						.action_({
@@ -373,7 +373,7 @@ params = if(setting.isNil, {[4, 18, 20, 1, 0, 0.4]}, {setting[2]});
 					.action_({arg sl; });
 			
 			setButt = GUI.button.new(envwin, Rect(160, 100, 60, 16))
-					.states_([["set envelope", Color.black, Color.clear]])
+					.states_([["set envelope", Color.black]])
 					.focus(true)
 					.font_(GUI.font.new("Helvetica", 9))
 					.action_({
@@ -404,7 +404,7 @@ params = if(setting.isNil, {[4, 18, 20, 1, 0, 0.4]}, {setting[2]});
 				});
 
 			setButt = GUI.button.new(aswin, Rect(120, 55, 60, 16))
-					.states_([["set inbus", Color.black, Color.clear]])
+					.states_([["set inbus", Color.black]])
 					.focus(true)
 					.font_(GUI.font.new("Helvetica", 9))
 					.action_({

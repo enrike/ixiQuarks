@@ -148,7 +148,7 @@ XiiFreqScope {
 			.value_(params[2]);
 			 
 		onOffButt = GUI.button.new(win, Rect(pad[0] + rect.width + 8, rect.height-2, pad[1], 16))
-			.states_([["On", Color.black, Color.clear], ["Off", Color.black, Color.green(alpha:0.2)]]) 
+			.states_([["On", Color.black], ["Off", Color.black, XiiColors.onbutton]]) 
 			.action_({ arg view;
 				if(view.value == 1, {
 					scope.active_(true);

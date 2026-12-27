@@ -119,8 +119,8 @@ XiiEventRecorder {
 					
 		recButt = Button.new(win, Rect(10, 77, 60, 16))
 				.font_(GUI.font.new("Helvetica", 9))
-				.states_([["start rec",Color.black,Color.clear], 
-						["stop rec",Color.black,Color.green(alpha:0.2)]])
+				.states_([["start rec",Color.black], 
+						["stop rec",Color.black,XiiColors.onbutton]])
 				.action_({arg butt;
 					
 					if(butt.value == 1, {
@@ -201,7 +201,7 @@ XiiEventRecorder {
 		renderButt = Button.new(win, Rect(80, 130, 102, 16))
 				.font_(GUI.font.new("Helvetica", 9))
 				.canFocus_(false)
-				.states_([["bounce to bufferpool",Color.black,Color.clear]])
+				.states_([["bounce to bufferpool",Color.black]])
 				.action_({arg butt;
 					var cond, filepatharray, filepath, x;
 					cond = Condition.new;

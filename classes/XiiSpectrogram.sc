@@ -174,7 +174,7 @@ XiiSpectrogram : SpectrogramXii {
 		this.setWindowImage;
 
 		startbutt = Button(window, Rect(545, 10, 36, 16))
-			.states_([["Power", Color.black, Color.clear], 
+			.states_([["Power", Color.black], 
 					 ["Power", Color.black, Color.green.alpha_(0.2)]])
 			.action_({ arg view; if(view.value == 1, { this.startruntask }, { this.stopruntask }) })
 			.font_(font)

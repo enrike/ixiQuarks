@@ -98,7 +98,7 @@ XiiAudioIn {
 			
 		onOffButt = GUI.button.new(win,Rect(170, 75, 36, 16))
 			.states_([
-					["on",Color.black, Color.clear],
+					["on",Color.black],
 					["off",Color.black,bgColor]
 				])
 			.font_(GUI.font.new("Helvetica", 9))

@@ -373,7 +373,7 @@ popupOutBus = GUI.popUpMenu.new(win,Rect(127+(i*316), 264,50,18))
 // -----------------------------------------------
 
 startStopButt = GUI.button.new(win,Rect(10, 30, 102, 18))
-			.states_([["start",Color.black,Color.clear],["stop",Color.black,Color.green(alpha:0.2)]])
+			.states_([["start",Color.black],["stop",Color.black,XiiColors.onbutton]])
 			.font_(GUI.font.new("Helvetica", 9))			
 			.action_({arg butt; var dictArray;
 				dictArray = [paraDict1, paraDict2];
@@ -425,7 +425,7 @@ startStopButt = GUI.button.new(win,Rect(10, 30, 102, 18))
 		
 		
 		infoButt = GUI.button.new(win,Rect(10, 156, 102, 18))
-					.states_([["color info", Color.black, Color.clear]])
+					.states_([["color info", Color.black]])
 					.font_(GUI.font.new("Helvetica", 9))
 					//.background_(Color.new255(160, 170, 255, 100))
 					.action_({this.infoFunc});

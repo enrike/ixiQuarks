@@ -102,7 +102,7 @@ XiiMusicTheory {
 				.items_(chordnames)
 				.background_(Color.white)
 				.action_({arg item;
-					play.states_([["play chord", Color.black, Color.clear]]);
+					play.states_([["play chord", Color.black]]);
 					chord = chords[item.value][1];
 					scaleOrChord.string_("Chord :");
 					scaleChordString.string_((fundamental+chord).midinotename.asString);
@@ -126,7 +126,7 @@ XiiMusicTheory {
 				.items_(scalenames)
 				.background_(Color.white)
 				.action_({arg item;
-					play.states_([["play scale", Color.black, Color.clear]]);
+					play.states_([["play scale", Color.black]]);
 					chord = scales[item.value][1];
 					scaleOrChord.string_("Scale :");
 					scaleChordString.string_((fundamental+chord).midinotename.asString);
@@ -159,7 +159,7 @@ XiiMusicTheory {
 
 		play = GUI.button.new(win,Rect(680,31,60,16))
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["play scale", Color.black, Color.clear]])
+			.states_([["play scale", Color.black]])
 			.action_({
 				var tempchord;
 				chord.postln;

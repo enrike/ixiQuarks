@@ -326,7 +326,7 @@ XiiAutoloop {
 		// LOAD synthdefs
 		Button(win, Rect(25,15, 60, 25))
 			.font_(style.normal)
-			.states_([["start",Color.black,Color.clear],["stop",Color.white,Color.black]])
+			.states_([["start",Color.black],["stop",Color.white,Color.black]])
 			.action_({ arg butt;
 				if(butt.value == 1, initAll, closeAll)
 			}); // end action
@@ -334,7 +334,7 @@ XiiAutoloop {
 		// toogle recording
 		Button(win, Rect(100,15, 60, 25))
 			.font_(style.normal)
-			.states_([["sample", Color.black,Color.clear], ["stop",Color.white,Color.red]])
+			.states_([["sample", Color.black], ["stop",Color.white,Color.red]])
 			.action_({ arg butt;
 				if( butt.value == 1, { timeTask.start(AppClock) }, { timeTask.stop } )
 			}); 
@@ -441,7 +441,7 @@ XiiAutoloop {
 		// TOGGLE ALL
 		Button(win, Rect(25, firstlineY-40, 60, 25))
 			.font_(style.normal)
-			.states_([["playAll", Color.black,Color.clear], ["pauseAll", Color.white,Color.black]])
+			.states_([["playAll", Color.black], ["pauseAll", Color.white,Color.black]])
 			.action_({ arg butt; 
 				players.size.do({ arg i; var rt;
 					if(butt.value==1, { rt = rateSliders[i].value }, { rt = 0 });
@@ -514,7 +514,7 @@ XiiAutoloop {
 			playButtons.put(i, 
 				Button(win, Rect(25, firstlineY+(gapY*i), 60, 15))
 					.font_(style.normal)
-					.states_([["play",Color.black,Color.clear],["pause",Color.white,Color.black]])
+					.states_([["play",Color.black],["pause",Color.white,Color.black]])
 					.action_({ arg butt; var rt;
 						if(butt.value==1, { rt = rateSliders[i].value }, { rt = 0 });
 						try { players[i].set(\rate, rt) } 
@@ -557,7 +557,7 @@ XiiAutoloop {
 		// FLUSH ALL
 		Button(win, Rect(500, firstlineY-40, 60, 25))
 			.font_(style.normal)
-			.states_([["flush all",Color.black,Color.clear]])
+			.states_([["flush all",Color.black]])
 			.action_({ arg butt;
 				buffNum.do({ arg i;	
 					try { flushBuffer.value(i) } ;
@@ -567,7 +567,7 @@ XiiAutoloop {
 		// FREEZE ALL
 		Button(win, Rect(570, firstlineY-40, 60, 25))
 			.font_(style.normal)
-			.states_([["freeze all",Color.black,Color.clear],["all frozen",Color.white,Color.black]])
+			.states_([["freeze all",Color.black],["all frozen",Color.white,Color.black]])
 			.action_({ arg butt;
 				buffNum.do({ arg i;	
 					frozenBuffers[i] = butt.value;
@@ -586,14 +586,14 @@ XiiAutoloop {
 			flushButtons.put(i,
 				Button(win, Rect(500, firstlineY+(gapY*i), 60, 15))
 					.font_(style.normal)
-					.states_([["flush",Color.black,Color.clear]])
+					.states_([["flush",Color.black]])
 					.action_({ arg butt; flushBuffer.value(i); });
 			);
 			// freeze
 			freezeButtons.put(i,		
 				Button(win, Rect(570, firstlineY+(gapY*i), 60, 15))
 					.font_(style.normal)
-					.states_([["freeze",Color.black,Color.clear],["frozen",Color.white,Color.black]])
+					.states_([["freeze",Color.black],["frozen",Color.white,Color.black]])
 					.action_({ arg butt; frozenBuffers[i] = butt.value; });
 			);
 		});
@@ -608,7 +608,7 @@ XiiAutoloop {
 		// skip timer	
 		Button(win, Rect(675, firstlineY-40, 60, 15))
 			.font_(style.normal)
-			.states_([["skip",Color.black,Color.clear],["restore",Color.white,Color.black]])
+			.states_([["skip",Color.black],["restore",Color.white,Color.black]])
 			.action_({ arg butt; 
 				skipLengths.size.do({ arg i; 
 					skipLengths[i] = butt.value; 
@@ -639,7 +639,7 @@ XiiAutoloop {
 			skipButtons.put(i,		
 				Button(win, Rect(675, firstlineY+(gapY*i), 60, 15))
 					.font_(style.normal)
-					.states_([["skip",Color.black,Color.clear],["restore",Color.white,Color.black]])
+					.states_([["skip",Color.black],["restore",Color.white,Color.black]])
 					.action_({ arg butt; skipLengths[i] = butt.value });
 			);
 

@@ -96,7 +96,7 @@ params = if(setting.isNil, {[1, 0, 12, 4000, 1, 120, 1, 0, 0, 1, 0]}, {setting[2
 		viewKeybButt = GUI.button.new(win, Rect(590, 476, 16, 16))
 				.canFocus_(false)
 				.font_(GUI.font.new("Helvetica", 9))
-				.states_([["k", Color.black, Color.clear], 
+				.states_([["k", Color.black], 
 						["k", Color.black, Color.new255(103, 148, 103, 190)]])
 				.action_({arg butt;
 					if(butt.value == 1, {
@@ -221,7 +221,7 @@ params = if(setting.isNil, {[1, 0, 12, 4000, 1, 120, 1, 0, 0, 1, 0]}, {setting[2
 		saveScaleButt = GUI.button.new(win, Rect(80, 98, 28, 14))
 				.canFocus_(false)
 				.font_(GUI.font.new("Helvetica", 9))
-				.states_([["save", Color.black, Color.clear]])
+				.states_([["save", Color.black]])
 				.action_({arg butt;
 					scalelib = scalelib.add([	scaleNameField.string, // name of setting
 											grid.getNodeStates,    // states of grid
@@ -237,7 +237,7 @@ params = if(setting.isNil, {[1, 0, 12, 4000, 1, 120, 1, 0, 0, 1, 0]}, {setting[2
 		clearGridButt = GUI.button.new(win, Rect(10, 125, 47, 16))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["clear", Color.black, Color.clear]])
+			.states_([["clear", Color.black]])
 			.action_({arg butt;
 				grid.clearGrid; xgrid.clearGrid; ygrid.clearGrid;
 			});
@@ -245,7 +245,7 @@ params = if(setting.isNil, {[1, 0, 12, 4000, 1, 120, 1, 0, 0, 1, 0]}, {setting[2
 		fillGridButt = GUI.button.new(win, Rect(60, 125, 47, 16))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["fill", Color.black, Color.clear]])
+			.states_([["fill", Color.black]])
 			.action_({arg butt;
 				grid.fillGrid; xgrid.fillGrid; ygrid.fillGrid;
 			});
@@ -294,7 +294,7 @@ params = if(setting.isNil, {[1, 0, 12, 4000, 1, 120, 1, 0, 0, 1, 0]}, {setting[2
 		setTuningButt = GUI.button.new(win, Rect(83, 210, 28, 14))
 				.canFocus_(false)
 				.font_(GUI.font.new("Helvetica", 9))
-				.states_([["set", Color.black, Color.clear]])
+				.states_([["set", Color.black]])
 				.action_({arg butt;
 					tuningArray = this.makeTuning(resolution, transposition, maxFreq).reverse;
 					pitchRatioArray = this.makeRatioTuning(resolution, transposition).reverse;
@@ -324,7 +324,7 @@ params = if(setting.isNil, {[1, 0, 12, 4000, 1, 120, 1, 0, 0, 1, 0]}, {setting[2
 			GUI.button.new(win, Rect(10+(i*25), 260, 12, 12))
 				.font_(GUI.font.new("Helvetica", 9))
 				.value_(0)
-				.states_([["",Color.clear,  Color.clear],["", Color.clear,  actorColors[i]]])
+				.states_([["",Color.clear],["", Color.clear,  actorColors[i]]])
 				.canFocus_(false)
 				.action_({arg butt;
 					selActorRButtArray.do({arg butt, cnt; if(cnt != i, {butt.value_(0)})});
@@ -407,8 +407,8 @@ params = if(setting.isNil, {[1, 0, 12, 4000, 1, 120, 1, 0, 0, 1, 0]}, {setting[2
 			});
 
 		startButt = GUI.button.new(win, Rect(65, 447, 45, 18))
-			.states_([["start", Color.black, Color.clear],
-					["stop", Color.black, Color.green(alpha:0.2)]])
+			.states_([["start", Color.black],
+					["stop", Color.black, XiiColors.onbutton]])
 			.font_(GUI.font.new("Helvetica", 9))			
 			.action_({arg butt;
 				if(butt.value == 1, {
@@ -642,7 +642,7 @@ params = if(setting.isNil, {[1, 0, 12, 4000, 1, 120, 1, 0, 0, 1, 0]}, {setting[2
 						});
 					);
 			test = GUI.button.new(view, Rect(280,160,50,18))
-					.states_([["test",Color.black,Color.clear]])
+					.states_([["test",Color.black]])
 					.resize_(9)
 					.font_(GUI.font.new("Helvetica", 9))
 					.action_({
@@ -650,7 +650,7 @@ params = if(setting.isNil, {[1, 0, 12, 4000, 1, 120, 1, 0, 0, 1, 0]}, {setting[2
 					});
 					
 			subm = GUI.button.new(view, Rect(340,160,50,18))
-					.states_([["submit",Color.black,Color.clear]])
+					.states_([["submit",Color.black]])
 					.resize_(9)
 					.font_(GUI.font.new("Helvetica", 9))
 					.action_({
@@ -679,7 +679,7 @@ params = if(setting.isNil, {[1, 0, 12, 4000, 1, 120, 1, 0, 0, 1, 0]}, {setting[2
 				});
 
 			setButt = GUI.button.new(win, Rect(120, 55, 60, 16))
-					.states_([["set inbus", Color.black, Color.clear]])
+					.states_([["set inbus", Color.black]])
 					.focus(true)
 					.font_(GUI.font.new("Helvetica", 9))
 					.action_({

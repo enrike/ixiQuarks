@@ -126,8 +126,8 @@ XiiEffectGUI {
 		
 		onOffButt = GUI.button.new(win, 30@15) 
 		   .font_(GUI.font.new("Helvetica", 9)) 
-		   .states_([["On", Color.black, Color.clear], 
-					["Off", Color.black, Color.green(alpha:0.2)]]) 
+		   .states_([["On", Color.black], 
+					["Off", Color.black, XiiColors.onbutton]]) 
 		   .action_({|v| 
 		      if ( v.value == 0, { 
 		         fxOn = false; 

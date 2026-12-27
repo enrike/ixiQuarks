@@ -209,7 +209,7 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 			
 
 		deSelButt = GUI.button.new(win, Rect(400, 195, 60, 18))
-			.states_([["deselect",Color.black,Color.clear]])
+			.states_([["deselect",Color.black]])
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({
@@ -252,7 +252,7 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 			});
 
 		setSelButt = GUI.button.new(win, Rect(465, 195, 75, 18))
-			.states_([["set selection",Color.black,Color.clear]])
+			.states_([["set selection",Color.black]])
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({arg butt; var start, end, seltime;
@@ -266,7 +266,7 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 			});
 
 		normButt = Button(win, Rect(575, 195, 65, 18))
-			.states_([["normalize", Color.black, Color.clear]])
+			.states_([["normalize", Color.black]])
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({arg butt; 
@@ -297,7 +297,7 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 					});
 
 		cropButt = GUI.button.new(win, Rect(645, 195, 45, 18))
-			.states_([["crop",Color.black,Color.clear]])
+			.states_([["crop",Color.black]])
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({arg butt; 
@@ -365,7 +365,7 @@ Point(24,43), Point(7,43), Point(1,36), Point(1,8)
 			});
 
 		playButt = GUI.button.new(win, Rect(740, 195, 43, 18))
-			.states_([["play",Color.black,Color.clear], ["stop",Color.black, XiiColors.onbutton]])
+			.states_([["play",Color.black], ["stop",Color.black, XiiColors.onbutton]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({arg butt;
 				start = sndfileview.selections[0][0]; // the start

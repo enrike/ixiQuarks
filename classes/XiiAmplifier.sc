@@ -101,7 +101,7 @@ XiiAmplifier {
 		onOffButt = GUI.button.new(win,Rect(172, 40, 27, 16))
 		Ê Ê.font_(GUI.font.new("Helvetica", 9)) 
 			.states_([
-					["On",Color.black, Color.clear],
+					["On",Color.black],
 					["Off",Color.black,bgColor]
 				])
 			.action_({ arg butt;

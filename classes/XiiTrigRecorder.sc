@@ -56,8 +56,8 @@ XiiTrigRecorder {
 				
 		recButt = GUI.button.new(win, Rect(79, 70, 42, 16))
 				.font_(GUI.font.new("Helvetica", 9))
-				.states_([["activate",Color.black,Color.clear], 
-						["stop",Color.black,Color.green(alpha:0.2)]])
+				.states_([["activate",Color.black], 
+						["stop",Color.black,XiiColors.onbutton]])
 				.action_({arg butt;
 					if(butt.value == 1, {
 						recsynth = if(channels==2, {
@@ -85,7 +85,7 @@ XiiTrigRecorder {
 				 
 		outputFile = GUI.button.new(win, Rect(49, 70, 26, 16))
 			.font_(GUI.font.new("Helvetica", 9))
-				.states_([["file",Color.black,Color.clear]])
+				.states_([["file",Color.black]])
 				.action_({arg butt;
 					CocoaDialog.savePanel({ arg path;
 						filepath = path;

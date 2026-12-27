@@ -100,7 +100,7 @@ selbPool = GUI.popUpMenu.new(win, Rect(15, 5, 90, 16))
 
 
 glStartButt = GUI.button.new(win,Rect(15, 110, 41, 18));
-glStartButt.states = [["start",Color.black, Color.clear]];
+glStartButt.states = [["start",Color.black]];
 glStartButt.canFocus_(false);
 glStartButt.font_(GUI.font.new("Helvetica", 9));
 glStartButt.action = { arg butt;
@@ -112,7 +112,7 @@ glStartButt.action = { arg butt;
 };
 
 glStopButt = GUI.button.new(win,Rect(61, 110, 41, 18));
-glStopButt.states = [["stop",Color.black, Color.clear]];
+glStopButt.states = [["stop",Color.black]];
 glStopButt.canFocus_(false);
 glStopButt.font_(GUI.font.new("Helvetica", 9));
 glStopButt.action = { arg butt;
@@ -208,7 +208,7 @@ tracks.do({ arg i;
 		.font_(GUI.font.new("Helvetica", 9))
 		.string_("global:");
 	glButt = GUI.button.new(win,Rect(206+(virIndex+i*rowspace), 68+lowRow, 12, 12));
-	glButt.states = [	["",Color.black, Color.clear],
+	glButt.states = [	["",Color.black],
 					["",Color.black, Color.new255(155, 205, 155)]];
 	glButt.value = params[6][i];
 	glButt.canFocus_(false);
@@ -220,7 +220,7 @@ tracks.do({ arg i;
 	GUI.button.new(win, Rect(171+(virIndex+i*rowspace), 87+lowRow, 48, 16))
 		.font_(GUI.font.new("Helvetica", 9))
 		.canFocus_(false)
-		.states_([["view", Color.black, Color.clear]])
+		.states_([["view", Color.black]])
 		.action_({
 			if(viewerList[i] == nil, {
 				// call this through the bufferpool
@@ -257,7 +257,7 @@ tracks.do({ arg i;
 			});
 	
 startButtList.add(GUI.button.new(win,Rect(171+(virIndex+i*rowspace), 110+lowRow, 48, 18))
-					.states_([	["play",Color.black, Color.clear],
+					.states_([	["play",Color.black],
 								["stop",Color.black, Color.new255(155, 205, 155)]])
 					.font_(GUI.font.new("Helvetica", 9))
 					.action_({ arg butt; var startPos, endPos, buffer;

@@ -815,21 +815,21 @@ XiiSlicer {
 
 		// random situations //
 		randButt = Button(win, Rect(10, 80, 100, 16))
-			.states_([["random state", Color.black, Color.clear]])
+			.states_([["random state", Color.black]])
 			.font_(style.normal)
 			.canFocus_(false)
 			.action_({ arg butt; this.randAll });
 
 		// random nodes
 		randNodesButt = Button(win, Rect(10, 100, 100, 16))
-			.states_([["random nodes", Color.black, Color.clear]])
+			.states_([["random nodes", Color.black]])
 			.font_(style.normal)
 			.canFocus_(false)
 			.action_({ arg butt; this.randNodes });
 
 		// random boxes
 		randBoxesButt = Button(win, Rect(10, 120, 100, 16))
-			.states_([["random slices", Color.black, Color.clear]])
+			.states_([["random slices", Color.black]])
 			.font_(style.normal)
 			.canFocus_(false)
 			.action_({ arg butt; this.randBoxes });
@@ -862,7 +862,7 @@ XiiSlicer {
 		clearButt = GUI.button.new(win, Rect(10, 170, 47, 18))
 			.canFocus_(false)
 			.font_(style.normal)
-			.states_([["clear", Color.black, Color.clear]])
+			.states_([["clear", Color.black]])
 			.action_({arg butt;
 				stateNum = 0;
 				stateDict = ();
@@ -872,7 +872,7 @@ XiiSlicer {
 		storeButt = GUI.button.new(win, Rect(63, 170, 47, 18))
 			.canFocus_(false)
 			.font_(style.normal)
-			.states_([["store", Color.black, Color.clear]])
+			.states_([["store", Color.black]])
 			.action_({arg butt;// var statesarray;
 				stateNum = stateNum + 1;
 				statesPop.items_(Array.fill(stateNum, {|i| "state "++(i+1).asString}));
@@ -961,7 +961,7 @@ XiiSlicer {
 				});
 		
 		startButt = Button(win, Rect(65, 325, 45, 16))
-				.states_([["start", Color.black, Color.clear],
+				.states_([["start", Color.black],
 						["stop", Color.black, XiiColors.onbutton]])
 				.font_(style.normal)
 				.canFocus_(false)
@@ -992,7 +992,7 @@ XiiSlicer {
 
 
 		lowGraphicsButt = Button(win, Rect(10, 430, 100, 16))
-				.states_([["set low-fi graphics", Color.black, Color.clear],
+				.states_([["set low-fi graphics", Color.black],
 						["set hi-fi graphics", Color.black, XiiColors.onbutton]])
 				.font_(style.normal)
 				.canFocus_(false)

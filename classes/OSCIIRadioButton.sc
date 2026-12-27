@@ -18,7 +18,7 @@ OSCIIRadioButton {
 		buttrect = bounds;
 	
 		button = GUI.button.new(w, buttrect)
-					.states_([["", Color.clear, Color.clear],
+					.states_([["", Color.clear],
 					   ["", Color.clear,  fillcolor]])
 					.canFocus_(false)
 					.action_({arg butt;
@@ -63,7 +63,7 @@ OSCIIRadioButton {
 	
 	color_ {arg col;
 		fillcolor = col;
-		button.states_([["", Color.clear, Color.clear], ["", Color.clear,  fillcolor]]);
+		button.states_([["", Color.clear], ["", Color.clear,  fillcolor]]);
 	}
 	
 	value {
@@ -104,7 +104,7 @@ OSCIIRadioButtonX {
 		buttrect = bounds;
 	
 		button = RoundButton(w, buttrect)
-					.states_([["", Color.clear, Color.clear],
+					.states_([["", Color.clear],
 					   ["", Color.clear,  fillcolor]])
 					.canFocus_(false)
 					.relativeOrigin_(false)
@@ -150,7 +150,7 @@ OSCIIRadioButtonX {
 	
 	color_ {arg col;
 		fillcolor = col;
-		button.states_([["", Color.clear, Color.clear], ["", Color.clear,  fillcolor]]);
+		button.states_([["", Color.clear], ["", Color.clear,  fillcolor]]);
 	}
 	
 	value {

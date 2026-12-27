@@ -209,7 +209,7 @@ fftRadioButt = OSCIIRadioButton(win, Rect(10, 145, 11, 11), "FFT")
 				});
 
 analyseBufButt = GUI.button.new(win, Rect(60, 130, 50, 18))
-		.states_([["analyse", Color.black, Color.clear]])
+		.states_([["analyse", Color.black]])
 		.font_(GUI.font.new("Helvetica", 9))			
 		.action_({arg butt; var displayBufPlot;
 			startButt.valueAction_(0);
@@ -302,8 +302,8 @@ drawIndexButt = OSCIIRadioButton(win, Rect(10, 288, 12, 12), "draw")
 				});
 
 startButt = GUI.button.new(win, Rect(60, 284, 50, 18))
-	.states_([["play", Color.black, Color.clear],
-			["stop", Color.black, Color.green(alpha:0.2)]])
+	.states_([["play", Color.black],
+			["stop", Color.black, XiiColors.onbutton]])
 	.font_(GUI.font.new("Helvetica", 9))			
 	.action_({arg butt;		
 		if(butt.value == 1, {
@@ -501,7 +501,7 @@ setPlayFunc.value(1);
 					});
 				);
 		test = GUI.button.new(view, Rect(280,160,50,18))
-				.states_([["test",Color.black,Color.clear]])
+				.states_([["test",Color.black]])
 				.resize_(9)
 				.font_(GUI.font.new("Helvetica", 9))
 				.action_({
@@ -509,7 +509,7 @@ setPlayFunc.value(1);
 				});
 				
 		subm = GUI.button.new(view, Rect(340,160,50,18))
-				.states_([["submit",Color.black,Color.clear]])
+				.states_([["submit",Color.black]])
 				.resize_(9)
 				.font_(GUI.font.new("Helvetica", 9))
 				.action_({
@@ -539,7 +539,7 @@ setPlayFunc.value(1);
 				});
 
 			setButt = GUI.button.new(audiostreamwin, Rect(120, 55, 60, 16))
-					.states_([["set inbus", Color.black, Color.clear]])
+					.states_([["set inbus", Color.black]])
 					.focus(true)
 					.font_(GUI.font.new("Helvetica", 9))
 					.action_({
@@ -598,7 +598,7 @@ setPlayFunc.value(1);
 		ldSndsGBufferList.value(selbPool.items[0].asSymbol);
 
 		setButt = GUI.button.new(bufferwin, Rect(120, 32, 60, 16))
-					.states_([["set buffer", Color.black, Color.clear]])
+					.states_([["set buffer", Color.black]])
 					.focus(true)
 					.font_(GUI.font.new("Helvetica", 9))
 					.action_({

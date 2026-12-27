@@ -96,8 +96,8 @@ XiiRecorder {
 				.string_(filename);
 
 		recButton = GUI.button.new(win, Rect(104, 50, 46, 16))
-			.states_([["Record",Color.black, Color.clear], 
-					["Stop",Color.red,Color.red(alpha:0.2)]])
+			.states_([["Record",Color.black], 
+					["Stop",Color.red,XiiColors.recbutton]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({ arg butt;
 				if(s.serverRunning == true, { // if the server is running
@@ -138,6 +138,7 @@ XiiRecorder {
 			});
 		
 		timeText = GUI.staticText.new(win, Rect(64, 50, 40, 16))
+					.font_(GUI.font.new("Helvetica", 12))
 					.string_("00:00");
 
 		// record busses

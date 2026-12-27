@@ -116,7 +116,7 @@ bufLengthBox = NumberBox.new(win, Rect(10, 90, 40, 16))
 
 				
 newClearBufButt = GUI.button.new(win, Rect(60, 90, 50, 18))
-		.states_([["new/clear", Color.black, Color.clear]])
+		.states_([["new/clear", Color.black]])
 		.font_(GUI.font.new("Helvetica", 9))			
 		.action_({arg butt; var displayBufPlot, mySlot;
 			if(bufSec == bufLengthBox.value, {
@@ -159,7 +159,7 @@ bufNameView = GUI.textView.new(win, Rect(10, 122, 63, 14))
 
 				
 writeBufferButt = GUI.button.new(win, Rect(80, 120, 30, 18))
-		.states_([["write", Color.black, Color.clear]])
+		.states_([["write", Color.black]])
 		.font_(GUI.font.new("Helvetica", 9))			
 		.action_({arg butt; 
 			writeBuffer.value;
@@ -277,7 +277,7 @@ drawIndexButt = OSCIIRadioButton(win, Rect(10, 208, 12, 12), "draw")
 				});
 
 toggleButt = GUI.button.new(win, Rect(60, 205, 12, 18))
-	.states_([["o", Color.black, Color.green(alpha:0.2)], ["x", Color.black, Color.clear]])
+	.states_([["o", Color.black, XiiColors.onbutton], ["x", Color.black]])
 	.font_(GUI.font.new("Helvetica", 9))			
 	.action_({arg butt;
 		if(butt.value == 1, {
@@ -294,8 +294,8 @@ toggleButt = GUI.button.new(win, Rect(60, 205, 12, 18))
 	});
 
 startButt = GUI.button.new(win, Rect(77, 205, 33, 18))
-	.states_([["start", Color.black, Color.clear],
-			["stop", Color.black, Color.green(alpha:0.2)]])
+	.states_([["start", Color.black],
+			["stop", Color.black, XiiColors.onbutton]])
 	.font_(GUI.font.new("Helvetica", 9))			
 	.action_({arg butt;
 		if(butt.value == 1, {

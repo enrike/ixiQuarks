@@ -36,7 +36,7 @@ XiiPoolManager {
 		delPool = GUI.button.new(win, Rect(10, 27, 67, 16))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["delete pool", Color.black, Color.clear]])
+			.states_([["delete pool", Color.black]])
 			.action_({
 				bufferDict.removeAt(selPool.items[selPool.value].asSymbol);
 				selPool.items_(bufferDict.keys.asArray);
@@ -45,7 +45,7 @@ XiiPoolManager {
 
 		loadPool = GUI.button.new(win, Rect(82, 27, 67, 16))
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["load pool", Color.black, Color.clear]])
+			.states_([["load pool", Color.black]])
 			.action_({
 				if(bufferDict.at(selPool.items[selPool.value]) != nil, {
 				
@@ -78,7 +78,7 @@ XiiPoolManager {
 
 	
 			saveButt = GUI.button.new(win, Rect(115, 50, 34, 16))
-				.states_([["save",Color.black, Color.clear]])
+				.states_([["save",Color.black]])
 				.font_(GUI.font.new("Helvetica", 9))
 				.action_({ arg butt; var str, oldnamelist;
 					//"OO in savebutt".postln;

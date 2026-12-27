@@ -172,7 +172,7 @@ XiiQuanoon {
 			});
 
 		GUI.button.new(win, Rect(260, 700, 14, 14))
-			.states_([["k", Color.black, Color.clear]])
+			.states_([["k", Color.black]])
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({arg butt;
@@ -376,7 +376,7 @@ XiiQuanoon {
 			});
 
 		GUI.button.new(win, Rect(260, 700, 14, 14))
-			.states_([["k", Color.black, Color.clear]])
+			.states_([["k", Color.black]])
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({arg butt;

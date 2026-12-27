@@ -44,6 +44,7 @@ XiiPlayer {
 		win = GUI.window.new(name, Rect(point.x, point.y, 222, 195), false);
 
 		timeText = GUI.staticText.new(win, Rect(60, 130, 40, 18))
+					.font_(GUI.font.new("Helvetica", 12))
 					.string_("00:00");
 					
 		txtv = GUI.listView.new(win, Rect(10,10, 200, 110))
@@ -93,7 +94,7 @@ XiiPlayer {
 			});
 
 		refreshButton = GUI.button.new(win, Rect(96, 130, 45, 18))
-			.states_([["Refresh",Color.black, Color.clear]])
+			.states_([["Refresh",Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({ 
 				//folderSounds = Cocoa.getPathsInDirectory("sounds/ixiquarks");
@@ -109,14 +110,14 @@ XiiPlayer {
 			});	
 			
 		openFolderButton = GUI.button.new(win, Rect(147, 130, 18, 18))
-			.states_([["f",Color.black, Color.clear]])
+			.states_([["f",Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({ arg butt;
 				XQ.soundsPath.openOS;
 			});
 				
 		openButton = GUI.button.new(win, Rect(170, 130, 40, 18))
-			.states_([["Open",Color.black, Color.clear]])
+			.states_([["Open",Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({ arg butt;
 				GUI.dialog.getPaths({ arg paths;
@@ -141,7 +142,7 @@ XiiPlayer {
 			});
 				
 		playButton = GUI.button.new(win, Rect(160, 158, 50, 18))
-			.states_([["Play",Color.black, Color.clear], ["Stop",Color.black,Color.green(alpha:0.2)]])
+			.states_([["Play",Color.black], ["Stop",Color.black,XiiColors.onbutton]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({ arg butt; var a, chNum, dur, filepath, pFunc;
 				if(txtv.items.size > 0, {

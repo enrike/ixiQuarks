@@ -630,7 +630,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 		scrambleGrainListButt = GUI.button.new(win, Rect(10, 98, 57, 16))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["scramble", Color.black, Color.clear]])
+			.states_([["scramble", Color.black]])
 			.action_({arg butt; var randseed;
 				randseed = 100000.rand;
 				thisThread.randSeed = randseed;
@@ -658,7 +658,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 		saveGrainListButt = GUI.button.new(win, Rect(70, 98, 37, 16))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["save", Color.black, Color.clear]])
+			.states_([["save", Color.black]])
 			.action_({arg butt;
 				grainList.add([pointlist.copy, pointsizelist.copy]);
 				grainStatesPop.items_(Array.fill(grainList.size, {arg i; "state "+(i+1).asString}));
@@ -676,7 +676,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 		clearScreenButt = GUI.button.new(win, Rect(70, 118, 37, 16))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["clear", Color.black, Color.clear]])
+			.states_([["clear", Color.black]])
 			.action_({arg butt;
 				if(synthesisStylePop.value == 4, {this.clear(true)}, {this.clear(false)});
 				if(grainCircles, {	
@@ -746,10 +746,10 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 		recordPathButt = GUI.button.new(win, Rect(10, 235, 100, 16))
 			.canFocus_(true)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["prepare recording", Color.black, Color.clear],
-					["record", Color.black, Color.clear],
-					["recording", Color.black, Color.red(alpha:0.3)],
-					["playing", Color.black, Color.green(alpha:0.3)]
+			.states_([["prepare recording", Color.black],
+					["record", Color.black],
+					["recording", Color.black, XiiColors.recbutton],
+					["playing", Color.black, XiiColors.onbutton]
 					])
 			.action_({arg butt;
 				if(synthesisStylePop.value != 4, {
@@ -1613,7 +1613,7 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 		scrambleGrainListButt = GUI.button.new(win, Rect(10, 98, 57, 16))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["scramble", Color.black, Color.clear]])
+			.states_([["scramble", Color.black]])
 			.action_({arg butt; var randseed;
 				randseed = 100000.rand;
 				thisThread.randSeed = randseed;
@@ -1641,7 +1641,7 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 		saveGrainListButt = GUI.button.new(win, Rect(70, 98, 37, 16))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["save", Color.black, Color.clear]])
+			.states_([["save", Color.black]])
 			.action_({arg butt;
 				grainList.add([pointlist.copy, pointsizelist.copy]);
 				grainStatesPop.items_(Array.fill(grainList.size, {arg i; "state "+(i+1).asString}));
@@ -1659,7 +1659,7 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 		clearScreenButt = GUI.button.new(win, Rect(70, 118, 37, 16))
 			.canFocus_(false)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["clear", Color.black, Color.clear]])
+			.states_([["clear", Color.black]])
 			.action_({arg butt;
 				if(synthesisStylePop.value == 4, {this.clear(true)}, {this.clear(false)});
 				if(grainCircles, {	
@@ -1729,10 +1729,10 @@ params = if(setting.isNil, {[0, 1, 0.05, 10, 1, 0, 0, 1, 1.0, 0]}, {setting[2]})
 		recordPathButt = GUI.button.new(win, Rect(10, 235, 100, 16))
 			.canFocus_(true)
 			.font_(GUI.font.new("Helvetica", 9))
-			.states_([["prepare recording", Color.black, Color.clear],
-					["record", Color.black, Color.clear],
-					["recording", Color.black, Color.red(alpha:0.3)],
-					["playing", Color.black, Color.green(alpha:0.3)]
+			.states_([["prepare recording", Color.black],
+					["record", Color.black],
+					["recording", Color.black, XiiColors.recbutton],
+					["playing", Color.black, XiiColors.onbutton]
 					])
 			.action_({arg butt;
 				if(synthesisStylePop.value != 4, {

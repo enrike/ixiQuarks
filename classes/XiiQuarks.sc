@@ -397,7 +397,7 @@ XiiQuarks {
 			.background_(Color.white);
 
 		loadSettingButt = GUI.button.new(win, Rect(95, 128, 35, 17))
-			.states_([["load", Color.black, Color.clear]])
+			.states_([["load", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({arg butt; 
@@ -415,7 +415,7 @@ XiiQuarks {
 			});
 		
 		storeSettingButt = GUI.button.new(win, Rect(95, 150, 35, 17))
-			.states_([["store", Color.black, Color.clear]])
+			.states_([["store", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({arg butt; 
@@ -439,7 +439,7 @@ XiiQuarks {
 			});
 
 		deleteSettingButt = GUI.button.new(win, Rect(95, 172, 35, 17))
-			.states_([["delete", Color.black, Color.clear]])
+			.states_([["delete", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({arg butt; 
@@ -448,7 +448,7 @@ XiiQuarks {
 			});
 
 		clearScreenButt = GUI.button.new(win, Rect(95, 194, 35, 17))
-			.states_([["clear", Color.black, Color.clear]])
+			.states_([["clear", Color.black]])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
 			.action_({arg butt; 
@@ -511,7 +511,7 @@ XiiQuarks {
 					});
 
 		openSndFolder = GUI.button.new(win, Rect(195, 184, 13, 18))
-				.states_([["f",Color.black,Color.clear]])
+				.states_([["f",Color.black]])
 				.font_(GUI.font.new("Helvetica", 9))
 				.canFocus_(false)
 				.action_({ arg butt;
@@ -519,7 +519,7 @@ XiiQuarks {
 				});
 								
 		openButt = GUI.button.new(win, Rect(210, 184, 50, 18))
-				.states_([["Open",Color.black,Color.clear]])
+				.states_([["Open",Color.black]])
 				.font_(GUI.font.new("Helvetica", 9))
 				.canFocus_(false)
 				.action_({ arg butt;

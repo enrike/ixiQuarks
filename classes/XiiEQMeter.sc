@@ -178,8 +178,8 @@ XiiEQMeter {
 
 		speedButt = GUI.button.new(win, Rect(430, 212, 36, 16))
 			.states_([
-					["fast",Color.black, Color.clear],
-					["slow",Color.black, Color.green(alpha:0.2)]
+					["fast",Color.black],
+					["slow",Color.black, XiiColors.onbutton]
 				])
 			.font_(GUI.font.new("Helvetica", 9))
 			.canFocus_(false)
@@ -191,8 +191,8 @@ XiiEQMeter {
 			
 		onOffButt = GUI.button.new(win, Rect(470, 212, 36, 16))
 			.states_([
-					["on",Color.black, Color.clear],
-					["off",Color.black, Color.green(alpha:0.2)]
+					["on",Color.black],
+					["off",Color.black, XiiColors.onbutton]
 				])
 			.font_(GUI.font.new("Helvetica", 9))
 			.action_({ arg butt;

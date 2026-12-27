@@ -85,7 +85,7 @@ XiiImageConverter{
 					.action_({arg numb; height = numb.value; });
 
 		convertbutt = Button(win, Rect(194, 260, 60, 20))
-				.states_([["convert", Color.black, Color.clear]])
+				.states_([["convert", Color.black]])
 				.resize_(7)
 				.action_({ arg butt; var command, htmlfile;
 					width = widthbox.value;
@@ -138,7 +138,7 @@ XiiImageConverter{
 				});
 				
 		dskbut = Button(win, Rect(264, 263, 14, 14))
-				.states_([["", Color.clear, Color.clear],
+				.states_([["", Color.clear],
 					   ["", Color.clear,  Color.new255(103, 148, 103)]])				.resize_(7)
 				.value_(1)
 				.canFocus_(false)

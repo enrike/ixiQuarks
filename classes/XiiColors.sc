@@ -23,8 +23,12 @@ XiiColors {
 		^Color.new255(155, 205, 155, 60);
 	}
 	
+	*recbutton {
+		^Color.new(0.89, 0.69, 0.69);
+	}
+
 	*onbutton {
-		^Color.green(alpha:0.2);
+		^Color.new(0.69, 0.89, 0.69); // not transparent, as the outline of the button would be as well
 	}
 }
 
