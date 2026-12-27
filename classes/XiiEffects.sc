@@ -900,7 +900,7 @@ XiiMRRoque {
 				outmix = 0.25, outroom = 0.15, outdamp = 0.5, rate=1, end = 4, vol=1|
 			
 			var in, reverb, reverb2, signal, sr, buffer;
-			buffer = LocalBuf(s.sampleRate * 4.0, 1);
+			buffer = LocalBuf(s.sampleRate * 4.0, 1).clear; // LocalBuf memory is not initialised
 			sr = SampleRate.ir(0);
 			in = InFeedback.ar(inbus, 1);
 			reverb = FreeVerb.ar(in, mix, room, damp);
@@ -915,7 +915,7 @@ XiiMRRoque {
 				outmix = 0.25, outroom = 0.15, outdamp = 0.5, rate=1, end = 4, vol=1|
 			
 			var in, reverb, reverb2, signal, sr, buffer;
-			buffer = LocalBuf(s.sampleRate * 4.0, 2);
+			buffer = LocalBuf(s.sampleRate * 4.0, 2).clear; // LocalBuf memory is not initialised
 			sr = SampleRate.ir(0);
 			in = InFeedback.ar(inbus, 2);
 			reverb = FreeVerb.ar(in, mix, room, damp);
@@ -985,7 +985,7 @@ XiiMultiDelay {
 				dtime3=4, d3amp = 0.6,
 				dtime4=4.5, d4amp = 0.6;
 			var in, delays, d1, d2, d3, d4, buffer;
-			buffer = LocalBuf(s.sampleRate * 10.0, 1);
+			buffer = LocalBuf(s.sampleRate * 10.0, 1).clear; // LocalBuf memory is not initialised
 			in = InFeedback.ar(inbus, 1); 
 			d1 = BufDelayN.ar(buffer, in, dtime1) * d1amp;
 			d2 = BufDelayN.ar(buffer, in, dtime2) * d2amp;
@@ -1002,7 +1002,7 @@ XiiMultiDelay {
 				dtime4=4.5, d4amp = 0.6;
 			var in, delays, d1, d2, d3, d4, buffer;
 			in = InFeedback.ar(inbus, 2); 
-			buffer = LocalBuf(s.sampleRate * 10.0, 1);
+			buffer = LocalBuf(s.sampleRate * 10.0, 1).clear; // LocalBuf memory is not initialised
 			d1 = BufDelayN.ar(buffer, in, dtime1) * d1amp;
 			d2 = BufDelayN.ar(buffer, in, dtime2) * d2amp;
 			d3 = BufDelayN.ar(buffer, in, dtime3) * d3amp;

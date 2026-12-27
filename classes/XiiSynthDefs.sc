@@ -7,13 +7,19 @@ XiiSynthDefs {
 		^super.new.initXiiSynthDefs(server);
 		}
 		
+	// SynthDef.writeOnce only writes the file: the first time ixiQuarks was run, a server
+	// that was already running did not know these synths
+	define { arg name, func;
+		SynthDef(name, func).load(s);
+	}
+	
 	initXiiSynthDefs { arg server;
 		s = server;
 		
 		// --- the SoundScratcher --- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 		
 		// the lag time is good around 4 seconds
-		SynthDef.writeOnce(\xiiScratch1x2, {arg outbus=0, bufnum, pos=0, vol=0, gate=1;
+		this.define(\xiiScratch1x2, {arg outbus=0, bufnum, pos=0, vol=0, gate=1;
 			var signal, env;
 			env = EnvGen.kr(Env.adsr(0.2, 0.2, 1, 0.21, 1, -4), gate, doneAction:2);
 			signal = BufRd.ar(1, bufnum, Lag.ar(K2A.ar(pos), 4), 1) * env * vol;
@@ -39,7 +45,7 @@ XiiSynthDefs {
 
 
 		
-		SynthDef.writeOnce(\xiiGrain, {arg outbus=0, bufnum, rate=1, pos=0, dur=0.05, vol=1, envType=0;
+		this.define(\xiiGrain, {arg outbus=0, bufnum, rate=1, pos=0, dur=0.05, vol=1, envType=0;
 			var signal, env, sineenv, percenv;
 			sineenv = EnvGen.kr(Env.sine(dur, vol), doneAction:2);
 			percenv = EnvGen.kr(Env.perc(0.001, dur*2, vol), doneAction:2);
@@ -60,7 +66,7 @@ XiiSynthDefs {
 		}).load(s);
 		*/
 		
-		SynthDef.writeOnce(\xiiGrains, {arg 	outbus=0, bufnum, dur=0.3, trate=10, ratelow= 0.5, 
+		this.define(\xiiGrains, {arg 	outbus=0, bufnum, dur=0.3, trate=10, ratelow= 0.5, 
 								ratehigh=1.5, left=0.3, right=0.4, vol=0.2, globalvol=1;
 			var clk, pos, pan, rate;
 			clk = Impulse.kr(trate);
@@ -70,7 +76,7 @@ XiiSynthDefs {
 			Out.ar(outbus, TGrains.ar(2, clk, bufnum, rate, pos, dur, pan, vol)*globalvol);
 		});
 		
-		SynthDef.writeOnce(\xiiGrainsSQ, {arg outbus=0, bufnum, dur=0.3, trate=10, rate, left=0.3, vol=0.2, globalvol=1;
+		this.define(\xiiGrainsSQ, {arg outbus=0, bufnum, dur=0.3, trate=10, rate, left=0.3, vol=0.2, globalvol=1;
 			var clk, pos, pan;
 			clk = Impulse.kr(trate);
 			pan = WhiteNoise.kr(0.6);
@@ -81,18 +87,18 @@ XiiSynthDefs {
 		// --- the XiiPlayer --- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!! DiskIn
 		
 		
-		SynthDef.writeOnce(\xiiPlayer1, { arg outbus = 0, bufnum = 0, vol=0;
+		this.define(\xiiPlayer1, { arg outbus = 0, bufnum = 0, vol=0;
 			Out.ar(outbus, (DiskIn.ar(1, bufnum) * vol).dup);
 		});
 
-		SynthDef.writeOnce(\xiiPlayer2, { arg outbus = 0, bufnum = 0, vol=0;
+		this.define(\xiiPlayer2, { arg outbus = 0, bufnum = 0, vol=0;
 			Out.ar(outbus, DiskIn.ar(2, bufnum) * vol);
 		});
 
 
 		// --- the AudioIn tool  --- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!! DiskIn
 	
-		SynthDef.writeOnce(\xiiAudioIn, { arg out=0, volL, volR, panL, panR;
+		this.define(\xiiAudioIn, { arg out=0, volL, volR, panL, panR;
 			var updateRate=40, ampl, ampr, left, right;
 			left =  AudioIn.ar(1) * volL;
 			right = AudioIn.ar(2) * volR;
@@ -107,7 +113,7 @@ XiiSynthDefs {
 
 		// --- the bufferplayer --- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 		
-		SynthDef.writeOnce(\xiiBufPlayerSTEREO, {arg trigID = 10, out=0, bufnum=0, vol=0.0, pan = 1, trig=0, pitch=1.0, startPos=0, endPos= 1000;
+		this.define(\xiiBufPlayerSTEREO, {arg trigID = 10, out=0, bufnum=0, vol=0.0, pan = 1, trig=0, pitch=1.0, startPos=0, endPos= 1000;
 			var updateRate=40, playbuf, ampl, ampr, signal;
 			playbuf = LoopBuf.ar(2, bufnum, pitch, trig, startPos, startPos, endPos) * vol;
 			signal = Balance2.ar(playbuf[0], playbuf[1], pan);
@@ -118,7 +124,7 @@ XiiSynthDefs {
 			Out.ar(out, signal);
 		});
 		
-		SynthDef.writeOnce(\xiiBufPlayerMONO, {arg trigID = 10, out=0, bufnum=0, vol=0.0, pan = 0, trig=0, pitch=1.0, startPos=0, endPos= 1000;
+		this.define(\xiiBufPlayerMONO, {arg trigID = 10, out=0, bufnum=0, vol=0.0, pan = 0, trig=0, pitch=1.0, startPos=0, endPos= 1000;
 			var updateRate=40, playbuf, ampl;
 			playbuf = LoopBuf.ar(1, bufnum, pitch, trig, startPos, startPos, endPos) * vol;
 			ampl = Amplitude.kr(playbuf);  
@@ -130,7 +136,7 @@ XiiSynthDefs {
 
 		// --- the polymachine --- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 		
-		SynthDef.writeOnce(\xiiPolyrhythm1x2, {arg outbus=0, bufnum=0, vol=1, pan = 1, 
+		this.define(\xiiPolyrhythm1x2, {arg outbus=0, bufnum=0, vol=1, pan = 1, 
 								trig=0, pitch=1, startPos=0, endPos= -1;
 			var playbuf, env;
 			env = EnvGen.ar(Env.linen(0.00001, (endPos-startPos)/44100, 0.0001), doneAction:2);
@@ -138,7 +144,7 @@ XiiSynthDefs {
 			Out.ar(outbus, playbuf!2);
 		});
 		
-		SynthDef.writeOnce(\xiiPolyrhythm2x2, {arg outbus=0, bufnum=0, vol=1, pan = 1, 
+		this.define(\xiiPolyrhythm2x2, {arg outbus=0, bufnum=0, vol=1, pan = 1, 
 								trig=0, pitch=1, startPos=0, endPos= -1;
 			var playbuf, env;
 			env = EnvGen.ar(Env.linen(0.00001, (endPos-startPos)/44100, 0.0001), doneAction:2);
@@ -146,7 +152,7 @@ XiiSynthDefs {
 			Out.ar(outbus, playbuf);
 		});
 		
-		SynthDef.writeOnce(\xiiPolyrhythm1x2Env, {arg outbus=0, bufnum=0, vol=1, pan = 1, trig=0, pitch=1, 
+		this.define(\xiiPolyrhythm1x2Env, {arg outbus=0, bufnum=0, vol=1, pan = 1, trig=0, pitch=1, 
 				startPos=0, endPos= -1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.1, 0.5, 1.0];
 			var playbuf, env, killenv;
 			env = EnvGen.kr(Env.new(levels, times)); // killenv kills because there is no loop:0 in the new LoopBuf
@@ -156,7 +162,7 @@ XiiSynthDefs {
 			Out.ar(outbus, playbuf!2);
 		});
 
-		SynthDef.writeOnce(\xiiPolyrhythm2x2Env, {arg outbus=0, bufnum=0, vol=1, pan = 1, trig=0, pitch=1, 
+		this.define(\xiiPolyrhythm2x2Env, {arg outbus=0, bufnum=0, vol=1, pan = 1, trig=0, pitch=1, 
 				startPos=0, endPos= -1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.1, 0.5, 1.0];
 			var playbuf, env, killenv;
 			env = EnvGen.kr(Env.new(levels, times)); // killenv kills because there is no loop:0 in the new LoopBuf
@@ -167,7 +173,7 @@ XiiSynthDefs {
 		});
 
 		
-		SynthDef.writeOnce(\xiiPolyrhythmAudioStream2x2Env, {arg inbus=20, outbus=0, vol=1, 
+		this.define(\xiiPolyrhythmAudioStream2x2Env, {arg inbus=20, outbus=0, vol=1, 
 				levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.07, 0.1, 0.062];
 			var in, env, killenv;
 			env = EnvGen.kr(Env.new(levels, times), doneAction:2);
@@ -178,7 +184,7 @@ XiiSynthDefs {
 		// --- the grainbox --- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 		
 		
-		SynthDef.writeOnce(\xiiGranny, {arg out=0, trigRate=1, freq=1, centerPos=0.5, dur=0.05, 
+		this.define(\xiiGranny, {arg out=0, trigRate=1, freq=1, centerPos=0.5, dur=0.05, 
 						pan=0.2, amp = 0.4, buffer=0, cntrPosRandWidth=0.1, cntrPosRandFreq=10,
 						 durRandWidth=0.1,  durRandFreq=10, revVol=0.1, delayTime=4,
 						 decayTime=6, aDelTime=1, aDecTime=1, rateRandWidth=0.01, 
@@ -211,7 +217,7 @@ XiiSynthDefs {
 		// ------ the predators ------- !!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 		// - the sample player
-		SynthDef.writeOnce(\xiiPrey1x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0,
+		this.define(\xiiPrey1x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0,
 			vol=1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.17, 0.4, 0.162]; 
 			var bufplay, env;
 			bufplay = LoopBuf.ar(1, bufnum, rate, 1, startPos, startPos, endPos) * vol;
@@ -220,7 +226,7 @@ XiiSynthDefs {
 			Out.ar(outbus, (bufplay!2)*env);
 		});
 		
-		SynthDef.writeOnce(\xiiPrey2x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0,
+		this.define(\xiiPrey2x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0,
 			vol=1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.17, 0.4, 0.162]; 
 			var bufplay, env;
 			bufplay = LoopBuf.ar(2, bufnum, rate, 1, startPos, startPos, endPos) * vol;
@@ -229,7 +235,7 @@ XiiSynthDefs {
 			Out.ar(outbus, bufplay*env);
 		});
 		
-		SynthDef.writeOnce(\xiiAudioStream, {arg inbus=20, outbus=0, amp=1, pitchratio=1.0, timesc=1.0, 
+		this.define(\xiiAudioStream, {arg inbus=20, outbus=0, amp=1, pitchratio=1.0, timesc=1.0, 
 				levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.17, 0.4, 0.162];
 			var in, env, killenv;
 			env = EnvGen.kr(Env.new(levels, times), timeScale: timesc, doneAction:2);
@@ -239,7 +245,7 @@ XiiSynthDefs {
 			Out.ar(outbus, in);
 		});
 
-		SynthDef.writeOnce(\xiiCode, {arg outbus=0, freq=440, pan=0, amp=1;
+		this.define(\xiiCode, {arg outbus=0, freq=440, pan=0, amp=1;
 			var env, sine;
 			env = EnvGen.ar(Env.perc, doneAction:2);
 			sine = SinOsc.ar(freq, 0, env*amp);
@@ -247,7 +253,7 @@ XiiSynthDefs {
 		});
 		
 		// - the bell synthesis
-		SynthDef.writeOnce(\xiiBells, {arg outbus=0, freq=440, dur=1, amp=0.4, pan=0;
+		this.define(\xiiBells, {arg outbus=0, freq=440, dur=1, amp=0.4, pan=0;
 		        var x, in, env;
 		        env = EnvGen.kr(Env.perc(0.01, Rand(333,666)/freq, amp), doneAction:2);
 		        x = Mix.ar([SinOsc.ar(freq, 0, 0.3), SinOsc.ar(freq*2, 0, 0.2)] ++
@@ -259,7 +265,7 @@ XiiSynthDefs {
 		});
 		
 		// - harmonic sines
-		SynthDef.writeOnce(\xiiSines, {arg outbus=0, freq=440, dur=1, amp=0.4, pan=0;
+		this.define(\xiiSines, {arg outbus=0, freq=440, dur=1, amp=0.4, pan=0;
 		        var x, env;
 		        env = EnvGen.kr(Env.perc(0.01, 220/freq, amp), doneAction:2);
 		        x = Mix.ar(Array.fill(8, {SinOsc.ar(freq*IRand(1,10),0, 0.12)}));
@@ -270,7 +276,7 @@ XiiSynthDefs {
 				
 		// - synth1
 		
-		SynthDef.writeOnce(\xiiSynth1, {arg outbus, freq=440, dur=1, amp=0.4, pan=0;
+		this.define(\xiiSynth1, {arg outbus, freq=440, dur=1, amp=0.4, pan=0;
 		        var x, env;
 		        env = EnvGen.kr(Env.perc(0.01, 220/freq, amp), doneAction:2);
 		        x = Mix.ar([FSinOsc.ar(freq, pi/2, 0.5), Pulse.ar(freq, Rand(0.3,0.5))]);
@@ -279,7 +285,7 @@ XiiSynthDefs {
 		        Out.ar(outbus, LeakDC.ar(x)*env);
 		});
 		
-		SynthDef.writeOnce(\xiiKs_string, { arg outbus, note, pan, amp=1, rand, delayTime, noiseType=1;
+		this.define(\xiiKs_string, { arg outbus, note, pan, amp=1, rand, delayTime, noiseType=1;
 			var x, y, env;
 			env = Env.new(#[1, 1, 0],#[2, 0.001]);
 			x = Decay.ar(Impulse.ar(0, 0, rand), 0.1+rand, WhiteNoise.ar); 
@@ -289,7 +295,7 @@ XiiSynthDefs {
 			Out.ar(outbus, LeakDC.ar(x));
 		});
 		
-		SynthDef.writeOnce(\xiiImpulse, { arg outbus, pan, amp;
+		this.define(\xiiImpulse, { arg outbus, pan, amp;
 			var x, y, env, imp;
 			env = Env.perc(0.0000001, 0.1);
 			imp = Impulse.ar(1);
@@ -298,7 +304,7 @@ XiiSynthDefs {
 		});
 		
 		
-		SynthDef.writeOnce(\xiiRingz, {arg outbus, freq, pan, amp;
+		this.define(\xiiRingz, {arg outbus, freq, pan, amp;
 			var ring, trig;
 			trig = (Impulse.ar(0.005, 180) * 0.01)
 						* EnvGen.ar(Env.perc(0.001, 220/freq), doneAction:2);
@@ -308,7 +314,7 @@ XiiSynthDefs {
 			Out.ar(outbus, LeakDC.ar(ring));
 		});
 		
-		SynthDef.writeOnce(\xiiKlanks, { arg outbus=0, freq= 1.0, amp = 1, pan;
+		this.define(\xiiKlanks, { arg outbus=0, freq= 1.0, amp = 1, pan;
 			var trig, klan, env;
 			var  p, exc, x, s;
 			trig = PinkNoise.ar( 0.11 );
@@ -322,14 +328,14 @@ XiiSynthDefs {
 		
 		// --------------- The Gridder ---------------------
 		
-		SynthDef.writeOnce(\xiiSine, {arg outbus=0, freq=440, phase=0, pan=0, amp=0.61;
+		this.define(\xiiSine, {arg outbus=0, freq=440, phase=0, pan=0, amp=0.61;
 			var env, sine;
 			env = EnvGen.ar(Env.perc, doneAction:2);
 			sine = sum(SinOsc.ar([freq, freq+1], phase, 0.5*env*amp*AmpComp.kr(freq, 65)));
 			Out.ar(outbus, Pan2.ar(sine, pan));
 		});
 		
-		SynthDef.writeOnce(\xiiString, {arg outbus=0, freq=440, pan=0, amp=1;
+		this.define(\xiiString, {arg outbus=0, freq=440, pan=0, amp=1;
 			var pluck, period, string;
 			pluck = PinkNoise.ar(Decay.kr(Impulse.kr(0.005), 0.05));
 			period = freq.reciprocal;
@@ -339,7 +345,7 @@ XiiSynthDefs {
 			Out.ar(outbus, string)
 		});
 				
-		SynthDef.writeOnce(\xiiGridder, {arg outbus=0, freq=440, pan=0, amp=1;
+		this.define(\xiiGridder, {arg outbus=0, freq=440, pan=0, amp=1;
 			var env, sine;
 			env = EnvGen.ar(Env.perc, doneAction:2);
 			sine = SinOsc.ar(freq, 0, env*amp);
@@ -349,7 +355,7 @@ XiiSynthDefs {
 		
 		// -------------- TrigRecorder ----------------------
 		
-		SynthDef.writeOnce(\xiiTrigRecAnalyser1x1, {arg out=120, inbus=8, prerectime=1, sensitivity=0.8;
+		this.define(\xiiTrigRecAnalyser1x1, {arg out=120, inbus=8, prerectime=1, sensitivity=0.8;
 			var in, onset, signal;
 			in = InFeedback.ar(inbus, 1);
 			in = Limiter.ar(in, 0.99, 0.01);
@@ -362,7 +368,7 @@ XiiSynthDefs {
 			
 		});
 
-		SynthDef.writeOnce(\xiiTrigRecAnalyser2x2, {arg out=120, inbus=8, prerectime=1, sensitivity=0.8;
+		this.define(\xiiTrigRecAnalyser2x2, {arg out=120, inbus=8, prerectime=1, sensitivity=0.8;
 			var onset, in, signal;
 			in = InFeedback.ar(inbus, 2);
 			in = Limiter.ar(in, 0.99, 0.01);
@@ -375,17 +381,17 @@ XiiSynthDefs {
 	
 		});
 		
-		SynthDef.writeOnce(\xiiTrigRecorderRec1x1, {arg bufnum, inbus=120;
+		this.define(\xiiTrigRecorderRec1x1, {arg bufnum, inbus=120;
 			DiskOut.ar(bufnum, In.ar(inbus, 1));
 		});
 		
-		SynthDef.writeOnce(\xiiTrigRecorderRec2x2, {arg bufnum, inbus=120;
+		this.define(\xiiTrigRecorderRec2x2, {arg bufnum, inbus=120;
 			DiskOut.ar(bufnum, In.ar(inbus, 2));
 		});
 
 				
 		// -------------- Recorder vumeter ----------------------
-		SynthDef.writeOnce(\xiiVuMeter, {arg inbus = 0, amp = 1.0, rate = 15, rel = 1;
+		this.define(\xiiVuMeter, {arg inbus = 0, amp = 1.0, rate = 15, rel = 1;
 			var signal, amplitude;
 			signal = InFeedback.ar(inbus, 1) * amp;
 			amplitude = Amplitude.ar(signal, 0.01, rel);
@@ -394,14 +400,14 @@ XiiSynthDefs {
 		
 				
 		// -------------- StratoSampler Synths ----------------------
-		SynthDef.writeOnce(\xiiStratoSamplerRec,{ arg  inbus=0, bufnum=0, reclevel=1.0, prelevel=0.0;
+		this.define(\xiiStratoSamplerRec,{ arg  inbus=0, bufnum=0, reclevel=1.0, prelevel=0.0;
 		    var ain;
 		    ain = InFeedback.ar(inbus, 1);
 			ain = Limiter.ar(ain, 0.99, 0.01);
 		    RecordBuf.ar(ain, bufnum, recLevel: reclevel, preLevel: prelevel);
 		}, [0.2, 0.2 , 0.2, 0.2]);
 	   
-	   SynthDef.writeOnce(\xiiStratoSamplerPlay,{ arg outbus=0, bufnum,  endloop=1000, amp=1.0; 
+	   this.define(\xiiStratoSamplerPlay,{ arg outbus=0, bufnum,  endloop=1000, amp=1.0; 
 			var signal;
 			signal = LoopBuf.ar(1, bufnum, 1, 1, 0, 0, endLoop:endloop) * amp;
 			Out.ar(outbus, signal!2);
@@ -411,14 +417,14 @@ XiiSynthDefs {
 		// ----------------- Mushrooms --------------------
 		
 		// -------------- BufferOnsets Synth ----------------------
-	   SynthDef.writeOnce(\xiiBufOnset,{ arg outbus=0, bufnum,  rate=1.0, endloop=1000, amp=1.0; 
+	   this.define(\xiiBufOnset,{ arg outbus=0, bufnum,  rate=1.0, endloop=1000, amp=1.0; 
 			var signal;
 			signal = LoopBuf.ar(1, bufnum, rate, 1, 0, 0, endLoop:endloop) * amp;
 			Out.ar(outbus, signal!2);
 		});
 		
 		// - the sample player
-		SynthDef.writeOnce(\xiiMush1x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0,
+		this.define(\xiiMush1x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0,
 			vol=1; 
 			var bufplay, env;
 			bufplay = LoopBuf.ar(1, bufnum, rate, 1, startPos, startPos, endPos) * vol;
@@ -426,7 +432,7 @@ XiiSynthDefs {
 			Out.ar(outbus, (bufplay!2)*env);
 		});
 		
-		SynthDef.writeOnce(\xiiMush2x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0,
+		this.define(\xiiMush2x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0,
 			vol=1; 
 			var bufplay, env;
 			bufplay = LoopBuf.ar(2, bufnum, rate, 1, startPos, startPos, endPos) * vol;
@@ -434,13 +440,13 @@ XiiSynthDefs {
 			Out.ar(outbus, bufplay*env);
 		});
 		
-		SynthDef.writeOnce(\xiiMushTime,{ arg outbus=0, bufnum, rate=1.0, startloop=0, endloop=1000, amp=1.0; 
+		this.define(\xiiMushTime,{ arg outbus=0, bufnum, rate=1.0, startloop=0, endloop=1000, amp=1.0; 
 			var signal;	
 			signal = LoopBuf.ar(1, bufnum, rate, 1, startloop, startloop, endLoop:endloop) * amp;
 			Out.ar(outbus, signal!2);
 		});
 
-		SynthDef.writeOnce(\xiiMushFFT, {arg outbus=0, thresh, bufnum, fftbuf, trackbuf,rate=1.0, amp=1, 
+		this.define(\xiiMushFFT, {arg outbus=0, thresh, bufnum, fftbuf, trackbuf,rate=1.0, amp=1, 
 								startloop=0, endloop=1000;
 			var sig, onsets, pips, am;
 			sig = LoopBuf.ar(1, bufnum, rate, 1, startloop, startloop, endLoop:endloop);
@@ -452,7 +458,7 @@ XiiSynthDefs {
 		});
 		
 		// the default code synth of the  mushrooms
-		SynthDef.writeOnce(\xiiMushroom, {arg outbus=0, freq=440, pan=0, amp=1;
+		this.define(\xiiMushroom, {arg outbus=0, freq=440, pan=0, amp=1;
 			var env, sine;
 			env = EnvGen.ar(Env.perc, doneAction:2);
 			sine = SinOsc.ar(freq, 0, env*amp);
@@ -460,44 +466,44 @@ XiiSynthDefs {
 		});
 		
 		// soundfileview synthdefs
-		SynthDef.writeOnce(\xiiLoopBufXSndFileView1x1, { arg out=0, bufnum=0, start=0, end= -1, vol = 1;
+		this.define(\xiiLoopBufXSndFileView1x1, { arg out=0, bufnum=0, start=0, end= -1, vol = 1;
 			var z;
 			z = Pan2.ar(LoopBuf.ar(1, bufnum, 1, 1, start, start, end), 0.0) * vol;
 			Out.ar(out, z);
 		});
 		
-		SynthDef.writeOnce(\xiiLoopBufXSndFileView2x2, { arg out=0, bufnum=0, start=0, end= -1, vol = 1;
+		this.define(\xiiLoopBufXSndFileView2x2, { arg out=0, bufnum=0, start=0, end= -1, vol = 1;
 			var z;
 			z = LoopBuf.ar(2, bufnum, 1, 1, start, start, end) * vol;
 			Out.ar(out, z);
 		});
 
-		SynthDef.writeOnce(\xiiPlayBufXSndFileView1x1, { arg out=0, bufnum=0, start=0, end= -1, vol = 1;
+		this.define(\xiiPlayBufXSndFileView1x1, { arg out=0, bufnum=0, start=0, end= -1, vol = 1;
 			var z;
 			z = Pan2.ar(PlayBuf.ar(1, bufnum, 1, 1, start, start, end), 0.0) * vol;
 			Out.ar(out, z);
 		});
 		
-		SynthDef.writeOnce(\xiiPlayBufXSndFileView2x2, { arg out=0, bufnum=0, start=0, end= -1, vol = 1;
+		this.define(\xiiPlayBufXSndFileView2x2, { arg out=0, bufnum=0, start=0, end= -1, vol = 1;
 			var z;
 			z = PlayBuf.ar(2, bufnum, 1, 1, start, start, end) * vol;
 			Out.ar(out, z)
 		});
 		
 		// theory synthdef
-		SynthDef.writeOnce(\midikeyboardsine, {arg freq, amp = 0.25;
+		this.define(\midikeyboardsine, {arg freq, amp = 0.25;
 			Out.ar(0, (SinOsc.ar(freq,0,amp)*EnvGen.ar(Env.perc, doneAction:2)).dup)
 		});
 		
 		// - the sounddrops synthdefs
-		SynthDef.writeOnce(\xiiSounddrops1x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0, vol=1, amp=1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.17, 0.4, 0.162]; 
+		this.define(\xiiSounddrops1x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0, vol=1, amp=1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.17, 0.4, 0.162]; 
 			var bufplay, env;
 			bufplay = PlayBuf.ar(1, bufnum, rate, 1, startPos, 0) * vol * amp;
 			env = EnvGen.kr(Env.new(levels, times), timeScale: timesc, doneAction:2);
 			Out.ar(outbus, (bufplay!2)*env);
 		});
 		
-		SynthDef.writeOnce(\xiiSounddrops2x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0, vol=1, amp=1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.17, 0.4, 0.162]; 
+		this.define(\xiiSounddrops2x2, {arg outbus=0, bufnum, rate=1, startPos=0, endPos= -1, timesc=1.0, vol=1, amp=1, levels = #[0, 0.0, 1.0, 0.8, 0.0], times = #[0.0, 0.17, 0.4, 0.162]; 
 			var bufplay, env;
 			bufplay = PlayBuf.ar(2, bufnum, rate, 1, startPos, 0) * vol * amp;
 			env = EnvGen.kr(Env.new(levels, times), timeScale: timesc, doneAction:2);
@@ -1458,7 +1464,7 @@ SynthDef(\xiimagsmearFFT_2x2, { arg inbus=20, outbus=0, dur=1;
 
 		// Slicer players
 		
-		SynthDef.writeOnce ( "xiiSlicerStereoPlayer" , 
+		this.define( "xiiSlicerStereoPlayer" , 
 			{ 
 			arg outbus=0, buffer=0, amp=1, pan=0, mute=1, start=0, length=1, rate=1, fps=12, index=0; //, trig=1, resetpos=0;
 				var len, st, offset, clock, env, sound, left, right, phasor;
@@ -1479,7 +1485,7 @@ SynthDef(\xiimagsmearFFT_2x2, { arg inbus=20, outbus=0, dur=1;
 		});
 
 		
-		SynthDef.writeOnce ( "xiiSlicerMonoPlayer" , 
+		this.define( "xiiSlicerMonoPlayer" , 
 			{ 
 			arg outbus=0, buffer=0, amp=1, pan=0, mute=1, start=0, length=1, rate=1, fps=12, index=0; //, trig=1, resetpos=0;
 				var len, st, offset, clock, env, sound, sig, phasor;
