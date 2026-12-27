@@ -677,22 +677,20 @@ XiiSlicer {
 				displays.collect(_.drawplayhead);
 				Pen.stroke;
 
-				if ( GUI.id == \cocoa,
-					{ win.refresh }, 
-					{ this.updateCanvas }
-				);
-		
 				boxes.collect(_.draw);
 				nodes.collect(_.draw);
 				selection.draw;
 			})
 			//.relativeOrigin_(true) // use this for the refresh
 			.clearOnRefresh_(true) // no refresh when window is refreshed
+			.frameRate_(20)
+			.animate_(true) // the playheads move all the time (Qt ignores a refresh from within drawFunc)
 			.mouseMoveAction_({ arg view, x, y;
 				if ( selected != nil ) { // if there is a selection
 					selected.mouseMoved(x,y);
 					//  in case it is a control node, update globals and its display
 					if ( nodes.find([selected]) != nil  , { this.updateLimits });
+					canvas.refresh;
 				}
 			})
 			.mouseDownAction_({ arg  view, x, y, mod, button; 
