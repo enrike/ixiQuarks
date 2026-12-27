@@ -223,6 +223,9 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 		eq[ \pumenu_create_items ].value;
 		
 		eq[ \pumenu ].action = { |pu|
+			if( eq[ \frpresets ][ (pu.value * 2) + 1 ].isNil ) // "-" and "(custom"
+				{ eq[ \pumenu_check ].value; }
+				{
 			eq[ \frdb ] = eq[ \frpresets ][ (pu.value * 2) + 1 ].deepCopy;
 			//eq[ \frdb ].postln;
 			eq[ \send_current ].value;
@@ -233,6 +236,7 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 				  	    eq[ \pu_buttons ][1].enabled_(false);   }
 				  	{   eq[ \pu_buttons ][0].enabled_(false);
 				  	     eq[ \pu_buttons ][1].enabled_(true);    };
+				};
 			};
 			
 		
@@ -411,15 +415,15 @@ params = if(setting.isNil, {[0, 1, 0.2, 25, 1, 0, 0, 1, 1.0, 0]}, {setting[2]});
 			freqs = freqs.linexp(0, bounds.width, min, max );
 			
 			values = [
-				BLowShelf.magResponse( freqs, 44100, eq[ \frdb ][0][0], eq[ \frdb ][0][2], 
+				BLowShelf.magResponse( freqs, Server.default.sampleRate ? 44100, eq[ \frdb ][0][0], eq[ \frdb ][0][2], 
 					eq[ \frdb ][0][1]),
-				BPeakEQ.magResponse( freqs, 44100, eq[ \frdb ][1][0], eq[ \frdb ][1][2], 
+				BPeakEQ.magResponse( freqs, Server.default.sampleRate ? 44100, eq[ \frdb ][1][0], eq[ \frdb ][1][2], 
 					eq[ \frdb ][1][1]),
-				BPeakEQ.magResponse( freqs, 44100, eq[ \frdb ][2][0], eq[ \frdb ][2][2], 
+				BPeakEQ.magResponse( freqs, Server.default.sampleRate ? 44100, eq[ \frdb ][2][0], eq[ \frdb ][2][2], 
 					eq[ \frdb ][2][1]),
-				BPeakEQ.magResponse( freqs, 44100, eq[ \frdb ][3][0], eq[ \frdb ][3][2], 
+				BPeakEQ.magResponse( freqs, Server.default.sampleRate ? 44100, eq[ \frdb ][3][0], eq[ \frdb ][3][2], 
 					eq[ \frdb ][3][1]),
-				BHiShelf.magResponse( freqs, 44100, eq[ \frdb ][4][0], eq[ \frdb ][4][2], 
+				BHiShelf.magResponse( freqs, Server.default.sampleRate ? 44100, eq[ \frdb ][4][0], eq[ \frdb ][4][2], 
 					eq[ \frdb ][4][1])
 					].ampdb.max(-200).min(200);
 			

@@ -23,7 +23,7 @@ XiiMagClip {
 		
 		SynthDef(\xiiSpectral_MagClip2x2, { arg inbus=0, outbus=0, thresh = 0, bufnum=0, dryvol=0, vol=1;
 			var in, chain;
-			in = InFeedback.ar(inbus, 2);
+			in = Mix.ar(InFeedback.ar(inbus, 2));
 			chain = FFT(bufnum, in);
 			chain = PV_MagClip(chain, thresh); 
 			// I need to delay the output of raw signal by the size of FFT buffer
@@ -92,7 +92,7 @@ XiiMagSmear {
 		
 		SynthDef(\xiiSpectral_MagSmear2x2, { arg inbus=0, outbus=0, bins = 0, bufnum=0, dryvol=0, vol=1;
 			var in, chain;
-			in = InFeedback.ar(inbus, 2);
+			in = Mix.ar(InFeedback.ar(inbus, 2));
 			chain = FFT(bufnum, in);
 			chain = PV_MagSmear(chain, bins); 
 			// I need to delay the output of raw signal by the size of FFT buffer
@@ -149,7 +149,7 @@ XiiMagShift {
 		var stretchSpec, shiftSpec, params, s, buffer; 
 		s = server ? Server.default;
 		
-		SynthDef(\xiiSpectral_MagSmear1x1, { arg inbus=0, outbus=0, stretch=0, shift=0, bufnum=0, dryvol = 0, vol=1;
+		SynthDef(\xiiSpectral_MagShift1x1, { arg inbus=0, outbus=0, stretch=0, shift=0, bufnum=0, dryvol = 0, vol=1;
 			var in, chain;
 			in = InFeedback.ar(inbus, 1);
 			chain = FFT(bufnum, in);
@@ -159,9 +159,9 @@ XiiMagShift {
 		}).load(s);
 		
 		
-		SynthDef(\xiiSpectral_MagSmear2x2, { arg inbus=0, outbus=0, stretch=0, shift=0, bufnum=0, dryvol=0, vol=1;
+		SynthDef(\xiiSpectral_MagShift2x2, { arg inbus=0, outbus=0, stretch=0, shift=0, bufnum=0, dryvol=0, vol=1;
 			var in, chain;
-			in = InFeedback.ar(inbus, 2);
+			in = Mix.ar(InFeedback.ar(inbus, 2));
 			chain = FFT(bufnum, in);
 			chain = PV_MagShift(chain, stretch, shift); 
 			// I need to delay the output of raw signal by the size of FFT buffer
@@ -185,9 +185,9 @@ XiiMagShift {
 		]; 
 		
 		xiigui = if(channels == 2, { 	// stereo
-			XiiEffectGUI.new("- magshift 2x2 -", \xiiSpectral_MagSmear2x2, params, channels, this, setting); 
+			XiiEffectGUI.new("- magshift 2x2 -", \xiiSpectral_MagShift2x2, params, channels, this, setting); 
 			}, {				// mono
-			XiiEffectGUI.new("- magshift 1x1 -", \xiiSpectral_MagSmear1x1, params, channels, this, setting);
+			XiiEffectGUI.new("- magshift 1x1 -", \xiiSpectral_MagShift1x1, params, channels, this, setting);
 		})
 	}
 	start { xiigui.start }
@@ -300,7 +300,7 @@ XiiRectComb {
 		
 		SynthDef(\xiiSpectral_RectComb2x2, { arg inbus=0, outbus=0, teeth=0, phase=0, width=0, bufnum=0, dryvol=0, vol=1;
 			var in, chain;
-			in = InFeedback.ar(inbus, 2);
+			in = Mix.ar(InFeedback.ar(inbus, 2));
 			chain = FFT(bufnum, in);
 			chain = PV_RectComb(chain, teeth, phase, width); 
 			// I need to delay the output of raw signal by the size of FFT buffer

@@ -608,7 +608,8 @@ XiiEqualizer {
 			.background_(Color.white)
 			.action_({arg xb; 
 				cFreqWin.string_(freqList.at(xb.index).asString);
-				bandSynthList[xb.index].set(\amp, xb.value.at(xb.index));
+				// a fast drag moves several bands at once
+				bandSynthList.do({arg synth, i; synth.set(\amp, xb.value.at(i)) });
 			});
 
 		GUI.staticText.new(win, Rect(365, 215, 60, 16))
@@ -766,22 +767,22 @@ XiiRandomPanner {
 		s = server ? Server.default;
 		
 		// mono
-		SynthDef(\xiiRandompanner1x2, { arg inbus=0, outbus=0, trigfreq=10, strenght=0.81;
+		SynthDef(\xiiRandompanner1x2, { arg inbus=0, outbus=0, trigfreq=10, strength=0.81;
 			var sig, signal, pan, trig;
 			trig = 	Dust.kr(trigfreq);
 			sig =   	InFeedback.ar(inbus, 1);
-			pan= 	TBetaRand.kr(-1, 1, strenght, strenght, trig);
+			pan= 	TBetaRand.kr(-1, 1, strength, strength, trig);
 			signal = 	Pan2.ar(sig, pan);
 			Out.ar(outbus, signal);
 		}).load(s);
 		
 		// stereo
-		SynthDef(\xiiRandompanner2x2, { arg inbus=0, outbus=0, trigfreq=10, strenght=0.81;
+		SynthDef(\xiiRandompanner2x2, { arg inbus=0, outbus=0, trigfreq=10, strength=0.81;
 			var sig, left, right, panL, panR, trig;
 			trig = 	Dust.kr(trigfreq);
 			sig =   	InFeedback.ar(inbus, 2);
-			panL= 	TBetaRand.kr(-1, 1, strenght, strenght, trig);
-			panR= 	TBetaRand.kr(-1, 1, strenght, strenght, trig);
+			panL= 	TBetaRand.kr(-1, 1, strength, strength, trig);
+			panR= 	TBetaRand.kr(-1, 1, strength, strength, trig);
 			left =  	Pan2.ar(sig[0], panL);
 			right = 	Pan2.ar(sig[1], panR);
 			Out.ar(outbus, left);
@@ -904,7 +905,7 @@ XiiMRRoque {
 			in = InFeedback.ar(inbus, 1);
 			reverb = FreeVerb.ar(in, mix, room, damp);
 			BufWr.ar(reverb, buffer, Phasor.ar(0, 1, 0, sr*end));
-			signal = BufRd.ar(1, buffer, Phasor.ar(0, BufRateScale.kr(0) * rate, 0, sr*end));
+			signal = BufRd.ar(1, buffer, Phasor.ar(0, BufRateScale.kr(buffer) * rate, 0, sr*end));
 			reverb2 = FreeVerb.ar(signal, outmix, outroom, outdamp);	
 			Out.ar(outbus, (signal+reverb2) * vol);
 		},[0.2,0.2,0.1,0.1]).load(s); 
@@ -919,7 +920,7 @@ XiiMRRoque {
 			in = InFeedback.ar(inbus, 2);
 			reverb = FreeVerb.ar(in, mix, room, damp);
 			BufWr.ar(reverb, buffer, Phasor.ar(0, 1, 0, sr*end));
-			signal = BufRd.ar(2, buffer, Phasor.ar(0, BufRateScale.kr(0) * rate, 0, sr*end));
+			signal = BufRd.ar(2, buffer, Phasor.ar(0, BufRateScale.kr(buffer) * rate, 0, sr*end));
 			reverb2 = FreeVerb.ar(signal, outmix, outroom, outdamp);	
 			Out.ar(outbus, (signal+reverb2) * vol);
 		},[0.2,0.2,0.1,0.1]).load(s); 
@@ -1032,7 +1033,7 @@ XiiMultiDelay {
 		xiigui = if(channels == 2, { 	// stereo
 			XiiEffectGUI.new("- multidelay 2x2 -", \xiiMultidelay2x2, params, channels, this, setting);
 			}, {				// mono
-			XiiEffectGUI.new("- multidelay 2x2 -", \xiiMultidelay1x1, params, channels, this, setting);		});
+			XiiEffectGUI.new("- multidelay 1x1 -", \xiiMultidelay1x1, params, channels, this, setting);		});
 		win = xiigui.win;
 	}
 	start { xiigui.start }

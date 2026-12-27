@@ -34,7 +34,6 @@ XiiSpectralEQ {
 
 		bufA = Buffer.alloc(s, size, 1);
 		bufB = Buffer.alloc(s, size, 1);
-		bufB.loadCollection(spectralsl);
 	   
 		if ( (Archive.global.at(\win_position).isNil), {
 			Archive.global.put(\win_position, IdentityDictionary.new);
@@ -70,7 +69,10 @@ XiiSpectralEQ {
 
 		point = if(setting.isNil, {Point(100,100)}, {setting[1]});
 		xiigui = nil; // not using window server class here
-		params = if(setting.isNil, {[Array.fill(size, 0.5), 0, 0, 0.5]}, {setting[2]});
+		params = if(setting.isNil, {[Array.fill(512, 0.0), 0, 0, 0.5]}, {setting[2]});
+		// one slider per bin, written as magnitude pairs
+		if(params[0].size == 512, { spectralsl = params[0].stutter(2) });
+		bufB.loadCollection(spectralsl);
 
 		inbus = params[1]; 
 		outbus = params[2];
@@ -81,7 +83,7 @@ XiiSpectralEQ {
 		win = GUI.window.new(name, Rect(point.x, point.y, 540, 243), resizable:false).front;
 		
 		msl = GUI.multiSliderView.new(win, Rect(10, 5, size/2 , 200))
-			.value_(Array.fill(512, 0)) //.value_(spectralsl)
+			.value_(spectralsl.unlace(2)[0])
 			.isFilled_(true)
 			.canFocus_(false)
 			.strokeColor_(Color.new255(10, 55, 10))
@@ -91,7 +93,8 @@ XiiSpectralEQ {
 			.indexThumbSize_(1.0)
 			.gap_(0)
 			.action_({ arg mltsl; 
-				bufB.setn(msl.index*2, [msl.value[msl.index], msl.value[msl.index]]);
+				// a fast drag moves several bands at once
+				bufB.setn(0, msl.value.stutter(2));
 			});
 		
 		GUI.staticText.new(win, Rect(365, 215, 60, 16))
@@ -162,7 +165,8 @@ XiiSpectralEQ {
 					["Off", Color.black, XiiColors.onbutton]]) 
 		   .action_({|v| 
 		      if ( v.value == 0, { 
-		        	synth.free;
+		        	fxOn = false;
+				synth.free;
 				// eqGroup.free;
 				// bandSynthList = List.new;
 		      },{ 

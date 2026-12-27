@@ -119,7 +119,7 @@ XiiLowpass {
 		xiigui = if(channels == 2, { 	// stereo
 			XiiEffectGUI.new("- lowpass 2x2 -", \xiiLPF2x2, params, channels, this, setting); /// 
 			}, {				// mono
-			XiiEffectGUI.new("- lowpass 2x2 -", \xiiLPF1x1, params, channels, this, setting); /// 
+			XiiEffectGUI.new("- lowpass 1x1 -", \xiiLPF1x1, params, channels, this, setting); /// 
 		})
 	}
 
