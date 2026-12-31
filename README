@@ -9,7 +9,8 @@ Status (December 2026): ixi quarks is being updated to work with current version
 
 - These are repairs only: the instruments and effects are meant to work as they did originally.
 - It is being tested on Linux. The updated version has not been tested on macOS or Windows yet.
-- Until it is finished the updated version is in the sc3-modern branch of https://github.com/enrike/ixiQuarks
+- This is the version to use with a current SuperCollider: https://github.com/enrike/ixiQuarks
+- The original version, for old versions of SuperCollider, is here: https://github.com/thormagnusson/ixiQuarks
 
 
 If you are new to all this here are the basic instructions:
@@ -22,7 +23,7 @@ If you are new to all this here are the basic instructions:
 	Quarks.install("ixiViews");
 	Quarks.install("TabbedView");
 	Quarks.install("wslib");
-	Quarks.install("https://github.com/thormagnusson/ixiQuarks");
+	Quarks.install("https://github.com/enrike/ixiQuarks");
 
 4) Recompile the class library (menu Language > Recompile Class Library).
 5) Evaluate XiiQuarks.new
