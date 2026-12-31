@@ -3,6 +3,8 @@
 To use ixi quarks today, with a current SuperCollider, use THIS one:
     https://github.com/enrike/ixiQuarks
 
+Use the default branch (master). The sc3-modern branch is where the update is being made and has the same content: you do not need to choose.
+
 The original one (2012) does not work properly with current versions of SuperCollider. It is kept here:
     https://github.com/thormagnusson/ixiQuarks
 
