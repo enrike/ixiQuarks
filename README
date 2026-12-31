@@ -1,3 +1,13 @@
+*** WHICH VERSION SHOULD I USE? ***
+
+To use ixi quarks today, with a current SuperCollider, use THIS one:
+    https://github.com/enrike/ixiQuarks
+
+The original one (2012) does not work properly with current versions of SuperCollider. It is kept here:
+    https://github.com/thormagnusson/ixiQuarks
+
+------------------------------------------------------------
+
 XiiQuarks		a GUI improv framework for SuperCollider  : August 2011
 
 http://www.ixi-audio.net
@@ -5,12 +15,11 @@ feedback to: thor[]ixi...
 
 The ixi quarks environment is a simple visual system presenting a high entry-level control over synthesis, live input and samples using the SuperCollider language.
 
-Status (December 2026): ixi quarks is being updated to work with current versions of SuperCollider (3.13 or later, with the Qt GUI). This is work in progress.
+About this update (December 2026, work in progress):
 
 - These are repairs only: the instruments and effects are meant to work as they did originally.
-- It is being tested on Linux. The updated version has not been tested on macOS or Windows yet.
-- This is the version to use with a current SuperCollider: https://github.com/enrike/ixiQuarks
-- The original version, for old versions of SuperCollider, is here: https://github.com/thormagnusson/ixiQuarks
+- It needs SuperCollider 3.13 or later.
+- It is being tested on Linux. It has not been tested on macOS or Windows yet.
 
 
 If you are new to all this here are the basic instructions:
